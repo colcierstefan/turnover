@@ -19,17 +19,14 @@ export default function DocumentUnreviewedList({
   const dateFormat = new Intl.DateTimeFormat(text.locale);
 
   return (
-    <ul className="flex flex-col divide-y divide-foreground/10">
+    <ul className="flex flex-col divide-y divide-line">
       {documents.map((document) => (
-        <li
-          key={document.id}
-          className="flex items-center justify-between gap-4 py-3"
-        >
+        <li key={document.id} className="flex flex-col gap-3 py-3">
           <div className="min-w-0">
-            <p className="font-medium">
+            <p className="text-[15px] font-semibold">
               {text.appliance.documentKinds[document.kind]}
             </p>
-            <p className="text-sm opacity-70">
+            <p className="text-[13px] text-muted">
               {text.documentReview.uploadedOn(
                 dateFormat.format(document.createdAt),
               )}
@@ -38,7 +35,7 @@ export default function DocumentUnreviewedList({
           <div className="flex gap-2">
             <Link
               href={`/units/${unitId}/documents/${document.id}/review`}
-              className="rounded bg-foreground px-4 py-2 font-medium text-background"
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-semibold text-white"
             >
               {text.documentReview.review}
             </Link>

@@ -123,7 +123,8 @@ type ManagerText = {
     detailsTitle: string;
     deleteUnit: string;
     deleteConfirm: (unitName: string, contents: UnitContents) => string;
-    repairTotals: (thisYear: string, allTime: string) => string;
+    repairsThisYear: string;
+    repairsAllTime: string;
   };
   reportLink: {
     title: string;
@@ -296,6 +297,12 @@ type ManagerText = {
     readingInvoice: string;
     manualTitle: string;
     fileTooLarge: string;
+    addMethodLabel: string;
+    labelTab: string;
+    invoiceTab: string;
+    manualTab: string;
+    choosePhoto: string;
+    choosePhotoOrPdf: string;
   };
   documentReview: {
     titleInvoice: string;
@@ -311,6 +318,10 @@ type ManagerText = {
     uploadedOn: (date: string) => string;
     discard: string;
     discardConfirm: string;
+    readFromPhoto: string;
+    readFromInvoice: string;
+    fillIn: string;
+    rowPosition: (position: number, total: number) => string;
   };
   team: {
     title: string;
@@ -448,7 +459,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       addUnit: "Add unit",
     },
     unit: {
-      allUnits: "← All units",
+      allUnits: "Units",
       openIssuesTitle: "Open issues",
       reportIssue: "Report an issue",
       appliancesTitle: "Appliances",
@@ -464,8 +475,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
             : "";
         return `Delete ${unitName}?${deletedContents} This cannot be undone.`;
       },
-      repairTotals: (thisYear, allTime) =>
-        `This year: ${thisYear} · All time: ${allTime}`,
+      repairsThisYear: "Repairs this year",
+      repairsAllTime: "Repairs in total",
     },
     reportLink: {
       title: "Report link",
@@ -717,6 +728,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       readingInvoice: "Reading the invoice…",
       manualTitle: "Enter by hand",
       fileTooLarge: "The file is over 10 MB.",
+      addMethodLabel: "How to add the appliance",
+      labelTab: "Label",
+      invoiceTab: "Invoice",
+      manualTab: "By hand",
+      choosePhoto: "Take or choose a photo",
+      choosePhotoOrPdf: "Choose a photo or PDF",
     },
     documentReview: {
       titleInvoice: "Review invoice",
@@ -733,6 +750,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       uploadedOn: (date) => `Uploaded ${date}`,
       discard: "Discard",
       discardConfirm: "Discard this upload? The file is deleted.",
+      readFromPhoto: "Read from photo",
+      readFromInvoice: "From invoice",
+      fillIn: "Fill in",
+      rowPosition: (position, total) => `${position} of ${total}`,
     },
     team: {
       title: "Team",
@@ -869,7 +890,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       addUnit: "Adaugă unitatea",
     },
     unit: {
-      allUnits: "← Toate unitățile",
+      allUnits: "Unități",
       openIssuesTitle: "Probleme deschise",
       reportIssue: "Raportează o problemă",
       appliancesTitle: "Aparate",
@@ -885,8 +906,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
             : "";
         return `Ștergi ${unitName}?${deletedContents} Acțiunea nu poate fi anulată.`;
       },
-      repairTotals: (thisYear, allTime) =>
-        `Anul acesta: ${thisYear} · În total: ${allTime}`,
+      repairsThisYear: "Reparații anul acesta",
+      repairsAllTime: "Reparații în total",
     },
     reportLink: {
       title: "Link de raportare",
@@ -1143,6 +1164,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       readingInvoice: "Se citește factura…",
       manualTitle: "Introdu manual",
       fileTooLarge: "Fișierul are peste 10 MB.",
+      addMethodLabel: "Cum adaugi aparatul",
+      labelTab: "Etichetă",
+      invoiceTab: "Factură",
+      manualTab: "Manual",
+      choosePhoto: "Fă sau alege o poză",
+      choosePhotoOrPdf: "Alege o poză sau un PDF",
     },
     documentReview: {
       titleInvoice: "Verifică factura",
@@ -1160,6 +1187,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       uploadedOn: (date) => `Încărcat pe ${date}`,
       discard: "Renunță",
       discardConfirm: "Renunți la acest fișier? Fișierul se șterge.",
+      readFromPhoto: "Citit din poză",
+      readFromInvoice: "Din factură",
+      fillIn: "Completează",
+      rowPosition: (position, total) => `${position} din ${total}`,
     },
     team: {
       title: "Echipă",
