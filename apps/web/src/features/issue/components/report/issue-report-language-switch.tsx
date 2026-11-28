@@ -14,7 +14,7 @@ export default function IssueReportLanguageSwitch({
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div className="flex gap-1 self-end text-xs">
+    <div className="flex gap-[3px] rounded-xl bg-surface-muted p-[3px] text-[13px] font-semibold">
       {LANGUAGES.map((option) => (
         <button
           key={option}
@@ -22,7 +22,7 @@ export default function IssueReportLanguageSwitch({
           disabled={isPending || option === language}
           aria-pressed={option === language}
           onClick={() => startTransition(() => chooseReporterLanguage(option))}
-          className="rounded px-2 py-1 opacity-50 aria-pressed:font-semibold aria-pressed:opacity-100"
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-transparent text-muted aria-pressed:border-line aria-pressed:bg-surface aria-pressed:text-foreground"
         >
           {option}
         </button>

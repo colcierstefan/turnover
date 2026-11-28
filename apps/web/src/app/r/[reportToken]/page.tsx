@@ -8,8 +8,8 @@ import { getReporterLanguage } from "@/features/issue/server/issue-report-langua
 
 export default function ReportPage({ params }: PageProps<"/r/[reportToken]">) {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
-      <Suspense fallback={<p>…</p>}>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 pt-5 pb-7">
+      <Suspense fallback={<p className="text-muted">…</p>}>
         <Report params={params} />
       </Suspense>
     </main>
@@ -25,7 +25,11 @@ async function Report({
     getReporterLanguage(),
   ]);
   if (!unit) {
-    return <p className="text-lg">{ISSUE_REPORT_TEXT[language].invalidLink}</p>;
+    return (
+      <p className="text-base leading-6 text-foreground-soft">
+        {ISSUE_REPORT_TEXT[language].invalidLink}
+      </p>
+    );
   }
 
   return (
