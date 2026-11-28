@@ -16,6 +16,25 @@ import IssueReopenButton from "@/features/issue/components/repair/issue-reopen-b
 import IssueScheduleForm from "@/features/issue/components/repair/issue-schedule-form";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
+const SUMMARY_CLASS =
+  "flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 text-[15px] font-semibold [&::-webkit-details-marker]:hidden";
+const CHEVRON_ICON = (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="shrink-0 text-muted transition-transform group-open:rotate-180"
+  >
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
+
 export default function IssueRepairCard({
   issue,
   handymen,
@@ -73,38 +92,36 @@ export default function IssueRepairCard({
         : handymen.find(({ id }) => id === issue.resolvedByHandymanId)?.name;
     return (
       <Card title={text.title}>
-        <p className="font-medium">
+        <p className="text-base font-semibold">
           {text.closedOn(resolvedAtFormat.format(issue.resolvedAt))} ·{" "}
           {text.resolutions[issue.resolution]}
         </p>
-        <dl className="flex flex-col gap-1 text-sm">
+        <dl className="flex flex-col gap-2 text-sm">
           {issue.costRon !== null && (
             <div className="flex justify-between gap-4">
-              <dt>{text.finalCostLabel}</dt>
-              <dd className="font-medium">
+              <dt className="text-muted">{text.finalCostLabel}</dt>
+              <dd className="font-semibold tabular-nums">
                 {text.amountRon(ronFormat.format(issue.costRon))}
               </dd>
             </div>
           )}
           {fixedBy && (
             <div className="flex justify-between gap-4">
-              <dt>{text.fixedByLabel}</dt>
-              <dd className="text-right">{fixedBy}</dd>
+              <dt className="text-muted">{text.fixedByLabel}</dt>
+              <dd className="text-right font-semibold">{fixedBy}</dd>
             </div>
           )}
           {issue.costNote && (
-            <div className="flex flex-col">
-              <dt>{text.noteLabel}</dt>
-              <dd className="whitespace-pre-line opacity-70">
-                {issue.costNote}
-              </dd>
+            <div className="flex flex-col gap-0.5 border-t border-line pt-2">
+              <dt className="text-muted">{text.noteLabel}</dt>
+              <dd className="whitespace-pre-line">{issue.costNote}</dd>
             </div>
           )}
         </dl>
         {issue.resolution === "REPLACED" && (
           <Link
             href={`/units/${issue.unitId}/appliances/new`}
-            className="rounded bg-foreground px-4 py-2 text-center font-medium text-background"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-center text-[15px] font-semibold text-white"
           >
             {text.addNewAppliance}
           </Link>
@@ -117,18 +134,19 @@ export default function IssueRepairCard({
   return (
     <Card title={text.title}>
       {issue.status === "SCHEDULED" && issue.scheduledFor && (
-        <p className="font-medium">
+        <p className="text-base font-semibold text-accent-strong">
           {issuesText.visitOn(
             visitDateFormat.format(issue.scheduledFor),
             issue.scheduledTime,
           )}
         </p>
       )}
-      <details className="flex flex-col gap-4">
-        <summary className="cursor-pointer font-medium">
+      <details className="group border-t border-line">
+        <summary className={SUMMARY_CLASS}>
           {text.scheduleTitle}
+          {CHEVRON_ICON}
         </summary>
-        <div className="pt-4">
+        <div className="pb-1">
           <IssueScheduleForm
             issueId={issue.id}
             scheduledFor={issue.scheduledFor && toIsoDate(issue.scheduledFor)}
@@ -137,11 +155,12 @@ export default function IssueRepairCard({
           />
         </div>
       </details>
-      <details className="flex flex-col gap-4">
-        <summary className="cursor-pointer font-medium">
+      <details className="group border-t border-line">
+        <summary className={SUMMARY_CLASS}>
           {text.closeTitle}
+          {CHEVRON_ICON}
         </summary>
-        <div className="pt-4">
+        <div className="pb-1">
           <IssueCloseForm
             issueId={issue.id}
             applianceName={
