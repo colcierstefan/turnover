@@ -56,7 +56,7 @@ export default function IssueCloseForm({
         {MANAGER_ISSUE_RESOLUTIONS.map((option) => (
           <label
             key={option}
-            className="group flex min-h-13 cursor-pointer items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[15px] font-medium has-checked:border-accent has-checked:bg-accent-tint has-focus-visible:outline-2 has-focus-visible:outline-accent"
+            className="group/outcome flex min-h-13 cursor-pointer items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[15px] font-medium has-checked:border-accent has-checked:bg-accent-tint has-focus-visible:outline-2 has-focus-visible:outline-accent"
           >
             <input
               type="radio"
@@ -68,9 +68,9 @@ export default function IssueCloseForm({
             />
             <span
               aria-hidden="true"
-              className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-2 border-muted group-has-checked:border-accent"
+              className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-2 border-muted group-has-checked/outcome:border-accent"
             >
-              <span className="size-2.5 rounded-full group-has-checked:bg-accent" />
+              <span className="size-2.5 rounded-full group-has-checked/outcome:bg-accent" />
             </span>
             {text.resolutions[option]}
           </label>
@@ -89,7 +89,7 @@ export default function IssueCloseForm({
       )}
       <div className="flex flex-col gap-1.5">
         <div className="flex items-end gap-2.5">
-          <div className="flex flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <Input
               label={text.costLabel}
               name="costRon"
@@ -100,7 +100,7 @@ export default function IssueCloseForm({
               className="tabular-nums"
             />
           </div>
-          <label className="flex flex-[1.4] flex-col gap-1.5">
+          <label className="flex min-w-0 flex-[1.4] flex-col gap-1.5">
             <span className="text-[13px] font-semibold text-foreground-soft">
               {text.handymanLabel}
             </span>
