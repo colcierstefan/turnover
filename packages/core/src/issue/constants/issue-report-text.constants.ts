@@ -15,6 +15,7 @@ type IssueReportText = {
   descriptionLabel: string;
   descriptionPlaceholder: string;
   photosLabel: string;
+  addPhotos: string;
   tooManyPhotos: string;
   photoTooLarge: string;
   photoNotSupported: string;
@@ -45,13 +46,14 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
   EN: {
     title: (unitName) => `Report a problem in ${unitName}`,
     invalidLink: "This link is no longer valid.",
-    roleLabel: "I am",
-    guest: "Guest",
-    cleaner: "Cleaner",
+    roleLabel: "Who is reporting",
+    guest: "I'm a guest",
+    cleaner: "I'm cleaning",
     nameLabel: "Your name (optional)",
     descriptionLabel: "What is wrong?",
     descriptionPlaceholder: "e.g. The washing machine does not start",
     photosLabel: "Photos (up to 3)",
+    addPhotos: "Add photos",
     tooManyPhotos: "Choose at most 3 photos.",
     photoTooLarge: "Each photo must be under 10 MB.",
     photoNotSupported: "Only photos can be added.",
@@ -111,13 +113,14 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
   RO: {
     title: (unitName) => `Raportează o problemă în ${unitName}`,
     invalidLink: "Acest link nu mai este valid.",
-    roleLabel: "Sunt",
-    guest: "Oaspete",
-    cleaner: "Personal de curățenie",
+    roleLabel: "Cine raportează",
+    guest: "Sunt oaspete",
+    cleaner: "Fac curățenie",
     nameLabel: "Numele tău (opțional)",
     descriptionLabel: "Ce nu funcționează?",
     descriptionPlaceholder: "ex. Mașina de spălat nu pornește",
     photosLabel: "Fotografii (maximum 3)",
+    addPhotos: "Adaugă poze",
     tooManyPhotos: "Alege cel mult 3 fotografii.",
     photoTooLarge: "Fiecare fotografie trebuie să aibă sub 10 MB.",
     photoNotSupported: "Poți adăuga doar fotografii.",
