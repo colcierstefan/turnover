@@ -6,7 +6,7 @@ export default function StatTile({
   return (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-[14px] border border-line bg-surface p-3">
       <span
-        className={`text-xl leading-[26px] font-bold break-words tabular-nums ${isAlert ? "text-emergency" : "text-foreground"}`}
+        className={`text-lg leading-6 font-bold tabular-nums ${isAlert ? "text-emergency" : "text-foreground"}`}
       >
         {value}
       </span>
