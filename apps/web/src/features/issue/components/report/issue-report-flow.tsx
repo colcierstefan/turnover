@@ -29,14 +29,33 @@ export default function IssueReportFlow({
   const [current, setCurrent] = useState<FlowStep>({ step: "FORM" });
   const text = ISSUE_REPORT_TEXT[language];
 
+  if (current.step === "EMERGENCY") {
+    return (
+      <IssueReportEmergency
+        reportTitle={text.title(unitName)}
+        language={language}
+        emergencyType={current.emergencyType}
+        contactPhone={contactPhone}
+      />
+    );
+  }
+
   return (
     <>
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{text.title(unitName)}</h1>
-        {current.step === "FORM" && (
-          <IssueReportLanguageSwitch language={language} />
-        )}
-      </div>
+      {current.step === "FORM" ? (
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-end">
+            <IssueReportLanguageSwitch language={language} />
+          </div>
+          <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
+            {text.title(unitName)}
+          </h1>
+        </div>
+      ) : (
+        <h1 className="text-sm font-semibold text-muted">
+          {text.title(unitName)}
+        </h1>
+      )}
       {renderStep()}
     </>
   );
@@ -49,14 +68,6 @@ export default function IssueReportFlow({
             reportToken={reportToken}
             language={language}
             onStep={setCurrent}
-          />
-        );
-      case "EMERGENCY":
-        return (
-          <IssueReportEmergency
-            language={language}
-            emergencyType={current.emergencyType}
-            contactPhone={contactPhone}
           />
         );
       case "FOLLOW_UPS":
