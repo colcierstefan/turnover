@@ -11,6 +11,8 @@ import type { UserLanguage } from "@turnover/core/user/constants/user.constants"
 
 import Button from "@/components/button";
 import Input from "@/components/input";
+import StatusChip from "@/components/status-chip";
+import HandymanAvatar from "@/features/handyman/components/handyman/handyman-avatar";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function HandymanRecipientPicker({
@@ -57,18 +59,20 @@ export default function HandymanRecipientPicker({
   };
 
   return (
-    <fieldset disabled={isDrafting} className="flex flex-col gap-4">
+    <fieldset disabled={isDrafting} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h3 className="font-medium">{text.yourHandymenTitle}</h3>
+        <h3 className="text-[13px] font-semibold text-foreground-soft">
+          {text.yourHandymenTitle}
+        </h3>
         {handymen.length === 0 ? (
-          <p className="text-sm opacity-70">{text.noHandymen}</p>
+          <p className="text-sm text-muted">{text.noHandymen}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {handymen.map((handyman) => (
               <li key={handyman.id}>
                 <button
                   type="button"
-                  className="flex w-full flex-col items-start gap-1 rounded border border-foreground/20 px-3 py-2 text-left disabled:opacity-50"
+                  className="flex min-h-11 w-full items-center gap-3 rounded-[14px] border border-line bg-surface p-3 text-left disabled:opacity-50"
                   onClick={() =>
                     onPick(
                       { kind: "HANDYMAN", handymanId: handyman.id },
@@ -77,20 +81,24 @@ export default function HandymanRecipientPicker({
                     )
                   }
                 >
-                  <span className="flex flex-wrap items-center gap-2 font-medium">
-                    {handyman.name}
-                    {preferredTrade &&
-                      handyman.trades.includes(preferredTrade) && (
-                        <span className="rounded border border-foreground/20 px-2 py-0.5 text-xs font-normal">
-                          {text.matchesTrade}
-                        </span>
-                      )}
+                  <HandymanAvatar name={handyman.name} />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-base leading-[22px] font-semibold">
+                      {handyman.name}
+                    </span>
+                    <span className="text-[13px] leading-[18px] text-muted">
+                      {[
+                        ...handyman.trades.map(
+                          (trade) => issueText.trades[trade],
+                        ),
+                        handyman.phone,
+                      ].join(" · ")}
+                    </span>
                   </span>
-                  <span className="text-sm opacity-70">
-                    {handyman.trades
-                      .map((trade) => issueText.trades[trade])
-                      .join(", ")}
-                  </span>
+                  {preferredTrade &&
+                    handyman.trades.includes(preferredTrade) && (
+                      <StatusChip tone="accent">{text.matchesTrade}</StatusChip>
+                    )}
                 </button>
               </li>
             ))}
@@ -98,7 +106,9 @@ export default function HandymanRecipientPicker({
         )}
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="font-medium">{text.someoneElseTitle}</h3>
+        <h3 className="text-[13px] font-semibold text-foreground-soft">
+          {text.someoneElseTitle}
+        </h3>
         <Input
           label={text.phoneLabel}
           type="tel"
@@ -112,7 +122,7 @@ export default function HandymanRecipientPicker({
           onChange={(event) => setName(event.target.value)}
         />
         {isPhoneInvalid && (
-          <p className="text-sm text-red-600">{formErrors.phone}</p>
+          <p className="text-sm text-emergency-text">{formErrors.phone}</p>
         )}
         <Button
           type="button"

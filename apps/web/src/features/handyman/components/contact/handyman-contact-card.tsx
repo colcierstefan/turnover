@@ -81,7 +81,7 @@ export default function HandymanContactCard({
   return (
     <Card title={text.title}>
       {isUnderWarranty && (
-        <p className="rounded border border-amber-500 bg-amber-500/10 p-3 text-sm">
+        <p className="rounded-xl border border-attention/30 bg-attention-tint p-3 text-sm text-attention-text">
           {text.warrantyHint}
         </p>
       )}
@@ -124,9 +124,13 @@ export default function HandymanContactCard({
           onPick={writeDraft}
         />
       )}
-      {isDrafting && <p className="text-sm opacity-70">{text.drafting}</p>}
+      {isDrafting && (
+        <p role="status" className="text-sm text-muted">
+          {text.drafting}
+        </p>
+      )}
       {hasDraftFailed && (
-        <p className="text-sm text-red-600">{text.draftFailed}</p>
+        <p className="text-sm text-emergency-text">{text.draftFailed}</p>
       )}
       <HandymanSharePhotosButton photoUrls={photoUrls} language={language} />
     </Card>

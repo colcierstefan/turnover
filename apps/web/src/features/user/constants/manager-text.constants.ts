@@ -234,7 +234,6 @@ type ManagerText = {
     chooseChatInWhatsApp: string;
     drafting: string;
     draftFailed: string;
-    messageTo: (recipient: string) => string;
     messageToChosenChat: string;
     messageRoLabel: string;
     messageEnLabel: string;
@@ -243,8 +242,10 @@ type ManagerText = {
     updatingRomanian: string;
     romanianOutdated: string;
     openInWhatsApp: string;
+    savedInHistoryHint: string;
     sharePhotos: string;
     changeRecipient: string;
+    change: string;
     saveAsHandymanTitle: string;
     saveAsHandyman: string;
     notNow: string;
@@ -596,7 +597,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Trades",
       notesLabel: "Notes (optional)",
       addHandyman: "Add handyman",
-      allHandymen: "← All handymen",
+      allHandymen: "All handymen",
       detailsTitle: "Details",
       saved: "Saved.",
       deleteHandyman: "Delete handyman",
@@ -617,7 +618,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Choose the chat in WhatsApp",
       drafting: "Writing the message…",
       draftFailed: "Could not write the message. Try again.",
-      messageTo: (recipient) => `Message to ${recipient}`,
       messageToChosenChat: "Message for a chat you choose in WhatsApp",
       messageRoLabel: "Message (Romanian)",
       messageEnLabel: "Message (English, edit here)",
@@ -627,8 +627,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       romanianOutdated:
         "You changed the English. Update the Romanian text before sending.",
       openInWhatsApp: "Open in WhatsApp",
+      savedInHistoryHint: "The message stays saved in the issue history.",
       sharePhotos: "Share photos",
       changeRecipient: "Choose someone else",
+      change: "Change",
       saveAsHandymanTitle: "Save as a handyman for next time?",
       saveAsHandyman: "Save handyman",
       notNow: "Not now",
@@ -1022,7 +1024,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Meserii",
       notesLabel: "Notițe (opțional)",
       addHandyman: "Adaugă meșterul",
-      allHandymen: "← Toți meșterii",
+      allHandymen: "Toți meșterii",
       detailsTitle: "Detalii",
       saved: "Salvat.",
       deleteHandyman: "Șterge meșterul",
@@ -1043,7 +1045,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Alege conversația în WhatsApp",
       drafting: "Se scrie mesajul…",
       draftFailed: "Mesajul nu a putut fi scris. Încearcă din nou.",
-      messageTo: (recipient) => `Mesaj către ${recipient}`,
       messageToChosenChat: "Mesaj pentru o conversație aleasă în WhatsApp",
       messageRoLabel: "Mesaj",
       messageEnLabel: "Mesaj (engleză)",
@@ -1053,8 +1054,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       romanianOutdated:
         "Ai modificat textul în engleză. Actualizează textul în română înainte de trimitere.",
       openInWhatsApp: "Deschide în WhatsApp",
+      savedInHistoryHint: "Mesajul rămâne salvat în istoricul problemei.",
       sharePhotos: "Trimite fotografiile",
       changeRecipient: "Alege pe altcineva",
+      change: "Schimbă",
       saveAsHandymanTitle: "Îl salvezi ca meșter pentru data viitoare?",
       saveAsHandyman: "Salvează meșterul",
       notNow: "Nu acum",
