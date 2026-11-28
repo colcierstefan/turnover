@@ -1,9 +1,11 @@
 import type { ComponentProps } from "react";
 
 const VARIANT_CLASSES = {
-  primary: "bg-foreground text-background",
-  secondary: "border border-foreground/20",
-  danger: "border border-red-600 text-red-600",
+  primary: "bg-accent text-white",
+  secondary: "border-[1.5px] border-line-strong bg-surface text-foreground",
+  "accent-outline":
+    "border-[1.5px] border-accent bg-surface text-accent-strong",
+  danger: "border-[1.5px] border-emergency bg-surface text-emergency-text",
 };
 
 export default function Button({
@@ -15,7 +17,7 @@ export default function Button({
 >) {
   return (
     <button
-      className={`rounded px-4 py-2 text-center font-medium disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-center text-[15px] font-semibold disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     />
   );

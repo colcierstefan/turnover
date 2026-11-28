@@ -37,7 +37,7 @@ export default function ApplianceForm({
         <input type="hidden" name="applianceId" value={target.applianceId} />
       )}
       <ApplianceFields values={values} language={language} />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {isCreate ? text.appliance.addAppliance : text.save}
       </Button>

@@ -13,30 +13,39 @@ export default function OrganizationContactPhoneForm({
   contactPhone,
   language,
 }: Readonly<{ contactPhone: string | null; language: UserLanguage }>) {
-  const text = MANAGER_TEXT[language].team;
+  const text = MANAGER_TEXT[language];
   const [state, formAction, isPending] = useActionState(
     updateContactPhone,
     null,
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <p className="text-sm opacity-70">{text.emergencyContactIntro}</p>
-      <Input
-        label={text.contactPhoneLabel}
-        name="contactPhone"
-        type="tel"
-        placeholder="+40 712 345 678"
-        defaultValue={contactPhone ?? ""}
-        required
-      />
+    <form action={formAction} className="flex flex-col gap-2.5">
+      <div className="flex items-end gap-2">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Input
+            label={text.team.contactPhoneLabel}
+            name="contactPhone"
+            type="tel"
+            placeholder="+40 712 345 678"
+            defaultValue={contactPhone ?? ""}
+            className="tabular-nums"
+            required
+          />
+        </div>
+        <Button type="submit" disabled={isPending}>
+          {text.save}
+        </Button>
+      </div>
+      <p className="text-[13px] leading-[18px] text-muted">
+        {text.team.emergencyContactIntro}
+      </p>
       {state && "error" in state && (
-        <p className="text-sm text-red-600">{state.error}</p>
+        <p className="text-sm text-emergency-text">{state.error}</p>
       )}
-      {state && "isSaved" in state && <p className="text-sm">{text.saved}</p>}
-      <Button type="submit" disabled={isPending}>
-        {text.savePhone}
-      </Button>
+      {state && "isSaved" in state && (
+        <p className="text-sm text-accent-strong">{text.team.saved}</p>
+      )}
     </form>
   );
 }

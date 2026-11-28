@@ -33,7 +33,7 @@ export default function OrganizationCreateForm({
         placeholder="+40 712 345 678"
         required
       />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {text.createOrganization}
       </Button>

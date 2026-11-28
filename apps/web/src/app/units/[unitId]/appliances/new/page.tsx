@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import Link from "next/link";
 
 import unitService from "@turnover/core/unit/services/unit.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
+import PageHeader from "@/components/page-header";
+import ApplianceAddMethodTabs from "@/features/appliance/components/appliance/appliance-add-method-tabs";
 import ApplianceForm from "@/features/appliance/components/appliance/appliance-form";
 import DocumentUploadForm from "@/features/appliance/components/document/document-upload-form";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
@@ -34,51 +35,73 @@ async function NewAppliance({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
-        <Link href={`/units/${unit.id}`} className="text-sm opacity-70">
-          ← {unit.name}
-        </Link>
-        <h1 className="text-2xl font-semibold">{text.title}</h1>
-        <Card title={text.labelPhotoTitle}>
-          <p className="text-sm opacity-70">{text.labelPhotoIntro}</p>
-          <DocumentUploadForm
-            unitId={unit.id}
-            kind="LABEL_PHOTO"
-            accept="image/*"
-            submitLabel={text.readLabel}
-            pendingLabel={text.readingLabel}
-            language={user.language}
-          />
-        </Card>
-        <Card title={text.invoiceTitle}>
-          <p className="text-sm opacity-70">{text.invoiceIntro}</p>
-          <DocumentUploadForm
-            unitId={unit.id}
-            kind="INVOICE"
-            accept="image/*,application/pdf"
-            submitLabel={text.readInvoice}
-            pendingLabel={text.readingInvoice}
-            language={user.language}
-          />
-        </Card>
-        <Card title={text.manualTitle}>
-          <ApplianceForm
-            target={{ unitId: unit.id }}
-            values={{
-              category: "",
-              brand: "",
-              model: "",
-              serialNumber: "",
-              manufactureDate: "",
-              purchaseDate: "",
-              purchasePriceRon: "",
-              warrantyUntil: "",
-              notes: "",
-            }}
-            language={user.language}
-          />
-        </Card>
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 pt-2 pb-28">
+        <PageHeader
+          title={text.title}
+          back={{ href: `/units/${unit.id}`, label: unit.name }}
+        />
+        <ApplianceAddMethodTabs
+          label={text.addMethodLabel}
+          methods={[
+            {
+              label: text.labelTab,
+              panel: (
+                <Card title={text.labelPhotoTitle}>
+                  <p className="text-sm text-muted">{text.labelPhotoIntro}</p>
+                  <DocumentUploadForm
+                    unitId={unit.id}
+                    kind="LABEL_PHOTO"
+                    accept="image/*"
+                    pickLabel={text.choosePhoto}
+                    submitLabel={text.readLabel}
+                    pendingLabel={text.readingLabel}
+                    language={user.language}
+                  />
+                </Card>
+              ),
+            },
+            {
+              label: text.invoiceTab,
+              panel: (
+                <Card title={text.invoiceTitle}>
+                  <p className="text-sm text-muted">{text.invoiceIntro}</p>
+                  <DocumentUploadForm
+                    unitId={unit.id}
+                    kind="INVOICE"
+                    accept="image/*,application/pdf"
+                    pickLabel={text.choosePhotoOrPdf}
+                    submitLabel={text.readInvoice}
+                    pendingLabel={text.readingInvoice}
+                    language={user.language}
+                  />
+                </Card>
+              ),
+            },
+            {
+              label: text.manualTab,
+              panel: (
+                <Card title={text.manualTitle}>
+                  <ApplianceForm
+                    target={{ unitId: unit.id }}
+                    values={{
+                      category: "",
+                      brand: "",
+                      model: "",
+                      serialNumber: "",
+                      manufactureDate: "",
+                      purchaseDate: "",
+                      purchasePriceRon: "",
+                      warrantyUntil: "",
+                      notes: "",
+                    }}
+                    language={user.language}
+                  />
+                </Card>
+              ),
+            },
+          ]}
+        />
       </main>
     </>
   );

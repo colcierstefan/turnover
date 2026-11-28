@@ -15,6 +15,11 @@ import Button from "@/components/button";
 import Input from "@/components/input";
 import { submitIssueReport } from "@/features/issue/actions/issue-report.actions";
 
+const SUITCASE_ICON =
+  "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM8 7v13M16 7v13";
+const SPARKLE_ICON =
+  "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z";
+
 export default function IssueReportForm({
   reportToken,
   language,
@@ -26,6 +31,7 @@ export default function IssueReportForm({
 }>) {
   const text = ISSUE_REPORT_TEXT[language];
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [photoNames, setPhotoNames] = useState<ReadonlyArray<string>>([]);
   const [error, formAction, isPending] = useActionState(
     async (_previousError: string | null, formData: FormData) => {
       try {
@@ -45,59 +51,105 @@ export default function IssueReportForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <form action={formAction} className="flex flex-1 flex-col gap-5">
       <input type="hidden" name="reportToken" value={reportToken} />
       <input type="hidden" name="reporterLanguage" value={language} />
-      <fieldset className="flex flex-col gap-2 text-sm">
-        <legend className="mb-1 font-medium">{text.roleLabel}</legend>
-        <div className="flex gap-2">
+      <label className="flex flex-col gap-2">
+        <span className="text-sm font-semibold">{text.descriptionLabel}</span>
+        <textarea
+          name="description"
+          required
+          maxLength={2000}
+          rows={5}
+          placeholder={text.descriptionPlaceholder}
+          className="min-h-32 resize-none rounded-[14px] border-[1.5px] border-line-strong bg-surface p-3.5 text-base leading-6 text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+        />
+      </label>
+      <div className="flex flex-col gap-2">
+        <span id="report-photos-label" className="text-sm font-semibold">
+          {text.photosLabel}
+        </span>
+        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed border-line-strong bg-surface p-4 text-center has-focus-visible:border-accent">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="text-accent"
+          >
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+          </svg>
+          <span className="text-[15px] font-semibold text-accent-strong">
+            {text.addPhotos}
+          </span>
+          {photoNames.length > 0 && (
+            <span className="text-[13px] break-all text-muted">
+              {photoNames.join(", ")}
+            </span>
+          )}
+          <input
+            type="file"
+            name="photos"
+            multiple
+            accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
+            aria-describedby="report-photos-label"
+            className="sr-only"
+            onChange={(event) => {
+              const photos = Array.from(event.target.files ?? []);
+              setPhotoNames(photos.map((photo) => photo.name));
+              setPhotoError(checkPhotos(photos, text));
+            }}
+          />
+        </label>
+      </div>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="sr-only">{text.roleLabel}</legend>
+        <div className="grid grid-cols-2 gap-2.5">
           {(["GUEST", "CLEANER"] as const).map((role) => (
             <label
               key={role}
-              className="flex flex-1 items-center gap-2 rounded border border-foreground/20 px-3 py-2 has-checked:border-foreground"
+              className="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[15px] font-semibold text-foreground-soft has-checked:border-accent has-checked:bg-accent-tint has-checked:text-accent-strong has-focus-visible:outline-2 has-focus-visible:outline-accent"
             >
               <input
                 type="radio"
                 name="reporterRole"
                 value={role}
                 defaultChecked={role === "GUEST"}
+                className="sr-only"
               />
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <path d={role === "GUEST" ? SUITCASE_ICON : SPARKLE_ICON} />
+              </svg>
               {role === "GUEST" ? text.guest : text.cleaner}
             </label>
           ))}
         </div>
       </fieldset>
       <Input label={text.nameLabel} name="reporterName" maxLength={100} />
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">{text.descriptionLabel}</span>
-        <textarea
-          name="description"
-          required
-          maxLength={2000}
-          rows={4}
-          placeholder={text.descriptionPlaceholder}
-          className="rounded border border-foreground/20 bg-background px-3 py-2 text-base"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">{text.photosLabel}</span>
-        <input
-          type="file"
-          name="photos"
-          multiple
-          accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
-          className="text-sm"
-          onChange={(event) =>
-            setPhotoError(
-              checkPhotos(Array.from(event.target.files ?? []), text),
-            )
-          }
-        />
-      </label>
       {(photoError ?? error) && (
-        <p className="text-sm text-red-600">{photoError ?? error}</p>
+        <p className="text-sm text-emergency-text">{photoError ?? error}</p>
       )}
-      <Button type="submit" disabled={isPending || photoError !== null}>
+      <Button
+        type="submit"
+        disabled={isPending || photoError !== null}
+        className="mt-auto w-full"
+      >
         {isPending ? text.sending : text.submit}
       </Button>
     </form>

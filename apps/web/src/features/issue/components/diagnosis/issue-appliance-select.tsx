@@ -28,8 +28,10 @@ export default function IssueApplianceSelect({
   const [isPending, startTransition] = useTransition();
 
   return (
-    <label className="flex flex-col gap-1 text-sm">
-      <span className="font-medium">{text.issue.applianceLabel}</span>
+    <label className="flex flex-col gap-1.5">
+      <span className="text-[13px] font-semibold text-foreground-soft">
+        {text.issue.applianceLabel}
+      </span>
       <select
         value={applianceId ?? ""}
         disabled={isPending}
@@ -39,7 +41,7 @@ export default function IssueApplianceSelect({
             changeIssueAppliance({ issueId, applianceId: selected }),
           );
         }}
-        className="rounded border border-foreground/20 bg-background px-3 py-2 text-base disabled:opacity-50"
+        className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-[15px] text-foreground focus:border-accent focus:outline-none disabled:opacity-50"
       >
         <option value="">{text.issue.noAppliance}</option>
         {appliances.map((appliance) => (

@@ -6,7 +6,12 @@ import type {
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Card from "@/components/card";
+import StatusChip from "@/components/status-chip";
+import IssueStepList from "@/features/issue/components/issue/issue-step-list";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+
+const SECTION_LABEL_CLASS =
+  "text-xs font-semibold tracking-wider text-muted uppercase";
 
 export default function IssueReporterDetails({
   issue,
@@ -41,12 +46,16 @@ export default function IssueReporterDetails({
   return (
     <Card>
       {issue.emergencyType && (
-        <span className="self-start rounded bg-red-600 px-2 py-0.5 text-xs font-medium text-white">
-          {listText.emergency(listText.emergencyTypes[issue.emergencyType])}
+        <span className="self-start">
+          <StatusChip tone="emergency">
+            {listText.emergency(listText.emergencyTypes[issue.emergencyType])}
+          </StatusChip>
         </span>
       )}
-      <p className="whitespace-pre-line">{issue.description}</p>
-      <p className="text-sm opacity-70">
+      <p className="text-[15px] leading-[22px] whitespace-pre-line">
+        {issue.description}
+      </p>
+      <p className="text-[13px] leading-[18px] text-muted">
         {[listText.reporterRoles[issue.reporterRole], issue.reporterName]
           .filter(Boolean)
           .join(", ")}{" "}
@@ -54,7 +63,7 @@ export default function IssueReporterDetails({
       </p>
       {issue.photos.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-medium">{text.photosTitle}</h3>
+          <h3 className={SECTION_LABEL_CLASS}>{text.photosTitle}</h3>
           <div className="grid grid-cols-3 gap-2">
             {issue.photos.map((photo, index) => (
               <a
@@ -66,7 +75,7 @@ export default function IssueReporterDetails({
                 <img
                   src={`/units/${issue.unitId}/issues/${issue.id}/photos/${photo.id}`}
                   alt={text.photoAlt(index + 1)}
-                  className="aspect-square w-full rounded object-cover"
+                  className="aspect-square w-full rounded-xl bg-surface-muted object-cover"
                 />
               </a>
             ))}
@@ -75,11 +84,11 @@ export default function IssueReporterDetails({
       )}
       {issue.followUps.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-medium">{text.followUpsTitle}</h3>
+          <h3 className={SECTION_LABEL_CLASS}>{text.followUpsTitle}</h3>
           <dl className="flex flex-col gap-2 text-sm">
             {issue.followUps.map((followUp) => (
               <div key={followUp.id}>
-                <dt className="opacity-70">{followUp.question}</dt>
+                <dt className="text-muted">{followUp.question}</dt>
                 <dd>{followUp.answer || text.noAnswer}</dd>
               </div>
             ))}
@@ -88,14 +97,12 @@ export default function IssueReporterDetails({
       )}
       {issue.selfHelpTips && issue.selfHelpTips.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="font-medium">{text.tipsTitle}</h3>
-          <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
-            {issue.selfHelpTips.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ol>
+          <h3 className={SECTION_LABEL_CLASS}>{text.tipsTitle}</h3>
+          <IssueStepList steps={issue.selfHelpTips} />
           {issue.resolution === "FIXED_BY_REPORTER" && (
-            <p className="text-sm">{text.fixedByReporter}</p>
+            <p className="text-sm font-semibold text-accent-strong">
+              {text.fixedByReporter}
+            </p>
           )}
         </div>
       )}

@@ -64,15 +64,20 @@ type ManagerText = {
     handymen: string;
     settings: string;
     logOut: string;
+    account: string;
+    mainNavigation: string;
   };
   copyLink: string;
   copied: string;
   save: string;
   backToUnit: string;
   chooseLanguage: string;
+  changeLanguageLater: string;
+  languageOption: { name: string; description: string };
   settings: { title: string; language: string };
   chat: {
     title: string;
+    readOnly: string;
     intro: string;
     examples: ReadonlyArray<string>;
     you: string;
@@ -121,7 +126,8 @@ type ManagerText = {
     detailsTitle: string;
     deleteUnit: string;
     deleteConfirm: (unitName: string, contents: UnitContents) => string;
-    repairTotals: (thisYear: string, allTime: string) => string;
+    repairsThisYear: string;
+    repairsAllTime: string;
   };
   reportLink: {
     title: string;
@@ -232,7 +238,6 @@ type ManagerText = {
     chooseChatInWhatsApp: string;
     drafting: string;
     draftFailed: string;
-    messageTo: (recipient: string) => string;
     messageToChosenChat: string;
     messageRoLabel: string;
     messageEnLabel: string;
@@ -241,8 +246,10 @@ type ManagerText = {
     updatingRomanian: string;
     romanianOutdated: string;
     openInWhatsApp: string;
+    savedInHistoryHint: string;
     sharePhotos: string;
     changeRecipient: string;
+    change: string;
     saveAsHandymanTitle: string;
     saveAsHandyman: string;
     notNow: string;
@@ -294,6 +301,12 @@ type ManagerText = {
     readingInvoice: string;
     manualTitle: string;
     fileTooLarge: string;
+    addMethodLabel: string;
+    labelTab: string;
+    invoiceTab: string;
+    manualTab: string;
+    choosePhoto: string;
+    choosePhotoOrPdf: string;
   };
   documentReview: {
     titleInvoice: string;
@@ -309,18 +322,19 @@ type ManagerText = {
     uploadedOn: (date: string) => string;
     discard: string;
     discardConfirm: string;
+    readFromPhoto: string;
+    readFromInvoice: string;
+    fillIn: string;
+    rowPosition: (position: number, total: number) => string;
   };
   team: {
     title: string;
-    membersTitle: string;
     owner: string;
     manager: string;
     remove: string;
-    emergencyContactTitle: string;
     emergencyContactIntro: string;
     contactPhoneLabel: string;
     saved: string;
-    savePhone: string;
     inviteTitle: string;
     managerEmailLabel: string;
     createInvite: string;
@@ -389,15 +403,23 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       handymen: "Handymen",
       settings: "Settings",
       logOut: "Log out",
+      account: "Account and settings",
+      mainNavigation: "Main navigation",
     },
     copyLink: "Copy link",
     copied: "Copied",
     save: "Save",
     backToUnit: "← Back to unit",
     chooseLanguage: "Choose your language",
+    changeLanguageLater: "You can change it anytime in Settings.",
+    languageOption: {
+      name: "English",
+      description: "App in English, messages sent in Romanian",
+    },
     settings: { title: "Settings", language: "Language" },
     chat: {
       title: "Chat",
+      readOnly: "Read only",
       intro:
         "Ask about your issues, units, appliances, handymen and repair costs. The chat only reads; it changes nothing, and it is gone when you leave the page.",
       examples: [
@@ -444,7 +466,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       addUnit: "Add unit",
     },
     unit: {
-      allUnits: "← All units",
+      allUnits: "Units",
       openIssuesTitle: "Open issues",
       reportIssue: "Report an issue",
       appliancesTitle: "Appliances",
@@ -460,8 +482,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
             : "";
         return `Delete ${unitName}?${deletedContents} This cannot be undone.`;
       },
-      repairTotals: (thisYear, allTime) =>
-        `This year: ${thisYear} · All time: ${allTime}`,
+      repairsThisYear: "Repairs this year",
+      repairsAllTime: "Repairs in total",
     },
     reportLink: {
       title: "Report link",
@@ -592,7 +614,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Trades",
       notesLabel: "Notes (optional)",
       addHandyman: "Add handyman",
-      allHandymen: "← All handymen",
+      allHandymen: "All handymen",
       detailsTitle: "Details",
       saved: "Saved.",
       deleteHandyman: "Delete handyman",
@@ -613,7 +635,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Choose the chat in WhatsApp",
       drafting: "Writing the message…",
       draftFailed: "Could not write the message. Try again.",
-      messageTo: (recipient) => `Message to ${recipient}`,
       messageToChosenChat: "Message for a chat you choose in WhatsApp",
       messageRoLabel: "Message (Romanian)",
       messageEnLabel: "Message (English, edit here)",
@@ -623,8 +644,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       romanianOutdated:
         "You changed the English. Update the Romanian text before sending.",
       openInWhatsApp: "Open in WhatsApp",
+      savedInHistoryHint: "The message stays saved in the issue history.",
       sharePhotos: "Share photos",
       changeRecipient: "Choose someone else",
+      change: "Change",
       saveAsHandymanTitle: "Save as a handyman for next time?",
       saveAsHandyman: "Save handyman",
       notNow: "Not now",
@@ -713,6 +736,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       readingInvoice: "Reading the invoice…",
       manualTitle: "Enter by hand",
       fileTooLarge: "The file is over 10 MB.",
+      addMethodLabel: "How to add the appliance",
+      labelTab: "Label",
+      invoiceTab: "Invoice",
+      manualTab: "By hand",
+      choosePhoto: "Take or choose a photo",
+      choosePhotoOrPdf: "Choose a photo or PDF",
     },
     documentReview: {
       titleInvoice: "Review invoice",
@@ -729,19 +758,20 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       uploadedOn: (date) => `Uploaded ${date}`,
       discard: "Discard",
       discardConfirm: "Discard this upload? The file is deleted.",
+      readFromPhoto: "Read from photo",
+      readFromInvoice: "From invoice",
+      fillIn: "Fill in",
+      rowPosition: (position, total) => `${position} of ${total}`,
     },
     team: {
       title: "Team",
-      membersTitle: "Members",
       owner: "Owner",
       manager: "Manager",
       remove: "Remove",
-      emergencyContactTitle: "Emergency contact",
       emergencyContactIntro:
         "Guests and cleaners see this number when they report an emergency.",
       contactPhoneLabel: "Contact phone",
       saved: "Saved.",
-      savePhone: "Save phone",
       inviteTitle: "Invite a manager",
       managerEmailLabel: "Manager email",
       createInvite: "Create invite link",
@@ -807,15 +837,23 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       handymen: "Meșteri",
       settings: "Setări",
       logOut: "Deconectare",
+      account: "Cont și setări",
+      mainNavigation: "Navigare principală",
     },
     copyLink: "Copiază linkul",
     copied: "Copiat",
     save: "Salvează",
     backToUnit: "← Înapoi la unitate",
     chooseLanguage: "Alege limba",
+    changeLanguageLater: "O poți schimba oricând din Setări.",
+    languageOption: {
+      name: "Română",
+      description: "Aplicația și mesajele către meșteri",
+    },
     settings: { title: "Setări", language: "Limba" },
     chat: {
       title: "Chat",
+      readOnly: "Doar citire",
       intro:
         "Întreabă despre probleme, unități, aparate, meșteri și costurile reparațiilor. Chatul doar citește; nu schimbă nimic și dispare când părăsești pagina.",
       examples: [
@@ -863,7 +901,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       addUnit: "Adaugă unitatea",
     },
     unit: {
-      allUnits: "← Toate unitățile",
+      allUnits: "Unități",
       openIssuesTitle: "Probleme deschise",
       reportIssue: "Raportează o problemă",
       appliancesTitle: "Aparate",
@@ -879,8 +917,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
             : "";
         return `Ștergi ${unitName}?${deletedContents} Acțiunea nu poate fi anulată.`;
       },
-      repairTotals: (thisYear, allTime) =>
-        `Anul acesta: ${thisYear} · În total: ${allTime}`,
+      repairsThisYear: "Reparații anul acesta",
+      repairsAllTime: "Reparații în total",
     },
     reportLink: {
       title: "Link de raportare",
@@ -1016,7 +1054,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Meserii",
       notesLabel: "Notițe (opțional)",
       addHandyman: "Adaugă meșterul",
-      allHandymen: "← Toți meșterii",
+      allHandymen: "Toți meșterii",
       detailsTitle: "Detalii",
       saved: "Salvat.",
       deleteHandyman: "Șterge meșterul",
@@ -1037,7 +1075,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Alege conversația în WhatsApp",
       drafting: "Se scrie mesajul…",
       draftFailed: "Mesajul nu a putut fi scris. Încearcă din nou.",
-      messageTo: (recipient) => `Mesaj către ${recipient}`,
       messageToChosenChat: "Mesaj pentru o conversație aleasă în WhatsApp",
       messageRoLabel: "Mesaj",
       messageEnLabel: "Mesaj (engleză)",
@@ -1047,8 +1084,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       romanianOutdated:
         "Ai modificat textul în engleză. Actualizează textul în română înainte de trimitere.",
       openInWhatsApp: "Deschide în WhatsApp",
+      savedInHistoryHint: "Mesajul rămâne salvat în istoricul problemei.",
       sharePhotos: "Trimite fotografiile",
       changeRecipient: "Alege pe altcineva",
+      change: "Schimbă",
       saveAsHandymanTitle: "Îl salvezi ca meșter pentru data viitoare?",
       saveAsHandyman: "Salvează meșterul",
       notNow: "Nu acum",
@@ -1137,6 +1176,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       readingInvoice: "Se citește factura…",
       manualTitle: "Introdu manual",
       fileTooLarge: "Fișierul are peste 10 MB.",
+      addMethodLabel: "Cum adaugi aparatul",
+      labelTab: "Etichetă",
+      invoiceTab: "Factură",
+      manualTab: "Manual",
+      choosePhoto: "Fă sau alege o poză",
+      choosePhotoOrPdf: "Alege o poză sau un PDF",
     },
     documentReview: {
       titleInvoice: "Verifică factura",
@@ -1154,19 +1199,20 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       uploadedOn: (date) => `Încărcat pe ${date}`,
       discard: "Renunță",
       discardConfirm: "Renunți la acest fișier? Fișierul se șterge.",
+      readFromPhoto: "Citit din poză",
+      readFromInvoice: "Din factură",
+      fillIn: "Completează",
+      rowPosition: (position, total) => `${position} din ${total}`,
     },
     team: {
       title: "Echipă",
-      membersTitle: "Membri",
       owner: "Proprietar",
       manager: "Manager",
       remove: "Elimină",
-      emergencyContactTitle: "Contact de urgență",
       emergencyContactIntro:
         "Oaspeții și personalul de curățenie văd acest număr când raportează o urgență.",
       contactPhoneLabel: "Telefon de contact",
       saved: "Salvat.",
-      savePhone: "Salvează telefonul",
       inviteTitle: "Invită un manager",
       managerEmailLabel: "Emailul managerului",
       createInvite: "Creează linkul de invitație",

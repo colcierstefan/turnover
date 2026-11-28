@@ -46,9 +46,15 @@ export default function IssueReportFollowUpForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <h2 className="text-xl font-semibold">{text.followUpsTitle}</h2>
-      <p className="text-sm opacity-70">{text.followUpsIntro}</p>
+    <form action={formAction} className="flex flex-1 flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <h2 className="text-[28px] leading-[34px] font-bold tracking-tight">
+          {text.followUpsTitle}
+        </h2>
+        <p className="text-base leading-6 text-foreground-soft">
+          {text.followUpsIntro}
+        </p>
+      </div>
       {followUps.map((followUp) => (
         <Input
           key={followUp.id}
@@ -58,8 +64,8 @@ export default function IssueReportFollowUpForm({
           maxLength={1000}
         />
       ))}
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" disabled={isPending}>
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      <Button type="submit" disabled={isPending} className="mt-auto w-full">
         {isPending ? text.sending : text.continue}
       </Button>
     </form>

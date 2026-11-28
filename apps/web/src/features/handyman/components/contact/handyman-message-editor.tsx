@@ -11,10 +11,16 @@ import {
   recordHandymanMessage,
   translateHandymanMessage,
 } from "@/features/handyman/actions/handyman.actions";
+import HandymanAvatar from "@/features/handyman/components/handyman/handyman-avatar";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TEXTAREA_CLASSES =
-  "rounded border border-foreground/20 bg-background px-3 py-2 text-base";
+  "rounded-[14px] border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-[15px] leading-[22px] text-foreground focus:border-accent focus:outline-none";
+
+const LABEL_CLASSES = "text-[13px] font-semibold text-foreground-soft";
+
+const WHATSAPP_BUTTON_CLASSES =
+  "flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-whatsapp px-5 text-base font-semibold text-white";
 
 export default function HandymanMessageEditor({
   issueId,
@@ -66,15 +72,36 @@ export default function HandymanMessageEditor({
     });
 
   return (
-    <div className="flex flex-col gap-4">
-      <h3 className="font-medium">
-        {draft.recipientLabel
-          ? text.messageTo(draft.recipientLabel)
-          : text.messageToChosenChat}
-      </h3>
+    <div className="flex flex-col gap-3.5">
+      <div className="flex items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
+        <HandymanAvatar
+          name={
+            draft.recipient.kind === "PHONE"
+              ? draft.recipient.name
+              : draft.recipientLabel
+          }
+        />
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-base leading-[22px] font-semibold">
+            {draft.recipientLabel ?? text.messageToChosenChat}
+          </span>
+          {draft.phone && draft.phone !== draft.recipientLabel && (
+            <span className="text-[13px] leading-[18px] text-muted tabular-nums">
+              {draft.phone}
+            </span>
+          )}
+        </span>
+        <button
+          type="button"
+          onClick={onChangeRecipient}
+          className="-mr-1 flex min-h-11 items-center px-1 text-[13px] font-semibold text-accent-strong"
+        >
+          {text.change}
+        </button>
+      </div>
       {textEn === null ? (
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">{text.messageRoLabel}</span>
+        <label className="flex flex-col gap-1.5">
+          <span className={LABEL_CLASSES}>{text.messageRoLabel}</span>
           <textarea
             value={textRo}
             rows={8}
@@ -85,8 +112,8 @@ export default function HandymanMessageEditor({
         </label>
       ) : (
         <>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">{text.messageEnLabel}</span>
+          <label className="flex flex-col gap-1.5">
+            <span className={LABEL_CLASSES}>{text.messageEnLabel}</span>
             <textarea
               value={textEn}
               rows={8}
@@ -98,16 +125,20 @@ export default function HandymanMessageEditor({
               className={TEXTAREA_CLASSES}
             />
           </label>
-          <div className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">{text.romanianPreviewLabel}</span>
-            <p
-              className={`rounded bg-foreground/5 px-3 py-2 whitespace-pre-wrap ${isRomanianOutdated ? "opacity-50" : ""}`}
-            >
-              {textRo}
-            </p>
+          <div className="flex flex-col gap-1.5">
+            <span className={LABEL_CLASSES}>{text.romanianPreviewLabel}</span>
+            <div className="rounded-2xl bg-whatsapp-chat p-3">
+              <p
+                className={`ml-6 rounded-[14px] rounded-br-[4px] bg-whatsapp-bubble px-3 py-2.5 text-sm leading-5 whitespace-pre-wrap text-foreground ${isRomanianOutdated ? "opacity-50" : ""}`}
+              >
+                {textRo}
+              </p>
+            </div>
           </div>
           {isRomanianOutdated && (
-            <p className="text-sm text-amber-700">{text.romanianOutdated}</p>
+            <p className="text-sm text-attention-text">
+              {text.romanianOutdated}
+            </p>
           )}
           <Button
             type="button"
@@ -119,25 +150,51 @@ export default function HandymanMessageEditor({
           </Button>
         </>
       )}
-      {canSend ? (
-        <a
-          href={buildWhatsAppUrl(draft.phone, textRo)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={recordOpened}
-          aria-disabled={isRecording}
-          className="rounded bg-green-600 px-4 py-2 text-center font-medium text-white"
-        >
-          {text.openInWhatsApp}
-        </a>
-      ) : (
-        <Button type="button" disabled>
-          {text.openInWhatsApp}
-        </Button>
-      )}
-      <Button type="button" variant="secondary" onClick={onChangeRecipient}>
-        {text.changeRecipient}
-      </Button>
+      <div className="flex flex-col gap-2">
+        {canSend ? (
+          <a
+            href={buildWhatsAppUrl(draft.phone, textRo)}
+            target="_blank"
+            rel="noreferrer"
+            onClick={recordOpened}
+            aria-disabled={isRecording}
+            className={WHATSAPP_BUTTON_CLASSES}
+          >
+            <WhatsAppIcon />
+            {text.openInWhatsApp}
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className={`${WHATSAPP_BUTTON_CLASSES} opacity-50`}
+          >
+            <WhatsAppIcon />
+            {text.openInWhatsApp}
+          </button>
+        )}
+        <p className="text-center text-xs text-muted">
+          {text.savedInHistoryHint}
+        </p>
+      </div>
     </div>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
   );
 }

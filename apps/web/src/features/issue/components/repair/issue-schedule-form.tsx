@@ -27,9 +27,9 @@ export default function IssueScheduleForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <form action={formAction} className="flex flex-col gap-3.5">
       <input type="hidden" name="issueId" value={issueId} />
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5">
         <Input
           label={text.visitDateLabel}
           name="scheduledFor"
@@ -44,8 +44,13 @@ export default function IssueScheduleForm({
           defaultValue={scheduledTime ?? ""}
         />
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" variant="secondary" disabled={isPending}>
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      <Button
+        type="submit"
+        variant="secondary"
+        disabled={isPending}
+        className="w-full"
+      >
         {text.saveVisit}
       </Button>
     </form>
