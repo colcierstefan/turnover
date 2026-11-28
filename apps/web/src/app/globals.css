@@ -32,6 +32,10 @@
   --color-neutral: #6b8a97;
   --color-neutral-tint: #e8eef1;
   --color-neutral-text: #34505c;
+
+  --color-whatsapp: #0f6b35;
+  --color-whatsapp-chat: #efeae2;
+  --color-whatsapp-bubble: #dcf3e1;
 }
 
 body {

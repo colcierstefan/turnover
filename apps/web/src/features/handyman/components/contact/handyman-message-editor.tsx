@@ -20,7 +20,7 @@ const TEXTAREA_CLASSES =
 const LABEL_CLASSES = "text-[13px] font-semibold text-foreground-soft";
 
 const WHATSAPP_BUTTON_CLASSES =
-  "flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-[#0F6B35] px-5 text-base font-semibold text-white";
+  "flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-whatsapp px-5 text-base font-semibold text-white";
 
 export default function HandymanMessageEditor({
   issueId,
@@ -127,9 +127,9 @@ export default function HandymanMessageEditor({
           </label>
           <div className="flex flex-col gap-1.5">
             <span className={LABEL_CLASSES}>{text.romanianPreviewLabel}</span>
-            <div className="rounded-2xl bg-[#EFEAE2] p-3">
+            <div className="rounded-2xl bg-whatsapp-chat p-3">
               <p
-                className={`ml-6 rounded-[14px] rounded-br-[4px] bg-[#DCF3E1] px-3 py-2.5 text-sm leading-5 whitespace-pre-wrap text-foreground ${isRomanianOutdated ? "opacity-50" : ""}`}
+                className={`ml-6 rounded-[14px] rounded-br-[4px] bg-whatsapp-bubble px-3 py-2.5 text-sm leading-5 whitespace-pre-wrap text-foreground ${isRomanianOutdated ? "opacity-50" : ""}`}
               >
                 {textRo}
               </p>
