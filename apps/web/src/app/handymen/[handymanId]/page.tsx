@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import HandymanDeleteButton from "@/features/handyman/components/handyman/handyman-delete-button";
 import HandymanEditForm from "@/features/handyman/components/handyman/handyman-edit-form";
@@ -30,8 +30,8 @@ async function Handyman({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link href="/handymen" className="text-sm opacity-70">
           {text.allHandymen}
         </Link>

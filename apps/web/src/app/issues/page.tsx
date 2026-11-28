@@ -4,7 +4,9 @@ import Link from "next/link";
 import { ISSUE_SUMMARY_MIN_OPEN_ISSUES } from "@turnover/core/issue/constants/issue.constants";
 import issueService from "@turnover/core/issue/services/issue.service";
 
-import AppHeader from "@/components/app-header";
+import AppAccountMenu from "@/components/app-account-menu";
+import AppTabBar from "@/components/app-tab-bar";
+import PageHeader from "@/components/page-header";
 import IssueOpenList from "@/features/issue/components/issue/issue-open-list";
 import IssueRepairList from "@/features/issue/components/repair/issue-repair-list";
 import IssueSummaryCard from "@/features/issue/components/summary/issue-summary-card";
@@ -33,9 +35,17 @@ async function Issues({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
-        <h1 className="text-2xl font-semibold">{text.title}</h1>
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
+        <PageHeader
+          title={text.title}
+          action={
+            <AppAccountMenu
+              userName={user.name ?? user.email}
+              language={user.language}
+            />
+          }
+        />
         <nav className="flex gap-2">
           <Link href="/issues" className={tabClass(!isClosedTab)}>
             {text.openTab}

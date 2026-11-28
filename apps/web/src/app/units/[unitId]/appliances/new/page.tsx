@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import unitService from "@turnover/core/unit/services/unit.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import ApplianceForm from "@/features/appliance/components/appliance/appliance-form";
 import DocumentUploadForm from "@/features/appliance/components/document/document-upload-form";
@@ -34,8 +34,8 @@ async function NewAppliance({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link href={`/units/${unit.id}`} className="text-sm opacity-70">
           ← {unit.name}
         </Link>

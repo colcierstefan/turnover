@@ -5,7 +5,7 @@ import applianceService from "@turnover/core/appliance/services/appliance.servic
 import { toApplianceFormValues } from "@turnover/core/appliance/utils/appliance.utils";
 import issueService from "@turnover/core/issue/services/issue.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import ApplianceDeleteButton from "@/features/appliance/components/appliance/appliance-delete-button";
 import ApplianceForm from "@/features/appliance/components/appliance/appliance-form";
@@ -45,8 +45,8 @@ async function Appliance({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link
           href={`/units/${appliance.unitId}`}
           className="text-sm opacity-70"

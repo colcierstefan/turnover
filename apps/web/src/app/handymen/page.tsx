@@ -2,8 +2,10 @@ import { Suspense } from "react";
 
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 
-import AppHeader from "@/components/app-header";
+import AppAccountMenu from "@/components/app-account-menu";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
+import PageHeader from "@/components/page-header";
 import HandymanCreateForm from "@/features/handyman/components/handyman/handyman-create-form";
 import HandymanList from "@/features/handyman/components/handyman/handyman-list";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
@@ -24,12 +26,19 @@ async function Handymen() {
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{text.title}</h1>
-          <p className="text-sm opacity-70">{text.intro}</p>
-        </div>
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
+        <PageHeader
+          title={text.title}
+          action={
+            <AppAccountMenu
+              userName={user.name ?? user.email}
+              language={user.language}
+            />
+          }
+        >
+          <p className="text-sm text-muted">{text.intro}</p>
+        </PageHeader>
         <HandymanList handymen={handymen} language={user.language} />
         <Card title={text.addTitle}>
           <HandymanCreateForm language={user.language} />

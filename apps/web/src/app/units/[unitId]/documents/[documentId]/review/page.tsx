@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import documentService from "@turnover/core/appliance/services/document.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import DocumentDiscardButton from "@/features/appliance/components/document/document-discard-button";
 import DocumentReviewForm from "@/features/appliance/components/document/document-review-form";
@@ -37,8 +37,8 @@ async function DocumentReview({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link href={`/units/${document.unitId}`} className="text-sm opacity-70">
           {text.backToUnit}
         </Link>

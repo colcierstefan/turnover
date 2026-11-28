@@ -6,7 +6,7 @@ import documentService from "@turnover/core/appliance/services/document.service"
 import issueService from "@turnover/core/issue/services/issue.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import ApplianceList from "@/features/appliance/components/appliance/appliance-list";
 import DocumentUnreviewedList from "@/features/appliance/components/document/document-unreviewed-list";
@@ -66,8 +66,8 @@ async function Unit({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link href="/units" className="text-sm opacity-70">
           {text.allUnits}
         </Link>

@@ -64,6 +64,8 @@ type ManagerText = {
     handymen: string;
     settings: string;
     logOut: string;
+    account: string;
+    mainNavigation: string;
   };
   copyLink: string;
   copied: string;
@@ -389,6 +391,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       handymen: "Handymen",
       settings: "Settings",
       logOut: "Log out",
+      account: "Account and settings",
+      mainNavigation: "Main navigation",
     },
     copyLink: "Copy link",
     copied: "Copied",
@@ -807,6 +811,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       handymen: "Meșteri",
       settings: "Setări",
       logOut: "Deconectare",
+      account: "Cont și setări",
+      mainNavigation: "Navigare principală",
     },
     copyLink: "Copiază linkul",
     copied: "Copiat",

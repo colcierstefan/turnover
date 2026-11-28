@@ -6,10 +6,12 @@ export default function Input({
   ...props
 }: Readonly<ComponentProps<"input"> & { label: string }>) {
   return (
-    <label className="flex flex-col gap-1 text-sm">
-      <span className="font-medium">{label}</span>
+    <label className="flex flex-col gap-1.5">
+      <span className="text-[13px] font-semibold text-foreground-soft">
+        {label}
+      </span>
       <input
-        className={`rounded border border-foreground/20 bg-background px-3 py-2 text-base ${className}`}
+        className={`h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-3.5 text-base text-foreground focus:border-accent focus:outline-none ${className}`}
         {...props}
       />
     </label>

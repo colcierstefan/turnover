@@ -2,7 +2,7 @@ import { Suspense } from "react";
 
 import organizationService from "@turnover/core/organization/services/organization.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import OrganizationContactPhoneForm from "@/features/organization/components/team/organization-contact-phone-form";
 import OrganizationInviteForm from "@/features/organization/components/team/organization-invite-form";
@@ -30,8 +30,8 @@ async function Team() {
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <h1 className="text-2xl font-semibold">{text.title}</h1>
         <Card title={text.membersTitle}>
           <OrganizationMemberList

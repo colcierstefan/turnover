@@ -5,7 +5,7 @@ import applianceService from "@turnover/core/appliance/services/appliance.servic
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueService from "@turnover/core/issue/services/issue.service";
 
-import AppHeader from "@/components/app-header";
+import AppTabBar from "@/components/app-tab-bar";
 import HandymanContactCard from "@/features/handyman/components/contact/handyman-contact-card";
 import HandymanMessageHistory from "@/features/handyman/components/contact/handyman-message-history";
 import IssueDiagnosisCard from "@/features/issue/components/diagnosis/issue-diagnosis-card";
@@ -55,8 +55,8 @@ async function Issue({
 
   return (
     <>
-      <AppHeader language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+      <AppTabBar language={user.language} />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
         <Link href={`/units/${issue.unitId}`} className="text-sm opacity-70">
           {text.backToUnit}
         </Link>

@@ -17,7 +17,7 @@ export default function CopyButton({
   };
 
   return (
-    <Button type="button" variant="secondary" onClick={copy}>
+    <Button type="button" onClick={copy}>
       {isCopied ? copiedLabel : copyLabel}
     </Button>
   );
