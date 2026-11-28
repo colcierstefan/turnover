@@ -17,7 +17,7 @@ export default function OrganizationInvitationAcceptForm({
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="token" value={token} />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {MANAGER_TEXT[language].invitation.accept}
       </Button>

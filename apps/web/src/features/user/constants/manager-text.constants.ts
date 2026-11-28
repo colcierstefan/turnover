@@ -72,9 +72,12 @@ type ManagerText = {
   save: string;
   backToUnit: string;
   chooseLanguage: string;
+  changeLanguageLater: string;
+  languageOption: { name: string; description: string };
   settings: { title: string; language: string };
   chat: {
     title: string;
+    readOnly: string;
     intro: string;
     examples: ReadonlyArray<string>;
     you: string;
@@ -315,15 +318,12 @@ type ManagerText = {
   };
   team: {
     title: string;
-    membersTitle: string;
     owner: string;
     manager: string;
     remove: string;
-    emergencyContactTitle: string;
     emergencyContactIntro: string;
     contactPhoneLabel: string;
     saved: string;
-    savePhone: string;
     inviteTitle: string;
     managerEmailLabel: string;
     createInvite: string;
@@ -400,9 +400,15 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     save: "Save",
     backToUnit: "← Back to unit",
     chooseLanguage: "Choose your language",
+    changeLanguageLater: "You can change it anytime in Settings.",
+    languageOption: {
+      name: "English",
+      description: "App in English, messages sent in Romanian",
+    },
     settings: { title: "Settings", language: "Language" },
     chat: {
       title: "Chat",
+      readOnly: "Read only",
       intro:
         "Ask about your issues, units, appliances, handymen and repair costs. The chat only reads; it changes nothing, and it is gone when you leave the page.",
       examples: [
@@ -738,16 +744,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     team: {
       title: "Team",
-      membersTitle: "Members",
       owner: "Owner",
       manager: "Manager",
       remove: "Remove",
-      emergencyContactTitle: "Emergency contact",
       emergencyContactIntro:
         "Guests and cleaners see this number when they report an emergency.",
       contactPhoneLabel: "Contact phone",
       saved: "Saved.",
-      savePhone: "Save phone",
       inviteTitle: "Invite a manager",
       managerEmailLabel: "Manager email",
       createInvite: "Create invite link",
@@ -821,9 +824,15 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     save: "Salvează",
     backToUnit: "← Înapoi la unitate",
     chooseLanguage: "Alege limba",
+    changeLanguageLater: "O poți schimba oricând din Setări.",
+    languageOption: {
+      name: "Română",
+      description: "Aplicația și mesajele către meșteri",
+    },
     settings: { title: "Setări", language: "Limba" },
     chat: {
       title: "Chat",
+      readOnly: "Doar citire",
       intro:
         "Întreabă despre probleme, unități, aparate, meșteri și costurile reparațiilor. Chatul doar citește; nu schimbă nimic și dispare când părăsești pagina.",
       examples: [
@@ -1166,16 +1175,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     team: {
       title: "Echipă",
-      membersTitle: "Membri",
       owner: "Proprietar",
       manager: "Manager",
       remove: "Elimină",
-      emergencyContactTitle: "Contact de urgență",
       emergencyContactIntro:
         "Oaspeții și personalul de curățenie văd acest număr când raportează o urgență.",
       contactPhoneLabel: "Telefon de contact",
       saved: "Salvat.",
-      savePhone: "Salvează telefonul",
       inviteTitle: "Invită un manager",
       managerEmailLabel: "Emailul managerului",
       createInvite: "Creează linkul de invitație",

@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 
 import AppTabBar from "@/components/app-tab-bar";
-import Card from "@/components/card";
+import PageHeader from "@/components/page-header";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import UserLanguageForm from "@/features/user/components/language/user-language-form";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<p className="p-6 text-muted">…</p>}>
       <Settings />
     </Suspense>
   );
@@ -22,10 +22,19 @@ async function Settings() {
     <>
       <AppTabBar language={user.language} />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
-        <h1 className="text-2xl font-semibold">{text.settings.title}</h1>
-        <Card title={text.settings.language}>
-          <UserLanguageForm language={user.language} />
-        </Card>
+        <PageHeader title={text.settings.title} />
+        <section className="flex flex-col gap-3">
+          <h2
+            id="settings-language-title"
+            className="text-xs font-semibold tracking-wider text-muted uppercase"
+          >
+            {text.settings.language}
+          </h2>
+          <UserLanguageForm
+            language={user.language}
+            labelId="settings-language-title"
+          />
+        </section>
       </main>
     </>
   );

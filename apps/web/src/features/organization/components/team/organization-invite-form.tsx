@@ -18,8 +18,8 @@ export default function OrganizationInviteForm({
   const [state, formAction, isPending] = useActionState(inviteManager, null);
 
   return (
-    <div className="flex flex-col gap-4">
-      <form action={formAction} className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
+      <form action={formAction} className="flex flex-col gap-3">
         <Input
           label={text.team.managerEmailLabel}
           name="email"
@@ -28,37 +28,38 @@ export default function OrganizationInviteForm({
           required
         />
         {state && "error" in state && (
-          <p className="text-sm text-red-600">{state.error}</p>
+          <p className="text-sm text-emergency-text">{state.error}</p>
         )}
         <Button type="submit" disabled={isPending}>
           {text.team.createInvite}
         </Button>
       </form>
       {state && "invitationUrl" in state && (
-        <div className="flex flex-col gap-2 rounded bg-foreground/5 p-3 text-sm">
-          <p>{text.team.sendLink(state.email)}</p>
-          <p className="font-mono break-all">{state.invitationUrl}</p>
-          <div className="flex gap-2">
+        <>
+          <div className="flex min-h-[52px] items-center gap-2 rounded-xl border-[1.5px] border-accent-line bg-surface py-1.5 pr-1.5 pl-3.5">
+            <p className="min-w-0 flex-1 truncate text-[13px] text-foreground-soft">
+              {state.invitationUrl}
+            </p>
             <CopyButton
               text={state.invitationUrl}
               copyLabel={text.copyLink}
               copiedLabel={text.copied}
             />
-            <a
-              className="rounded border border-foreground/20 px-4 py-2 text-center font-medium"
-              href={`https://wa.me/?text=${encodeURIComponent(
-                text.team.whatsAppMessage(
-                  organizationName,
-                  state.invitationUrl,
-                ),
-              )}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {text.team.shareOnWhatsApp}
-            </a>
           </div>
-        </div>
+          <p className="text-[13px] leading-[18px] text-foreground-soft">
+            {text.team.sendLink(state.email)}
+          </p>
+          <a
+            className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-accent bg-surface px-5 text-[15px] font-semibold text-accent-strong"
+            href={`https://wa.me/?text=${encodeURIComponent(
+              text.team.whatsAppMessage(organizationName, state.invitationUrl),
+            )}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {text.team.shareOnWhatsApp}
+          </a>
+        </>
       )}
     </div>
   );
