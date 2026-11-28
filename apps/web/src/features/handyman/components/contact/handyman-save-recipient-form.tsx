@@ -31,16 +31,20 @@ export default function HandymanSaveRecipientForm({
   const [isDismissed, setIsDismissed] = useState(false);
 
   if (state && "isSaved" in state) {
-    return <p className="text-sm">{text.savedAsHandyman}</p>;
+    return (
+      <p role="status" className="text-sm font-semibold text-accent-strong">
+        {text.savedAsHandyman}
+      </p>
+    );
   }
   if (isDismissed) return null;
 
   return (
     <form
       action={formAction}
-      className="flex flex-col gap-4 rounded-lg border border-foreground/10 p-4"
+      className="flex flex-col gap-4 rounded-xl border border-line bg-background p-4"
     >
-      <h3 className="font-medium">{text.saveAsHandymanTitle}</h3>
+      <h3 className="text-base font-semibold">{text.saveAsHandymanTitle}</h3>
       <input type="hidden" name="handymanMessageId" value={handymanMessageId} />
       <HandymanFields
         handyman={{
@@ -52,7 +56,7 @@ export default function HandymanSaveRecipientForm({
         language={language}
       />
       {state && "error" in state && (
-        <p className="text-sm text-red-600">{state.error}</p>
+        <p className="text-sm text-emergency-text">{state.error}</p>
       )}
       <Button type="submit" disabled={isPending}>
         {text.saveAsHandyman}

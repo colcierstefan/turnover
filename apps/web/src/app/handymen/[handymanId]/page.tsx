@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import Link from "next/link";
 
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
+import PageHeader from "@/components/page-header";
 import HandymanDeleteButton from "@/features/handyman/components/handyman/handyman-delete-button";
 import HandymanEditForm from "@/features/handyman/components/handyman/handyman-edit-form";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
@@ -32,10 +32,10 @@ async function Handyman({
     <>
       <AppTabBar language={user.language} />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
-        <Link href="/handymen" className="text-sm opacity-70">
-          {text.allHandymen}
-        </Link>
-        <h1 className="text-2xl font-semibold">{handyman.name}</h1>
+        <PageHeader
+          title={handyman.name}
+          back={{ href: "/handymen", label: text.allHandymen }}
+        />
         <Card title={text.detailsTitle}>
           <HandymanEditForm handyman={handyman} language={user.language} />
         </Card>
