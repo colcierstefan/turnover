@@ -4,18 +4,28 @@ import Link from "next/link";
 export default function PageHeader({
   title,
   back,
+  icon,
   action,
   children,
 }: Readonly<{
   title: string;
   back?: { href: string; label: string };
+  icon?: ReactNode;
   action?: ReactNode;
   children?: ReactNode;
 }>) {
-  const heading = (
+  const titleText = (
     <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
       {title}
     </h1>
+  );
+  const heading = icon ? (
+    <div className="flex items-center gap-3.5">
+      {icon}
+      {titleText}
+    </div>
+  ) : (
+    titleText
   );
 
   return (

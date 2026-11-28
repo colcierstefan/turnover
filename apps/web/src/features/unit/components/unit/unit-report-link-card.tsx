@@ -21,14 +21,18 @@ export default function UnitReportLinkCard({
 
   return (
     <Card title={text.reportLink.title}>
-      <p className="text-sm opacity-70">{text.reportLink.intro}</p>
-      <p className="font-mono text-sm break-all">{reportUrl}</p>
-      {/* eslint-disable-next-line @next/next/no-img-element -- inline data URL, nothing for next/image to optimize */}
-      <img
-        src={qrDataUrl}
-        alt={text.reportLink.qrAlt(unit.name)}
-        className="mx-auto w-48 rounded bg-white"
-      />
+      <p className="text-sm text-muted">{text.reportLink.intro}</p>
+      <div className="flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element -- inline data URL, nothing for next/image to optimize */}
+        <img
+          src={qrDataUrl}
+          alt={text.reportLink.qrAlt(unit.name)}
+          className="size-28 shrink-0 rounded-xl border border-line bg-white p-1.5"
+        />
+        <p className="min-w-0 rounded-xl bg-surface-muted p-3 font-mono text-[13px] break-all text-foreground-soft">
+          {reportUrl}
+        </p>
+      </div>
       <div className="flex flex-wrap gap-2">
         <CopyButton
           text={reportUrl}
@@ -38,7 +42,7 @@ export default function UnitReportLinkCard({
         <a
           href={qrDataUrl}
           download={text.reportLink.qrFileName(unit.name)}
-          className="rounded border border-foreground/20 px-4 py-2 text-center font-medium"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"
         >
           {text.reportLink.downloadQr}
         </a>

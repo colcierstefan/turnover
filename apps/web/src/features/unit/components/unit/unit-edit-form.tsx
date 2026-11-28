@@ -34,7 +34,7 @@ export default function UnitEditForm({
         defaultValue={unit.address}
         required
       />
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {text.save}
       </Button>

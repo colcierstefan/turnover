@@ -8,6 +8,8 @@ import unitService from "@turnover/core/unit/services/unit.service";
 
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
+import PageHeader from "@/components/page-header";
+import StatTile from "@/components/stat-tile";
 import ApplianceList from "@/features/appliance/components/appliance/appliance-list";
 import DocumentUnreviewedList from "@/features/appliance/components/document/document-unreviewed-list";
 import IssueOpenList from "@/features/issue/components/issue/issue-open-list";
@@ -67,50 +69,50 @@ async function Unit({
   return (
     <>
       <AppTabBar language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
-        <Link href="/units" className="text-sm opacity-70">
-          {text.allUnits}
-        </Link>
-        <h1 className="text-2xl font-semibold">{unit.name}</h1>
-        <Card title={text.openIssuesTitle}>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-2 pb-44">
+        <PageHeader
+          title={unit.name}
+          back={{ href: "/units", label: text.allUnits }}
+        >
+          <p className="text-[13px] text-muted">{unit.address}</p>
+        </PageHeader>
+        <div className="grid grid-cols-3 gap-2.5">
+          <StatTile
+            value={String(openIssues.length)}
+            label={text.openIssuesTitle}
+            isAlert={openIssues.length > 0}
+          />
+          <StatTile
+            value={repairText.amountRon(
+              ronFormat.format(repairHistory.totalCostRonThisYear),
+            )}
+            label={text.repairsThisYear}
+          />
+          <StatTile
+            value={repairText.amountRon(
+              ronFormat.format(repairHistory.totalCostRonAllTime),
+            )}
+            label={text.repairsAllTime}
+          />
+        </div>
+        <section className="flex flex-col gap-3">
+          <h2 className="text-[17px] font-bold">{text.openIssuesTitle}</h2>
           <IssueOpenList issues={openIssues} language={user.language} />
           <Link
             href={`/units/${unit.id}/issues/new`}
-            className="rounded border border-foreground/20 px-4 py-2 text-center font-medium"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"
           >
             {text.reportIssue}
           </Link>
-        </Card>
-        <Card title={repairText.historyTitle}>
-          <p className="text-sm font-medium">
-            {text.repairTotals(
-              repairText.amountRon(
-                ronFormat.format(repairHistory.totalCostRonThisYear),
-              ),
-              repairText.amountRon(
-                ronFormat.format(repairHistory.totalCostRonAllTime),
-              ),
-            )}
-          </p>
-          <IssueRepairList
-            repairs={repairHistory.repairs}
-            showUnit={false}
-            language={user.language}
-          />
-        </Card>
-        <Card title={text.appliancesTitle}>
+        </section>
+        <section className="flex flex-col gap-3">
+          <h2 className="text-[17px] font-bold">{text.appliancesTitle}</h2>
           <ApplianceList
             unitId={unit.id}
             appliances={appliances}
             language={user.language}
           />
-          <Link
-            href={`/units/${unit.id}/appliances/new`}
-            className="rounded bg-foreground px-4 py-2 text-center font-medium text-background"
-          >
-            {text.addAppliance}
-          </Link>
-        </Card>
+        </section>
         {unreviewedDocuments.length > 0 && (
           <Card title={text.waitingForReviewTitle}>
             <DocumentUnreviewedList
@@ -120,6 +122,14 @@ async function Unit({
             />
           </Card>
         )}
+        <section className="flex flex-col gap-3">
+          <h2 className="text-[17px] font-bold">{repairText.historyTitle}</h2>
+          <IssueRepairList
+            repairs={repairHistory.repairs}
+            showUnit={false}
+            language={user.language}
+          />
+        </section>
         <UnitReportLinkCard
           unit={unit}
           reportUrl={reportUrl}
@@ -137,6 +147,25 @@ async function Unit({
           language={user.language}
         />
       </main>
+      <Link
+        href={`/units/${unit.id}/appliances/new`}
+        className="fixed right-[max(1rem,calc(50vw-13rem))] bottom-[calc(84px+env(safe-area-inset-bottom))] z-10 flex h-[52px] items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(20,89,74,0.28)]"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+        </svg>
+        {text.addAppliance}
+      </Link>
     </>
   );
 }

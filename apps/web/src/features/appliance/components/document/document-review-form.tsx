@@ -9,17 +9,20 @@ import Button from "@/components/button";
 import Input from "@/components/input";
 import { saveDocumentReview } from "@/features/appliance/actions/document.actions";
 import ApplianceFields from "@/features/appliance/components/appliance/appliance-fields";
+import DocumentDiscardButton from "@/features/appliance/components/document/document-discard-button";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function DocumentReviewForm({
   documentId,
   rows,
   canSkipRows,
+  extractedLabel,
   language,
 }: Readonly<{
   documentId: string;
   rows: ReadonlyArray<DocumentReviewRowDraft>;
   canSkipRows: boolean;
+  extractedLabel: string;
   language: UserLanguage;
 }>) {
   const text = MANAGER_TEXT[language];
@@ -30,18 +33,30 @@ export default function DocumentReviewForm({
   const [acceptedRows, setAcceptedRows] = useState(() => rows.map(() => true));
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="documentId" value={documentId} />
       {rows.map((row, index) => (
         <section
           key={index}
-          className="flex flex-col gap-4 rounded-lg border border-foreground/10 p-4"
+          className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4"
         >
-          {row.description && <p className="font-medium">{row.description}</p>}
+          {(row.description || rows.length > 1) && (
+            <div className="flex items-baseline justify-between gap-3">
+              {row.description && (
+                <h2 className="text-[17px] font-bold">{row.description}</h2>
+              )}
+              {rows.length > 1 && (
+                <span className="ml-auto shrink-0 text-[13px] text-muted">
+                  {text.documentReview.rowPosition(index + 1, rows.length)}
+                </span>
+              )}
+            </div>
+          )}
           {canSkipRows && (
-            <label className="flex items-center gap-2 text-sm">
+            <label className="flex min-h-11 items-center gap-3 text-[15px] font-medium">
               <input
                 type="checkbox"
+                className="size-5 accent-accent"
                 checked={acceptedRows[index]}
                 onChange={(event) =>
                   setAcceptedRows((current) =>
@@ -56,7 +71,7 @@ export default function DocumentReviewForm({
           )}
           <fieldset
             disabled={!acceptedRows[index]}
-            className="flex flex-col gap-4 disabled:opacity-40"
+            className="flex flex-col gap-3 disabled:opacity-40"
           >
             {row.quantity > 1 ? (
               <Input
@@ -73,16 +88,22 @@ export default function DocumentReviewForm({
             <ApplianceFields
               namePrefix={`rows.${index}.`}
               values={row.values}
-              highlightedFields={row.extractedFields}
+              extractedFields={row.extractedFields}
+              extractedLabel={extractedLabel}
               language={language}
             />
           </fieldset>
         </section>
       ))}
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" disabled={isPending}>
-        {text.save}
-      </Button>
+      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex max-w-md gap-2.5 px-4 pt-3 pb-6">
+          <DocumentDiscardButton documentId={documentId} language={language} />
+          <Button type="submit" disabled={isPending} className="flex-1">
+            {text.save}
+          </Button>
+        </div>
+      </div>
     </form>
   );
 }
