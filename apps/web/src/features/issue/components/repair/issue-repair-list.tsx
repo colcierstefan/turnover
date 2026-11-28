@@ -49,11 +49,11 @@ export default function IssueRepairList({
   });
 
   if (repairs.length === 0) {
-    return <p className="text-sm opacity-70">{text.historyEmpty}</p>;
+    return <p className="text-sm text-muted">{text.historyEmpty}</p>;
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-foreground/10">
+    <ul className="flex flex-col gap-2.5">
       {repairs.map((repair) => {
         const fixedBy =
           repair.resolution === "FIXED_BY_REPORTER"
@@ -63,44 +63,48 @@ export default function IssueRepairList({
           <li key={repair.id}>
             <Link
               href={`/units/${repair.unitId}/issues/${repair.id}`}
-              className="flex flex-col gap-1 py-3"
+              className="flex flex-col gap-1 rounded-2xl border border-line bg-surface px-3.5 py-3"
             >
-              <span className="flex justify-between gap-4 text-sm">
-                <span className="opacity-70">
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="text-base leading-[22px] font-semibold">
+                  {[
+                    repair.appliance &&
+                      [
+                        applianceText.categories[repair.appliance.category],
+                        repair.appliance.brand,
+                        repair.appliance.model,
+                      ]
+                        .filter(Boolean)
+                        .join(" "),
+                    repair.resolution && text.resolutions[repair.resolution],
+                  ]
+                    .filter(Boolean)
+                    .join(": ")}
+                </span>
+                <span className="shrink-0 text-xs text-muted">
                   {repair.resolvedAt && dateFormat.format(repair.resolvedAt)}
                 </span>
-                {repair.costRon !== null && (
-                  <span className="font-medium">
-                    {text.amountRon(ronFormat.format(repair.costRon))}
-                  </span>
-                )}
               </span>
               {showUnit && (
-                <span className="text-sm font-medium">{repair.unit.name}</span>
+                <span className="text-[13px] leading-[18px] text-muted">
+                  {repair.unit.name}
+                </span>
               )}
-              <span>
-                {[
-                  repair.appliance &&
-                    [
-                      applianceText.categories[repair.appliance.category],
-                      repair.appliance.brand,
-                      repair.appliance.model,
-                    ]
-                      .filter(Boolean)
-                      .join(" "),
-                  repair.resolution && text.resolutions[repair.resolution],
-                ]
-                  .filter(Boolean)
-                  .join(": ")}
-              </span>
               {repair.costNote && (
-                <span className="line-clamp-2 text-sm opacity-70">
+                <span className="line-clamp-2 text-[13px] leading-[18px] text-muted">
                   {repair.costNote}
                 </span>
               )}
-              {fixedBy && (
-                <span className="text-sm opacity-70">
-                  {text.fixedByLabel}: {fixedBy}
+              {(fixedBy || repair.costRon !== null) && (
+                <span className="mt-2 flex items-center justify-between gap-2">
+                  <span className="text-[13px] text-foreground-soft">
+                    {fixedBy && `${text.fixedByLabel}: ${fixedBy}`}
+                  </span>
+                  {repair.costRon !== null && (
+                    <span className="text-[15px] font-semibold tabular-nums">
+                      {text.amountRon(ronFormat.format(repair.costRon))}
+                    </span>
+                  )}
                 </span>
               )}
             </Link>

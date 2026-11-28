@@ -1,11 +1,12 @@
 import { Suspense } from "react";
-import Link from "next/link";
 
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueService from "@turnover/core/issue/services/issue.service";
 
 import AppTabBar from "@/components/app-tab-bar";
+import PageHeader from "@/components/page-header";
+import StatusChip from "@/components/status-chip";
 import HandymanContactCard from "@/features/handyman/components/contact/handyman-contact-card";
 import HandymanMessageHistory from "@/features/handyman/components/contact/handyman-message-history";
 import IssueDiagnosisCard from "@/features/issue/components/diagnosis/issue-diagnosis-card";
@@ -56,16 +57,17 @@ async function Issue({
   return (
     <>
       <AppTabBar language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
-        <Link href={`/units/${issue.unitId}`} className="text-sm opacity-70">
-          {text.backToUnit}
-        </Link>
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">{text.issue.title}</h1>
-          <p className="text-sm opacity-70">
-            {issue.unit.name} · {text.issues.statuses[issue.status]}
-          </p>
-        </div>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-2 pb-28">
+        <PageHeader
+          title={text.issue.title}
+          back={{ href: `/units/${issue.unitId}`, label: issue.unit.name }}
+        >
+          <span className="flex flex-wrap gap-2">
+            <StatusChip tone={isResolved ? "accent" : "muted"}>
+              {text.issues.statuses[issue.status]}
+            </StatusChip>
+          </span>
+        </PageHeader>
         {isResolved && repairCard}
         <IssueReporterDetails issue={issue} language={user.language} />
         <IssueDiagnosisCard

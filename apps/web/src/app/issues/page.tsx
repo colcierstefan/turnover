@@ -6,6 +6,7 @@ import issueService from "@turnover/core/issue/services/issue.service";
 
 import AppAccountMenu from "@/components/app-account-menu";
 import AppTabBar from "@/components/app-tab-bar";
+import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
 import IssueOpenList from "@/features/issue/components/issue/issue-open-list";
 import IssueRepairList from "@/features/issue/components/repair/issue-repair-list";
@@ -31,12 +32,12 @@ async function Issues({
   );
   const text = MANAGER_TEXT[user.language].issues;
   const tabClass = (isActive: boolean) =>
-    `flex-1 rounded px-4 py-2 text-center font-medium ${isActive ? "bg-foreground text-background" : "border border-foreground/20"}`;
+    `flex h-10 flex-1 items-center justify-center rounded-[9px] text-sm ${isActive ? "border border-line bg-surface font-semibold text-foreground" : "font-medium text-muted"}`;
 
   return (
     <>
       <AppTabBar language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-4 pb-28">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-4 pb-28">
         <PageHeader
           title={text.title}
           action={
@@ -46,11 +47,19 @@ async function Issues({
             />
           }
         />
-        <nav className="flex gap-2">
-          <Link href="/issues" className={tabClass(!isClosedTab)}>
+        <nav className="flex gap-1 rounded-xl bg-surface-muted p-1">
+          <Link
+            href="/issues"
+            aria-current={isClosedTab ? undefined : "page"}
+            className={tabClass(!isClosedTab)}
+          >
             {text.openTab}
           </Link>
-          <Link href="/issues?tab=closed" className={tabClass(isClosedTab)}>
+          <Link
+            href="/issues?tab=closed"
+            aria-current={isClosedTab ? "page" : undefined}
+            className={tabClass(isClosedTab)}
+          >
             {text.closedTab}
           </Link>
         </nav>
@@ -77,7 +86,11 @@ async function IssueOpenTab({
     <>
       {issues.length >= ISSUE_SUMMARY_MIN_OPEN_ISSUES && (
         <Suspense
-          fallback={<p className="text-sm opacity-70">{text.summaryLoading}</p>}
+          fallback={
+            <Card title={text.summaryTitle} tone="accent">
+              <p className="text-sm text-muted">{text.summaryLoading}</p>
+            </Card>
+          }
         >
           <IssueSummaryCard
             summary={issueService.getIssueSummary(user)}

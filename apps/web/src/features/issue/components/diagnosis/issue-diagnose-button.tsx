@@ -24,7 +24,7 @@ export default function IssueDiagnoseButton({
   return (
     <>
       {hasFailed && (
-        <p className="text-sm text-red-600">{text.diagnoseFailed}</p>
+        <p className="text-sm text-emergency-text">{text.diagnoseFailed}</p>
       )}
       <Button
         type="button"
