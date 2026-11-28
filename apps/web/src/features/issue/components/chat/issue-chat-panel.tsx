@@ -52,10 +52,10 @@ export default function IssueChatPanel({
         </p>
       )}
       {error && <p className="text-sm text-emergency-text">{text.failed}</p>}
-      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-10 border-t border-line bg-background">
+      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-10 bg-background">
         <div className="mx-auto flex max-w-md flex-col gap-2.5 px-4 pt-2.5 pb-3">
           {messages.length === 0 && (
-            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4">
+            <ul className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4">
               {text.examples.map((example) => (
                 <li key={example} className="shrink-0">
                   <button
