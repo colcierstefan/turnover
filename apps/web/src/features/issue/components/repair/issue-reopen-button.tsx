@@ -15,6 +15,7 @@ export default function IssueReopenButton({
   return (
     <ConfirmButton
       variant="secondary"
+      cancelLabel={MANAGER_TEXT[language].cancel}
       confirmMessage={text.reopenConfirm}
       onConfirm={() => reopenIssue({ issueId })}
     >

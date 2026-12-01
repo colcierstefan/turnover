@@ -15,6 +15,7 @@ export default function UnitRegenerateLinkButton({
   return (
     <ConfirmButton
       variant="secondary"
+      cancelLabel={MANAGER_TEXT[language].cancel}
       confirmMessage={text.newLinkConfirm}
       onConfirm={() => regenerateReportToken({ unitId })}
     >

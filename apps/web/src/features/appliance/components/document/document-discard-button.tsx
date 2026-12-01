@@ -15,6 +15,7 @@ export default function DocumentDiscardButton({
   return (
     <ConfirmButton
       variant="danger"
+      cancelLabel={MANAGER_TEXT[language].cancel}
       confirmMessage={text.discardConfirm}
       onConfirm={() => discardDocument({ documentId })}
     >

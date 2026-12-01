@@ -19,6 +19,7 @@ export default function HandymanDeleteButton({
     <ConfirmButton
       variant="danger"
       className="w-full"
+      cancelLabel={MANAGER_TEXT[language].cancel}
       confirmMessage={text.deleteConfirm(handyman.name)}
       onConfirm={() => deleteHandyman({ handymanId: handyman.id })}
     >

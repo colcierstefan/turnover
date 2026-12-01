@@ -70,6 +70,7 @@ type ManagerText = {
   copyLink: string;
   copied: string;
   save: string;
+  cancel: string;
   backToUnit: string;
   chooseLanguage: string;
   changeLanguageLater: string;
@@ -409,6 +410,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     copyLink: "Copy link",
     copied: "Copied",
     save: "Save",
+    cancel: "Cancel",
     backToUnit: "← Back to unit",
     chooseLanguage: "Choose your language",
     changeLanguageLater: "You can change it anytime in Settings.",
@@ -843,6 +845,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     copyLink: "Copiază linkul",
     copied: "Copiat",
     save: "Salvează",
+    cancel: "Anulează",
     backToUnit: "← Înapoi la unitate",
     chooseLanguage: "Alege limba",
     changeLanguageLater: "O poți schimba oricând din Setări.",

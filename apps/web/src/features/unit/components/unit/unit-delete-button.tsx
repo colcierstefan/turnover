@@ -25,6 +25,7 @@ export default function UnitDeleteButton({
     <ConfirmButton
       variant="danger"
       className="w-full"
+      cancelLabel={MANAGER_TEXT[language].cancel}
       confirmMessage={text.deleteConfirm(unit.name, {
         applianceCount,
         documentCount,
