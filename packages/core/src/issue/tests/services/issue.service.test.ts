@@ -23,6 +23,7 @@ import {
 } from "@turnover/core/lib/errors";
 import logger from "@turnover/core/lib/logger";
 import { bucket } from "@turnover/core/lib/storage";
+import notificationService from "@turnover/core/notification/services/notification.service";
 import organizationService from "@turnover/core/organization/services/organization.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 import { Prisma } from "@turnover/db/client";
@@ -51,6 +52,9 @@ vi.mock("@turnover/core/handyman/services/handyman.service", () => ({
 }));
 vi.mock("@turnover/core/organization/services/organization.service", () => ({
   default: { getOwnerLanguage: vi.fn(), requireMembership: vi.fn() },
+}));
+vi.mock("@turnover/core/notification/services/notification.service", () => ({
+  default: { notifyNewIssue: vi.fn() },
 }));
 vi.mock("@turnover/core/issue/services/issue-diagnosis.service", () => ({
   default: { diagnose: vi.fn() },
@@ -508,6 +512,40 @@ describe("IssueService", () => {
       expect(logger.error).toHaveBeenCalled();
       expect(issueRepository.update).not.toHaveBeenCalled();
     });
+
+    it("notifies the managers with the unit, the problem and the likely cause", async () => {
+      await issueService.diagnoseReportedIssue(issueId);
+
+      expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
+        {
+          id: issueId,
+          unitId,
+          organizationId: "org-1",
+          unitName: "Old Town Studio",
+          description: "The washing machine does not start",
+          isEmergency: false,
+          reporterLanguage: "EN",
+          likelyCause: "The drain pump is blocked.",
+        },
+        null,
+      );
+    });
+
+    it("notifies the managers of an emergency without a likely cause when the diagnosis fails", async () => {
+      vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
+        buildIssueDetails({ isEmergency: true }),
+      );
+      vi.mocked(issueDiagnosisService.diagnose).mockRejectedValue(
+        new Error("Vertex unavailable"),
+      );
+
+      await issueService.diagnoseReportedIssue(issueId);
+
+      expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
+        expect.objectContaining({ isEmergency: true, likelyCause: null }),
+        null,
+      );
+    });
   });
 
   describe("diagnoseIssue", () => {
@@ -592,6 +630,18 @@ describe("IssueService", () => {
       });
       expect(issueDiagnosisService.diagnose).toHaveBeenCalledWith(
         expect.objectContaining({ language: "RO" }),
+      );
+    });
+
+    it("notifies the other managers but not the reporting manager", async () => {
+      await issueService.reportIssueAsManager(manager, reportInput);
+
+      expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: issueId,
+          likelyCause: "The drain pump is blocked.",
+        }),
+        "user-1",
       );
     });
 

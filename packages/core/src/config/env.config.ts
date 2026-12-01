@@ -23,6 +23,10 @@ const envSchema = z.object({
   LANGFUSE_PUBLIC_KEY: z.string().min(1),
   LANGFUSE_SECRET_KEY: z.string().min(1),
   LANGFUSE_BASE_URL: z.url(),
+
+  VAPID_PUBLIC_KEY: z.string().min(1),
+  VAPID_PRIVATE_KEY: z.string().min(1),
+  VAPID_SUBJECT: z.string().min(1),
 });
 
 const variables = envSchema.parse(process.env);
@@ -53,6 +57,11 @@ const env = {
     publicKey: variables.LANGFUSE_PUBLIC_KEY,
     secretKey: variables.LANGFUSE_SECRET_KEY,
     baseUrl: variables.LANGFUSE_BASE_URL,
+  },
+  webPush: {
+    publicKey: variables.VAPID_PUBLIC_KEY,
+    privateKey: variables.VAPID_PRIVATE_KEY,
+    subject: variables.VAPID_SUBJECT,
   },
 };
 

@@ -63,6 +63,7 @@ import {
 } from "@turnover/core/lib/errors";
 import logger from "@turnover/core/lib/logger";
 import { bucket } from "@turnover/core/lib/storage";
+import notificationService from "@turnover/core/notification/services/notification.service";
 import organizationService from "@turnover/core/organization/services/organization.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
@@ -189,11 +190,19 @@ class IssueService {
     const ownerLanguage = await organizationService.getOwnerLanguage(
       issue.unit.organizationId,
     );
+    let likelyCause = null;
     try {
-      await diagnose(issue, ownerLanguage ?? issue.reporterLanguage);
+      ({ likelyCause } = await diagnose(
+        issue,
+        ownerLanguage ?? issue.reporterLanguage,
+      ));
     } catch (error) {
       logger.error({ err: error, issueId }, "Issue diagnosis failed");
     }
+    await notificationService.notifyNewIssue(
+      toNewIssue(issue, likelyCause),
+      null,
+    );
   }
 
   async diagnoseIssue(manager: Manager, issueId: string) {
@@ -219,11 +228,17 @@ class IssueService {
       description: input.description,
     });
     await saveIssuePhotos(issue, input.photos);
+    const details = await getIssueDetails(issue.id);
+    let likelyCause = null;
     try {
-      await diagnose(await getIssueDetails(issue.id), manager.language);
+      ({ likelyCause } = await diagnose(details, manager.language));
     } catch (error) {
       logger.error({ err: error, issueId: issue.id }, "Issue diagnosis failed");
     }
+    await notificationService.notifyNewIssue(
+      toNewIssue(details, likelyCause),
+      manager.id,
+    );
     return issue;
   }
 
@@ -623,7 +638,19 @@ const diagnose = async (issue: IssueDetails, language: UserLanguage) => {
     diagnosis,
     status: issue.status === "NEW" ? "DIAGNOSED" : issue.status,
   });
+  return diagnosis;
 };
+
+const toNewIssue = (issue: IssueDetails, likelyCause: string | null) => ({
+  id: issue.id,
+  unitId: issue.unitId,
+  organizationId: issue.unit.organizationId,
+  unitName: issue.unit.name,
+  description: issue.description,
+  isEmergency: issue.isEmergency,
+  reporterLanguage: issue.reporterLanguage,
+  likelyCause,
+});
 
 const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
   description: issue.description,
