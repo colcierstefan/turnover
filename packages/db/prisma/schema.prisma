@@ -19,8 +19,9 @@ model User {
   name            String?
   language        UserLanguage?
   createdAt       DateTime      @default(now())
-  membership      Membership?
-  sentInvitations Invitation[]
+  membership        Membership?
+  sentInvitations   Invitation[]
+  pushSubscriptions PushSubscription[]
 }
 
 model Organization {
@@ -301,4 +302,16 @@ model IssueSummary {
   createdAt        DateTime     @default(now())
 
   @@unique([organizationId, language])
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }

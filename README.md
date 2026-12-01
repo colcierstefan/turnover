@@ -10,6 +10,7 @@ Mobile-first web app for short-term rental hosts and property managers in Romani
 - Gemini on Vertex AI through the AI SDK (`ai`, `@ai-sdk/google-vertex`), Zod structured outputs
 - Mastra for the issue chat agent, streamed to the page with `@mastra/ai-sdk` and `@ai-sdk/react`
 - Langfuse for tracing (OpenTelemetry)
+- Web Push (`web-push`, VAPID) for manager notifications, with a hand-written service worker
 - Vitest, ESLint, Prettier
 
 ## Structure
@@ -60,6 +61,14 @@ pnpm dev
 ```
 
 `AUTH0_SECRET` is any random 32-byte value: `openssl rand -hex 32`.
+
+Push notifications need a VAPID key pair in `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`, generated once with:
+
+```bash
+pnpm --filter @turnover/core exec web-push generate-vapid-keys
+```
+
+`VAPID_SUBJECT` is a contact address for the push services, as `mailto:you@example.com`. Notifications need a secure context: `http://localhost:3000` on the Mac, or an HTTPS tunnel for a phone.
 
 ## Available Scripts
 

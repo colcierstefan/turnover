@@ -75,7 +75,18 @@ type ManagerText = {
   chooseLanguage: string;
   changeLanguageLater: string;
   languageOption: { name: string; description: string };
-  settings: { title: string; language: string };
+  settings: {
+    title: string;
+    language: string;
+    notifications: string;
+    notificationsLabel: string;
+    notificationsDescription: string;
+    notificationsBlocked: string;
+    notificationsUnsupported: string;
+    notificationsFailed: string;
+    installHintTitle: string;
+    installHintSteps: ReadonlyArray<string>;
+  };
   chat: {
     title: string;
     readOnly: string;
@@ -418,7 +429,24 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       name: "English",
       description: "App in English, messages sent in Romanian",
     },
-    settings: { title: "Settings", language: "Language" },
+    settings: {
+      title: "Settings",
+      language: "Language",
+      notifications: "Notifications",
+      notificationsLabel: "Notifications on this device",
+      notificationsDescription: "A notification for every new issue.",
+      notificationsBlocked:
+        "Notifications are blocked for this site. Allow them in the browser settings, then try again.",
+      notificationsUnsupported: "This browser cannot show notifications.",
+      notificationsFailed: "Notifications could not be turned on. Try again.",
+      installHintTitle:
+        "On iPhone, notifications need the app on your Home Screen",
+      installHintSteps: [
+        "Tap Share in Safari.",
+        "Tap Add to Home Screen.",
+        "Open Turnover from the Home Screen and come back to Settings.",
+      ],
+    },
     chat: {
       title: "Chat",
       readOnly: "Read only",
@@ -853,7 +881,25 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       name: "Română",
       description: "Aplicația și mesajele către meșteri",
     },
-    settings: { title: "Setări", language: "Limba" },
+    settings: {
+      title: "Setări",
+      language: "Limba",
+      notifications: "Notificări",
+      notificationsLabel: "Notificări pe acest dispozitiv",
+      notificationsDescription: "O notificare pentru fiecare problemă nouă.",
+      notificationsBlocked:
+        "Notificările sunt blocate pentru acest site. Permite-le din setările browserului, apoi încearcă din nou.",
+      notificationsUnsupported: "Acest browser nu poate afișa notificări.",
+      notificationsFailed:
+        "Notificările nu au putut fi activate. Încearcă din nou.",
+      installHintTitle:
+        "Pe iPhone, notificările cer aplicația pe ecranul principal",
+      installHintSteps: [
+        "Apasă Partajează în Safari.",
+        "Apasă Adaugă pe ecranul principal.",
+        "Deschide Turnover de pe ecranul principal și revino în Setări.",
+      ],
+    },
     chat: {
       title: "Chat",
       readOnly: "Doar citire",
