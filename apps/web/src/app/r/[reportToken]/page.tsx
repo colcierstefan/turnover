@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 import { ISSUE_REPORT_TEXT } from "@turnover/core/issue/constants/issue-report-text.constants";
 import unitService from "@turnover/core/unit/services/unit.service";
@@ -20,6 +21,7 @@ async function Report({
   params,
 }: Readonly<{ params: PageProps<"/r/[reportToken]">["params"] }>) {
   const { reportToken } = await params;
+  await connection();
   const [unit, language] = await Promise.all([
     unitService.getUnitByReportToken(reportToken),
     getReporterLanguage(),

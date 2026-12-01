@@ -442,8 +442,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       installHintTitle:
         "On iPhone, notifications need the app on your Home Screen",
       installHintSteps: [
-        "Tap Share in Safari.",
-        "Tap Add to Home Screen.",
+        "In Safari, open the share menu: the square with an arrow, or the ••• button on newer iPhones.",
+        "Tap Add to Home Screen. If you don't see it, tap View More first.",
         "Open Turnover from the Home Screen and come back to Settings.",
       ],
     },
@@ -895,8 +895,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       installHintTitle:
         "Pe iPhone, notificările cer aplicația pe ecranul principal",
       installHintSteps: [
-        "Apasă Partajează în Safari.",
-        "Apasă Adaugă pe ecranul principal.",
+        "În Safari, deschide meniul de partajare: pătratul cu săgeată sau butonul ••• pe iPhone-urile mai noi.",
+        "Apasă Adaugă pe ecranul principal. Dacă nu apare, apasă întâi Vezi mai multe.",
         "Deschide Turnover de pe ecranul principal și revino în Setări.",
       ],
     },
