@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { ISSUE_SUMMARY_MIN_OPEN_ISSUES } from "@turnover/core/issue/constants/issue.constants";
 import issueService from "@turnover/core/issue/services/issue.service";
+import unitService from "@turnover/core/unit/services/unit.service";
+import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import AppAccountMenu from "@/components/app-account-menu";
 import AppPageLoading from "@/components/app-page-loading";
@@ -14,6 +16,7 @@ import IssueRepairList from "@/features/issue/components/repair/issue-repair-lis
 import IssueSummaryCard from "@/features/issue/components/summary/issue-summary-card";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function IssuesPage({ searchParams }: PageProps<"/issues">) {
   return (
@@ -26,10 +29,14 @@ export default function IssuesPage({ searchParams }: PageProps<"/issues">) {
 async function Issues({
   searchParams,
 }: Readonly<{ searchParams: PageProps<"/issues">["searchParams"] }>) {
-  const { tab } = await searchParams;
+  const { tab, unit: unitId } = await searchParams;
   const isClosedTab = tab === "closed";
   const { user } = await getSignedInMembership(
-    isClosedTab ? "/issues?tab=closed" : "/issues",
+    isClosedTab
+      ? "/issues?tab=closed"
+      : typeof unitId === "string"
+        ? `/issues?unit=${unitId}`
+        : "/issues",
   );
   const text = MANAGER_TEXT[user.language].issues;
   const tabClass = (isActive: boolean) =>
@@ -71,10 +78,46 @@ async function Issues({
             isOpenedFromIssues
             language={user.language}
           />
+        ) : typeof unitId === "string" ? (
+          <IssueUnitOpenList
+            userId={user.id}
+            unitId={unitId}
+            language={user.language}
+          />
         ) : (
           <IssueOpenTab user={user} />
         )}
       </main>
+    </>
+  );
+}
+
+async function IssueUnitOpenList({
+  userId,
+  unitId,
+  language,
+}: Readonly<{ userId: string; unitId: string; language: UserLanguage }>) {
+  const [unit, issues] = await orNotFound(
+    Promise.all([
+      unitService.getUnit(userId, unitId),
+      issueService.listOpenIssues(userId, unitId),
+    ]),
+  );
+  const text = MANAGER_TEXT[language].issues;
+  return (
+    <>
+      <div className="flex flex-col gap-1">
+        <p className="text-[15px] font-semibold">
+          {text.unitFilter(unit.name)}
+        </p>
+        <Link
+          href="/issues"
+          className="flex min-h-11 items-center text-sm font-semibold text-accent-strong"
+        >
+          {text.showAllUnits}
+        </Link>
+      </div>
+      <IssueOpenList issues={issues} isOpenedFromIssues language={language} />
     </>
   );
 }

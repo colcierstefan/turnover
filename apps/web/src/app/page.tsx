@@ -5,9 +5,11 @@ import organizationService from "@turnover/core/organization/services/organizati
 import userService from "@turnover/core/user/services/user.service";
 
 import AppBrand from "@/components/app-brand";
+import AppDocumentLanguage from "@/components/app-document-language";
 import Card from "@/components/card";
 import OrganizationCreateForm from "@/features/organization/components/organization/organization-create-form";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { getBrowserLanguage } from "@/server/browser-language.server";
 
 export default function Home() {
   return (
@@ -24,13 +26,27 @@ async function Account() {
   const user = await userService.getCurrentUser();
 
   if (!user) {
+    const language = await getBrowserLanguage();
+    const text = MANAGER_TEXT[language].home;
     return (
-      <a
-        href="/auth/login"
-        className="flex min-h-14 items-center justify-center rounded-2xl bg-accent px-5 text-[17px] font-semibold text-white"
-      >
-        Log in
-      </a>
+      <div className="flex flex-col gap-5">
+        <AppDocumentLanguage language={language} />
+        <p className="text-[17px] leading-[26px] text-foreground-soft">
+          {text.tagline}
+        </p>
+        <a
+          href="/auth/login"
+          className="flex min-h-14 items-center justify-center rounded-2xl bg-accent px-5 text-[17px] font-semibold text-white"
+        >
+          {text.logIn}
+        </a>
+        <a
+          href="/auth/login?screen_hint=signup"
+          className="flex min-h-14 items-center justify-center rounded-2xl border-[1.5px] border-line-strong bg-surface px-5 text-[17px] font-semibold"
+        >
+          {text.signUp}
+        </a>
+      </div>
     );
   }
 

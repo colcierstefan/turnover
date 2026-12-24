@@ -26,6 +26,8 @@ import {
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 import { orNotFound } from "@/server/not-found.server";
 
+const OPEN_ISSUES_SHOWN = 3;
+
 export default function UnitPage({ params }: PageProps<"/units/[unitId]">) {
   return (
     <Suspense fallback={<AppPageLoading />}>
@@ -99,7 +101,18 @@ async function Unit({
         </div>
         <section className="flex flex-col gap-3">
           <h2 className="text-[17px] font-bold">{text.openIssuesTitle}</h2>
-          <IssueOpenList issues={openIssues} language={user.language} />
+          <IssueOpenList
+            issues={openIssues.slice(0, OPEN_ISSUES_SHOWN)}
+            language={user.language}
+          />
+          {openIssues.length > OPEN_ISSUES_SHOWN && (
+            <Link
+              href={`/issues?unit=${unit.id}`}
+              className="flex min-h-11 items-center justify-center text-[15px] font-semibold text-accent-strong"
+            >
+              {text.seeAllOpenIssues(openIssues.length)}
+            </Link>
+          )}
           <Link
             href={`/units/${unit.id}/issues/new`}
             className="inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"

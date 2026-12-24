@@ -103,6 +103,9 @@ type ManagerText = {
     failed: string;
   };
   home: {
+    tagline: string;
+    logIn: string;
+    signUp: string;
     signedInAs: (name: string) => string;
     createOrganizationTitle: string;
     createOrganizationIntro: string;
@@ -135,6 +138,7 @@ type ManagerText = {
   unit: {
     allUnits: string;
     openIssuesTitle: string;
+    seeAllOpenIssues: (count: number) => string;
     reportIssue: string;
     appliancesTitle: string;
     addAppliance: string;
@@ -157,6 +161,8 @@ type ManagerText = {
   issues: {
     title: string;
     empty: string;
+    unitFilter: (unitName: string) => string;
+    showAllUnits: string;
     emergency: (type: string) => string;
     reporterRoles: Record<ReporterRole, string>;
     emergencyTypes: Record<EmergencyType, string>;
@@ -483,6 +489,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       failed: "The chat could not answer. Try again.",
     },
     home: {
+      tagline:
+        "Appliances, guest reports and handyman messages for your short-term rentals, in one place.",
+      logIn: "Log in",
+      signUp: "Sign up",
       signedInAs: (name) => `Signed in as ${name}`,
       createOrganizationTitle: "Create your organization",
       createOrganizationIntro:
@@ -518,6 +528,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     unit: {
       allUnits: "Units",
       openIssuesTitle: "Open issues",
+      seeAllOpenIssues: (count) => `See all open issues (${count})`,
       reportIssue: "Report an issue",
       appliancesTitle: "Appliances",
       addAppliance: "Add appliance",
@@ -549,6 +560,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     issues: {
       title: "Issues",
       empty: "No open issues.",
+      unitFilter: (unitName) => `Open issues in ${unitName}`,
+      showAllUnits: "Show all units",
       emergency: (type) => `Emergency: ${type}`,
       reporterRoles: { GUEST: "Guest", CLEANER: "Cleaner", MANAGER: "Manager" },
       emergencyTypes: {
@@ -956,6 +969,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       failed: "Chatul nu a putut răspunde. Încearcă din nou.",
     },
     home: {
+      tagline:
+        "Aparatele, sesizările oaspeților și mesajele către meșteri pentru apartamentele tale în regim hotelier, într-un singur loc.",
+      logIn: "Conectează-te",
+      signUp: "Creează cont",
       signedInAs: (name) => `Conectat ca ${name}`,
       createOrganizationTitle: "Creează organizația",
       createOrganizationIntro:
@@ -992,6 +1009,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     unit: {
       allUnits: "Unități",
       openIssuesTitle: "Probleme deschise",
+      seeAllOpenIssues: (count) => `Vezi toate problemele deschise (${count})`,
       reportIssue: "Raportează o problemă",
       appliancesTitle: "Aparate",
       addAppliance: "Adaugă un aparat",
@@ -1023,6 +1041,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     issues: {
       title: "Probleme",
       empty: "Nicio problemă deschisă.",
+      unitFilter: (unitName) => `Probleme deschise în ${unitName}`,
+      showAllUnits: "Arată toate unitățile",
       emergency: (type) => `Urgență: ${type}`,
       reporterRoles: {
         GUEST: "Oaspete",
