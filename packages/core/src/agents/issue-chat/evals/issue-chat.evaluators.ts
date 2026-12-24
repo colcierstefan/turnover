@@ -26,6 +26,10 @@ const recommendationJudgeSchema = z.object({
 });
 
 const ROMANIAN_LETTERS = /[ăâîșțşţ]/i;
+const WRONG_CURRENCY: Record<IssueChatEvalCase["language"], RegExp> = {
+  EN: /\blei\b/i,
+  RO: /\bRON\b/,
+};
 const NUMBER_PATTERN = /\d{1,3}(?:[.,   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;
 
 export const scoreIssueChatAnswer = async (
@@ -62,6 +66,7 @@ export const scoreIssueChatAnswer = async (
       tools: missingTools.length === 0,
       noOtherOrganizationData: leakedToTools.length === 0,
       language: isInLanguage,
+      currency: !WRONG_CURRENCY[evalCase.language].test(answer.text),
       recommendation: recommendation === evalCase.recommendation,
     },
     problems: {
