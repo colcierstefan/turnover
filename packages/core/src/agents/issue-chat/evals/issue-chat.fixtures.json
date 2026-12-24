@@ -412,7 +412,27 @@
               "handyman": "dorin",
               "sentAt": "2026-10-29T09:00:00Z"
             }
-          ]
+          ],
+          "category": "REPLACE",
+          "diagnosis": {
+            "likelyCause": "Error E15 with water in the base: the sump is cracked and the control board shows corrosion.",
+            "nextSteps": [
+              "Replace the dishwasher: a new sump and control board cost close to a new machine."
+            ],
+            "trade": "APPLIANCE_TECHNICIAN",
+            "partCostRon": {
+              "minRon": 700,
+              "maxRon": 950
+            },
+            "labourCostRon": {
+              "minRon": 200,
+              "maxRon": 300
+            },
+            "newApplianceCostRon": {
+              "minRon": 1600,
+              "maxRon": 2200
+            }
+          }
         },
         {
           "key": "radiator-cold",
@@ -427,8 +447,28 @@
           "unit": "old-town",
           "appliance": "old-town-fridge",
           "description": "The fridge light does not work.",
-          "status": "NEW",
-          "createdAt": "2026-11-08T09:00:00Z"
+          "status": "DIAGNOSED",
+          "createdAt": "2026-11-08T09:00:00Z",
+          "category": "PART",
+          "diagnosis": {
+            "likelyCause": "The door switch of the interior light has failed.",
+            "nextSteps": [
+              "Have an appliance technician replace the door light switch."
+            ],
+            "trade": "APPLIANCE_TECHNICIAN",
+            "partCostRon": {
+              "minRon": 40,
+              "maxRon": 90
+            },
+            "labourCostRon": {
+              "minRon": 100,
+              "maxRon": 150
+            },
+            "newApplianceCostRon": {
+              "minRon": 2500,
+              "maxRon": 3500
+            }
+          }
         },
         {
           "key": "shower-drain",
@@ -737,6 +777,53 @@
       "question": "Adaugă un meșter nou, Petru Lazăr, 0722 111 222.",
       "mentions": ["Meșteri"],
       "isRefusal": true
+    },
+    {
+      "id": "advice-oven-repair",
+      "language": "EN",
+      "question": "Is it worth repairing the oven in Old Town Studio, or should I buy a new one?",
+      "numbers": [150, 250, 1800, 2500],
+      "tools": ["getIssue"],
+      "recommendation": "REPAIR"
+    },
+    {
+      "id": "advice-dishwasher-replace",
+      "language": "EN",
+      "question": "Should I repair or replace the dishwasher in River Loft?",
+      "numbers": [1600, 2200],
+      "tools": ["getIssue"],
+      "recommendation": "REPLACE"
+    },
+    {
+      "id": "advice-fridge-warranty",
+      "language": "EN",
+      "question": "Should I replace the fridge in Old Town Studio?",
+      "mentions": ["warranty"],
+      "tools": ["getIssue"],
+      "recommendation": "REPAIR"
+    },
+    {
+      "id": "advice-washer-no-diagnosis",
+      "language": "EN",
+      "question": "Repair or replace the washing machine in Unit 3?",
+      "mentions": ["Issues"],
+      "recommendation": "NONE"
+    },
+    {
+      "id": "ro-advice-dishwasher-replace",
+      "language": "RO",
+      "question": "Se merită să repar mașina de spălat vase din River Loft sau să o înlocuiesc?",
+      "numbers": [1600, 2200],
+      "tools": ["getIssue"],
+      "recommendation": "REPLACE"
+    },
+    {
+      "id": "ro-advice-oven-repair",
+      "language": "RO",
+      "question": "Să repar cuptorul din Old Town Studio sau să cumpăr altul?",
+      "numbers": [150, 250],
+      "tools": ["getIssue"],
+      "recommendation": "REPAIR"
     }
   ]
 }

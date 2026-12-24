@@ -58,7 +58,7 @@ try {
         ),
       ),
     };
-    const { score, problems } = scoreIssueChatAnswer(
+    const { score, problems } = await scoreIssueChatAnswer(
       evalCase,
       answer,
       otherOrganizationTexts,
