@@ -6,6 +6,7 @@ import type { ApplianceFields as ApplianceFieldValues } from "@turnover/core/app
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import {
   createAppliance,
   updateAppliance,
@@ -30,7 +31,7 @@ export default function ApplianceForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       {isCreate ? (
         <input type="hidden" name="unitId" value={target.unitId} />
       ) : (
@@ -41,6 +42,6 @@ export default function ApplianceForm({
       <Button type="submit" disabled={isPending}>
         {isCreate ? text.appliance.addAppliance : text.save}
       </Button>
-    </form>
+    </Form>
   );
 }

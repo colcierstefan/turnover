@@ -10,5 +10,9 @@ export const getReporterLanguage = async (): Promise<ReporterLanguage> => {
   const chosen = (await cookies()).get(REPORTER_LANGUAGE_COOKIE)?.value;
   if (chosen === "EN" || chosen === "RO") return chosen;
   const acceptLanguage = (await headers()).get("accept-language") ?? "";
-  return acceptLanguage.trim().toLowerCase().startsWith("ro") ? "RO" : "EN";
+  const preferred = acceptLanguage
+    .split(",")
+    .map((entry) => entry.trim().slice(0, 2).toLowerCase())
+    .find((code) => code === "ro" || code === "en");
+  return preferred === "ro" ? "RO" : "EN";
 };

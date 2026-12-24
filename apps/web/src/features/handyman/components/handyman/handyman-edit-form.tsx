@@ -6,6 +6,7 @@ import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.c
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import { updateHandyman } from "@/features/handyman/actions/handyman.actions";
 import HandymanFields from "@/features/handyman/components/handyman/handyman-fields";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -27,7 +28,7 @@ export default function HandymanEditForm({
   const [state, formAction, isPending] = useActionState(updateHandyman, null);
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="handymanId" value={handyman.id} />
       <HandymanFields handyman={handyman} language={language} />
       {state && "error" in state && (
@@ -41,6 +42,6 @@ export default function HandymanEditForm({
       <Button type="submit" disabled={isPending}>
         {text.save}
       </Button>
-    </form>
+    </Form>
   );
 }

@@ -6,6 +6,7 @@ import { ISSUE_REPORT_TEXT } from "@turnover/core/issue/constants/issue-report-t
 import type { ReporterLanguage } from "@turnover/core/issue/constants/issue.constants";
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 
+import AppDocumentLanguage from "@/components/app-document-language";
 import IssueReportEmergency from "@/features/issue/components/report/issue-report-emergency";
 import IssueReportFollowUpForm from "@/features/issue/components/report/issue-report-follow-up-form";
 import IssueReportForm from "@/features/issue/components/report/issue-report-form";
@@ -42,6 +43,7 @@ export default function IssueReportFlow({
 
   return (
     <>
+      <AppDocumentLanguage language={language} />
       {current.step === "FORM" ? (
         <div className="flex flex-col gap-4">
           <div className="flex justify-end">
@@ -67,6 +69,7 @@ export default function IssueReportFlow({
           <IssueReportForm
             reportToken={reportToken}
             language={language}
+            contactPhone={contactPhone}
             onStep={setCurrent}
           />
         );
@@ -95,11 +98,21 @@ export default function IssueReportFlow({
         );
       case "SENT":
         return (
-          <IssueReportMessage title={text.sentTitle} body={text.sentBody} />
+          <IssueReportMessage
+            title={text.sentTitle}
+            body={text.sentBody}
+            reportAnotherLabel={text.reportAnother}
+            onReportAnother={() => setCurrent({ step: "FORM" })}
+          />
         );
       case "FIXED":
         return (
-          <IssueReportMessage title={text.fixedTitle} body={text.fixedBody} />
+          <IssueReportMessage
+            title={text.fixedTitle}
+            body={text.fixedBody}
+            reportAnotherLabel={text.reportAnother}
+            onReportAnother={() => setCurrent({ step: "FORM" })}
+          />
         );
     }
   }

@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { updateContactPhone } from "@/features/organization/actions/organization.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -20,7 +21,7 @@ export default function OrganizationContactPhoneForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-2.5">
+    <Form action={formAction} className="flex flex-col gap-2.5">
       <div className="flex items-end gap-2">
         <div className="flex min-w-0 flex-1 flex-col">
           <Input
@@ -46,6 +47,6 @@ export default function OrganizationContactPhoneForm({
       {state && "isSaved" in state && (
         <p className="text-sm text-accent-strong">{text.team.saved}</p>
       )}
-    </form>
+    </Form>
   );
 }

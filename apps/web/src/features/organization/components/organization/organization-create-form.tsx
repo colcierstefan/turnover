@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { createOrganization } from "@/features/organization/actions/organization.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -19,7 +20,7 @@ export default function OrganizationCreateForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       <Input
         label={text.organizationNameLabel}
         name="name"
@@ -37,6 +38,6 @@ export default function OrganizationCreateForm({
       <Button type="submit" disabled={isPending}>
         {text.createOrganization}
       </Button>
-    </form>
+    </Form>
   );
 }

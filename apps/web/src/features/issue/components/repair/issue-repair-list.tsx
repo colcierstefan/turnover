@@ -12,8 +12,10 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 export default function IssueRepairList({
   repairs,
   showUnit,
+  isOpenedFromIssues = false,
   language,
 }: Readonly<{
+  isOpenedFromIssues?: boolean;
   repairs: ReadonlyArray<{
     id: string;
     unitId: string;
@@ -23,6 +25,7 @@ export default function IssueRepairList({
       brand: string | null;
       model: string | null;
     }> | null;
+    description: string;
     reporterRole: ReporterRole;
     resolution: IssueResolution | null;
     resolvedAt: Date | null;
@@ -62,20 +65,21 @@ export default function IssueRepairList({
         return (
           <li key={repair.id}>
             <Link
-              href={`/units/${repair.unitId}/issues/${repair.id}`}
+              href={`/units/${repair.unitId}/issues/${repair.id}${isOpenedFromIssues ? "?from=issues" : ""}`}
               className="flex flex-col gap-1 rounded-2xl border border-line bg-surface px-3.5 py-3"
             >
               <span className="flex items-baseline justify-between gap-2">
-                <span className="text-base leading-[22px] font-semibold">
+                <span className="line-clamp-2 min-w-0 text-base leading-[22px] font-semibold">
                   {[
-                    repair.appliance &&
-                      [
-                        applianceText.categories[repair.appliance.category],
-                        repair.appliance.brand,
-                        repair.appliance.model,
-                      ]
-                        .filter(Boolean)
-                        .join(" "),
+                    repair.appliance
+                      ? [
+                          applianceText.categories[repair.appliance.category],
+                          repair.appliance.brand,
+                          repair.appliance.model,
+                        ]
+                          .filter(Boolean)
+                          .join(" ")
+                      : repair.description,
                     repair.resolution && text.resolutions[repair.resolution],
                   ]
                     .filter(Boolean)

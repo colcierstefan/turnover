@@ -6,6 +6,7 @@ import { MAX_UPLOAD_BYTES } from "@turnover/core/appliance/constants/appliance.c
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import { uploadDocument } from "@/features/appliance/actions/document.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
@@ -31,7 +32,7 @@ export default function DocumentUploadForm({
   const [fileName, setFileName] = useState<string | null>(null);
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="unitId" value={unitId} />
       <input type="hidden" name="kind" value={kind} />
       <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-surface p-4 text-center has-[:focus-visible]:border-accent">
@@ -78,6 +79,6 @@ export default function DocumentUploadForm({
       <Button type="submit" disabled={isPending || sizeError !== null}>
         {isPending ? pendingLabel : submitLabel}
       </Button>
-    </form>
+    </Form>
   );
 }

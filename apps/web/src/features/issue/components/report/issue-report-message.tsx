@@ -1,7 +1,16 @@
+import Button from "@/components/button";
+
 export default function IssueReportMessage({
   title,
   body,
-}: Readonly<{ title: string; body: string }>) {
+  reportAnotherLabel,
+  onReportAnother,
+}: Readonly<{
+  title: string;
+  body: string;
+  reportAnotherLabel: string;
+  onReportAnother: () => void;
+}>) {
   return (
     <div className="flex flex-col gap-3">
       <span className="flex size-12 items-center justify-center rounded-full bg-accent-tint text-accent">
@@ -23,6 +32,9 @@ export default function IssueReportMessage({
         {title}
       </h2>
       <p className="text-base leading-6 text-foreground-soft">{body}</p>
+      <Button variant="secondary" className="mt-3" onClick={onReportAnother}>
+        {reportAnotherLabel}
+      </Button>
     </div>
   );
 }

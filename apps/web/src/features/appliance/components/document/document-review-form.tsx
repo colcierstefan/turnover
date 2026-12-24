@@ -6,6 +6,7 @@ import type { DocumentReviewRowDraft } from "@turnover/core/appliance/utils/docu
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { saveDocumentReview } from "@/features/appliance/actions/document.actions";
 import ApplianceFields from "@/features/appliance/components/appliance/appliance-fields";
@@ -33,7 +34,7 @@ export default function DocumentReviewForm({
   const [acceptedRows, setAcceptedRows] = useState(() => rows.map(() => true));
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="documentId" value={documentId} />
       {rows.map((row, index) => (
         <section
@@ -104,6 +105,6 @@ export default function DocumentReviewForm({
           </Button>
         </div>
       </div>
-    </form>
+    </Form>
   );
 }

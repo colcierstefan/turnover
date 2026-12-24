@@ -85,7 +85,7 @@ export default function IssueChatPanel({
               value={question}
               maxLength={2000}
               placeholder={text.messageLabel}
-              className="h-[52px] min-w-0 flex-1 rounded-full border-[1.5px] border-line-strong bg-surface px-4 text-[15px] text-foreground focus:border-accent focus:outline-none"
+              className="h-[52px] min-w-0 flex-1 rounded-full border-[1.5px] border-line-strong bg-surface px-4 text-base text-foreground focus:border-accent focus:outline-none"
               onChange={(event) => setQuestion(event.target.value)}
             />
             <button

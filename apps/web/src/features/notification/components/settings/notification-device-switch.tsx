@@ -28,7 +28,7 @@ export default function NotificationDeviceSwitch({
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    getDeviceState().then(setState);
+    getDeviceState().then(setState, () => setState("FAILED"));
   }, []);
 
   if (state === "CHECKING") return null;
@@ -73,7 +73,7 @@ export default function NotificationDeviceSwitch({
           aria-checked={isOn}
           aria-labelledby="notification-device-label"
           disabled={isPending || state === "BLOCKED"}
-          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-50 ${isOn ? "bg-accent" : "bg-line-strong"}`}
+          className="-my-2 flex h-11 w-14 shrink-0 items-center justify-center disabled:opacity-50"
           onClick={() =>
             startTransition(async () => {
               try {
@@ -85,8 +85,12 @@ export default function NotificationDeviceSwitch({
           }
         >
           <span
-            className={`absolute top-0.5 left-0.5 size-6 rounded-full bg-white shadow transition-transform ${isOn ? "translate-x-5" : ""}`}
-          />
+            className={`relative h-7 w-12 rounded-full transition-colors ${isOn ? "bg-accent" : "bg-line-strong"}`}
+          >
+            <span
+              className={`absolute top-0.5 left-0.5 size-6 rounded-full bg-white shadow transition-transform ${isOn ? "translate-x-5" : ""}`}
+            />
+          </span>
         </button>
       </div>
       {state === "BLOCKED" && (
@@ -105,7 +109,11 @@ export default function NotificationDeviceSwitch({
 
 const getDeviceState = async (): Promise<DeviceState> => {
   if (isIos() && !isInstalled()) return "INSTALL_HINT";
-  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+  if (
+    !("serviceWorker" in navigator) ||
+    !("PushManager" in window) ||
+    !("Notification" in window)
+  ) {
     return "UNSUPPORTED";
   }
   if (Notification.permission === "denied") return "BLOCKED";

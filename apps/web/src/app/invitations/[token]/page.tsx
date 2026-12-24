@@ -55,13 +55,20 @@ async function Invitation({
           </strong>{" "}
           {text.invitedAfter}
         </p>
-        <p className="text-[13px] leading-[18px] text-foreground-soft">
-          {text.inviteFor(invitation.email, user.email)}
-        </p>
-        <OrganizationInvitationAcceptForm
-          token={token}
-          language={user.language}
-        />
+        {user.email.toLowerCase() !== invitation.email ? (
+          <p className="text-[15px] leading-[22px] text-foreground-soft">
+            {text.otherAccount(invitation.email, user.email)}
+          </p>
+        ) : !user.isEmailVerified ? (
+          <p className="text-[15px] leading-[22px] text-foreground-soft">
+            {text.verifyEmail(user.email)}
+          </p>
+        ) : (
+          <OrganizationInvitationAcceptForm
+            token={token}
+            language={user.language}
+          />
+        )}
       </Card>
       <a
         href="/auth/logout"

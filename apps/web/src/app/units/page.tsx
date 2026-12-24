@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import unitService from "@turnover/core/unit/services/unit.service";
 
 import AppAccountMenu from "@/components/app-account-menu";
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -13,7 +14,7 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function UnitsPage() {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Units />
     </Suspense>
   );

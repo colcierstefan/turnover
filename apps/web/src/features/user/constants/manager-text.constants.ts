@@ -69,9 +69,12 @@ type ManagerText = {
   };
   copyLink: string;
   copied: string;
+  copyFailed: string;
   save: string;
   cancel: string;
-  backToUnit: string;
+  notFound: { title: string; body: string; action: string };
+  pageError: { title: string; body: string; retry: string };
+  actionFailed: string;
   chooseLanguage: string;
   changeLanguageLater: string;
   languageOption: { name: string; description: string };
@@ -115,7 +118,8 @@ type ManagerText = {
     expired: string;
     invitedBefore: string;
     invitedAfter: string;
-    inviteFor: (invitedEmail: string, signedInEmail: string) => string;
+    otherAccount: (invitedEmail: string, signedInEmail: string) => string;
+    verifyEmail: (email: string) => string;
     accept: string;
     logOutForOtherAccount: string;
   };
@@ -160,6 +164,7 @@ type ManagerText = {
     openTab: string;
     closedTab: string;
     visitOn: (date: string, time: string | null) => string;
+    visitWasDue: (date: string, time: string | null) => string;
     summaryTitle: string;
     summaryLoading: string;
   };
@@ -366,13 +371,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
   EN: {
     locale: "en-GB",
     formErrors: {
-      name: "Enter a name of up to 100 characters.",
-      address: "Enter an address of up to 300 characters.",
+      name: "Enter a name (up to 100 characters).",
+      address: "Enter an address (up to 300 characters).",
       contactPhone: "Enter a phone number, e.g. +40 712 345 678.",
       phone: "Enter a valid phone number, e.g. 0712 345 678.",
       trades: "Choose at least one trade.",
       email: "Enter a valid email.",
-      description: "Describe the problem in up to 2000 characters.",
+      description: "Describe the problem (up to 2000 characters).",
       photos: "Add up to 3 photos, each under 10 MB.",
       category: "Choose a category.",
       brand: "Keep the brand under 100 characters.",
@@ -383,7 +388,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       purchasePriceRon: "Enter a valid price.",
       warrantyUntil: "Enter a valid warranty date.",
       notes: "Keep the notes under 1000 characters.",
-      scheduledFor: "Choose the day of the visit.",
+      scheduledFor: "Choose the day of the visit, today or later.",
       scheduledTime: "Enter a valid time, e.g. 14:30.",
       resolution: "Choose how it ended.",
       costRon: "Enter a valid cost.",
@@ -420,9 +425,20 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     copyLink: "Copy link",
     copied: "Copied",
+    copyFailed: "Copy failed",
     save: "Save",
     cancel: "Cancel",
-    backToUnit: "← Back to unit",
+    notFound: {
+      title: "Page not found",
+      body: "This page does not exist or was deleted, or the link is not for your team.",
+      action: "Go to Issues",
+    },
+    pageError: {
+      title: "Something went wrong",
+      body: "This page could not load. Try again in a moment.",
+      retry: "Try again",
+    },
+    actionFailed: "That did not work. Please try again.",
     chooseLanguage: "Choose your language",
     changeLanguageLater: "You can change it anytime in Settings.",
     languageOption: {
@@ -442,7 +458,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       installHintTitle:
         "On iPhone, notifications need the app on your Home Screen",
       installHintSteps: [
-        "In Safari, open the share menu: the square with an arrow, or the ••• button on newer iPhones.",
+        "In Safari, tap Share (the square with an arrow). If you don't see it, tap the menu button next to the address bar (••• or ≡) and then Share.",
         "Tap Add to Home Screen. If you don't see it, tap View More first.",
         "Open Turnover from the Home Screen and come back to Settings.",
       ],
@@ -481,8 +497,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       expired: "This invite link has expired. Ask for a new one.",
       invitedBefore: "You are invited to join",
       invitedAfter: "as a manager.",
-      inviteFor: (invitedEmail, signedInEmail) =>
-        `Invite for ${invitedEmail}, you are signed in as ${signedInEmail}.`,
+      otherAccount: (invitedEmail, signedInEmail) =>
+        `This invite is for ${invitedEmail}, but you are signed in as ${signedInEmail}. Log out and sign in as ${invitedEmail} to accept it.`,
+      verifyEmail: (email) =>
+        `Confirm your email address first: open the confirmation email sent to ${email} when you signed up, then log out and sign in again.`,
       accept: "Accept invitation",
       logOutForOtherAccount: "Log out to use a different account",
     },
@@ -547,6 +565,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       closedTab: "Closed",
       visitOn: (date, time) =>
         time ? `Visit on ${date} at ${time}` : `Visit on ${date}`,
+      visitWasDue: (date, time) =>
+        time
+          ? `Visit was due on ${date} at ${time}`
+          : `Visit was due on ${date}`,
       summaryTitle: "Summary",
       summaryLoading: "Preparing the summary…",
     },
@@ -628,7 +650,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       noteLabel: "Note",
       reopen: "Reopen",
       reopenConfirm:
-        "Reopen this issue? How it ended, the final cost and the note are cleared.",
+        "Reopen this issue? How it ended, the final cost, the note and who fixed it are cleared.",
       addNewAppliance: "Add the new appliance",
       amountRon: (amount) => `${amount} RON`,
     },
@@ -818,13 +840,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
   RO: {
     locale: "ro-RO",
     formErrors: {
-      name: "Introdu un nume de cel mult 100 de caractere.",
-      address: "Introdu o adresă de cel mult 300 de caractere.",
+      name: "Introdu un nume (cel mult 100 de caractere).",
+      address: "Introdu o adresă (cel mult 300 de caractere).",
       contactPhone: "Introdu un număr de telefon, de ex. +40 712 345 678.",
       phone: "Introdu un număr de telefon valid, de ex. 0712 345 678.",
       trades: "Alege cel puțin o meserie.",
       email: "Introdu o adresă de email validă.",
-      description: "Descrie problema în cel mult 2000 de caractere.",
+      description: "Descrie problema (cel mult 2000 de caractere).",
       photos: "Adaugă cel mult 3 fotografii, fiecare sub 10 MB.",
       category: "Alege o categorie.",
       brand: "Marca poate avea cel mult 100 de caractere.",
@@ -835,7 +857,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       purchasePriceRon: "Introdu un preț valid.",
       warrantyUntil: "Introdu o dată validă pentru garanție.",
       notes: "Notițele pot avea cel mult 1000 de caractere.",
-      scheduledFor: "Alege ziua vizitei.",
+      scheduledFor: "Alege ziua vizitei, azi sau mai târziu.",
       scheduledTime: "Introdu o oră validă, de exemplu 14:30.",
       resolution: "Alege cum s-a rezolvat.",
       costRon: "Introdu un cost valid.",
@@ -872,9 +894,20 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     copyLink: "Copiază linkul",
     copied: "Copiat",
+    copyFailed: "Nu s-a copiat",
     save: "Salvează",
     cancel: "Anulează",
-    backToUnit: "← Înapoi la unitate",
+    notFound: {
+      title: "Pagina nu a fost găsită",
+      body: "Această pagină nu există sau a fost ștearsă, ori linkul nu este pentru echipa ta.",
+      action: "Mergi la Probleme",
+    },
+    pageError: {
+      title: "A apărut o eroare",
+      body: "Pagina nu s-a putut încărca. Încearcă din nou peste câteva momente.",
+      retry: "Încearcă din nou",
+    },
+    actionFailed: "Nu a funcționat. Încearcă din nou.",
     chooseLanguage: "Alege limba",
     changeLanguageLater: "O poți schimba oricând din Setări.",
     languageOption: {
@@ -895,7 +928,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       installHintTitle:
         "Pe iPhone, notificările cer aplicația pe ecranul principal",
       installHintSteps: [
-        "În Safari, deschide meniul de partajare: pătratul cu săgeată sau butonul ••• pe iPhone-urile mai noi.",
+        "În Safari, apasă Partajează (pătratul cu săgeată). Dacă nu îl vezi, apasă butonul de meniu de lângă bara de adrese (••• sau ≡), apoi Partajează.",
         "Apasă Adaugă pe ecranul principal. Dacă nu apare, apasă întâi Vezi mai multe.",
         "Deschide Turnover de pe ecranul principal și revino în Setări.",
       ],
@@ -935,8 +968,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       expired: "Acest link de invitație a expirat. Cere unul nou.",
       invitedBefore: "Ești invitat să te alături organizației",
       invitedAfter: "ca manager.",
-      inviteFor: (invitedEmail, signedInEmail) =>
-        `Invitație pentru ${invitedEmail}, ești conectat ca ${signedInEmail}.`,
+      otherAccount: (invitedEmail, signedInEmail) =>
+        `Invitația este pentru ${invitedEmail}, dar ești conectat ca ${signedInEmail}. Deconectează-te și conectează-te ca ${invitedEmail} ca să o accepți.`,
+      verifyEmail: (email) =>
+        `Confirmă mai întâi adresa de email: deschide emailul de confirmare trimis la ${email} când ți-ai creat contul, apoi deconectează-te și conectează-te din nou.`,
       accept: "Acceptă invitația",
       logOutForOtherAccount: "Deconectează-te ca să folosești alt cont",
     },
@@ -1005,6 +1040,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       closedTab: "Închise",
       visitOn: (date, time) =>
         time ? `Vizită pe ${date}, la ora ${time}` : `Vizită pe ${date}`,
+      visitWasDue: (date, time) =>
+        time
+          ? `Vizita era programată pe ${date}, la ora ${time}`
+          : `Vizita era programată pe ${date}`,
       summaryTitle: "Rezumat",
       summaryLoading: "Se pregătește rezumatul…",
     },
@@ -1087,7 +1126,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       noteLabel: "Notă",
       reopen: "Redeschide",
       reopenConfirm:
-        "Redeschizi problema? Se șterg modul în care s-a încheiat, costul final și nota.",
+        "Redeschizi problema? Se șterg modul în care s-a încheiat, costul final, nota și cine a rezolvat-o.",
       addNewAppliance: "Adaugă aparatul nou",
       amountRon: (amount) => `${amount} lei`,
     },

@@ -10,6 +10,7 @@ import type { CostRange } from "@turnover/core/issue/schemas/issue-diagnosis.sch
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { closeIssue } from "@/features/issue/actions/issue.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -47,7 +48,7 @@ export default function IssueCloseForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-3.5">
+    <Form action={formAction} className="flex flex-col gap-3.5">
       <input type="hidden" name="issueId" value={issueId} />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-[13px] font-semibold text-foreground-soft">
@@ -107,7 +108,7 @@ export default function IssueCloseForm({
             <select
               name="resolvedByHandymanId"
               defaultValue={lastMessagedHandymanId ?? ""}
-              className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-[15px] text-foreground focus:border-accent focus:outline-none"
+              className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-base text-foreground focus:border-accent focus:outline-none"
             >
               <option value="">{text.noHandyman}</option>
               {handymen.map((handyman) => (
@@ -139,6 +140,6 @@ export default function IssueCloseForm({
       <Button type="submit" disabled={isPending} className="w-full">
         {text.closeIssue}
       </Button>
-    </form>
+    </Form>
   );
 }

@@ -7,6 +7,7 @@ import type { ReporterLanguage } from "@turnover/core/issue/constants/issue.cons
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { answerIssueFollowUps } from "@/features/issue/actions/issue-report.actions";
 
@@ -46,7 +47,7 @@ export default function IssueReportFollowUpForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-1 flex-col gap-5">
+    <Form action={formAction} className="flex flex-1 flex-col gap-5">
       <div className="flex flex-col gap-2">
         <h2 className="text-[28px] leading-[34px] font-bold tracking-tight">
           {text.followUpsTitle}
@@ -68,6 +69,6 @@ export default function IssueReportFollowUpForm({
       <Button type="submit" disabled={isPending} className="mt-auto w-full">
         {isPending ? text.sending : text.continue}
       </Button>
-    </form>
+    </Form>
   );
 }

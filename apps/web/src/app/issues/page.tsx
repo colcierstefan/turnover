@@ -5,6 +5,7 @@ import { ISSUE_SUMMARY_MIN_OPEN_ISSUES } from "@turnover/core/issue/constants/is
 import issueService from "@turnover/core/issue/services/issue.service";
 
 import AppAccountMenu from "@/components/app-account-menu";
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -16,7 +17,7 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function IssuesPage({ searchParams }: PageProps<"/issues">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Issues searchParams={searchParams} />
     </Suspense>
   );
@@ -32,7 +33,7 @@ async function Issues({
   );
   const text = MANAGER_TEXT[user.language].issues;
   const tabClass = (isActive: boolean) =>
-    `flex h-10 flex-1 items-center justify-center rounded-[9px] text-sm ${isActive ? "border border-line bg-surface font-semibold text-foreground" : "font-medium text-muted"}`;
+    `flex h-11 flex-1 items-center justify-center rounded-[9px] text-sm ${isActive ? "border border-line bg-surface font-semibold text-foreground" : "font-medium text-muted"}`;
 
   return (
     <>
@@ -67,6 +68,7 @@ async function Issues({
           <IssueRepairList
             repairs={await issueService.listClosedIssuesForUser(user.id)}
             showUnit
+            isOpenedFromIssues
             language={user.language}
           />
         ) : (
@@ -98,7 +100,11 @@ async function IssueOpenTab({
           />
         </Suspense>
       )}
-      <IssueOpenList issues={issues} language={user.language} />
+      <IssueOpenList
+        issues={issues}
+        isOpenedFromIssues
+        language={user.language}
+      />
     </>
   );
 }

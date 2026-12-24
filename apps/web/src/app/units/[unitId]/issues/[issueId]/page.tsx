@@ -4,6 +4,7 @@ import applianceService from "@turnover/core/appliance/services/appliance.servic
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueService from "@turnover/core/issue/services/issue.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import PageHeader from "@/components/page-header";
 import StatusChip from "@/components/status-chip";
@@ -14,27 +15,32 @@ import IssueReporterDetails from "@/features/issue/components/issue/issue-report
 import IssueRepairCard from "@/features/issue/components/repair/issue-repair-card";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function IssuePage({
   params,
+  searchParams,
 }: PageProps<"/units/[unitId]/issues/[issueId]">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
-      <Issue params={params} />
+    <Suspense fallback={<AppPageLoading />}>
+      <Issue params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
 async function Issue({
   params,
+  searchParams,
 }: Readonly<{
   params: PageProps<"/units/[unitId]/issues/[issueId]">["params"];
+  searchParams: PageProps<"/units/[unitId]/issues/[issueId]">["searchParams"];
 }>) {
   const { unitId, issueId } = await params;
+  const isOpenedFromIssues = (await searchParams).from === "issues";
   const { user } = await getSignedInMembership(
     `/units/${unitId}/issues/${issueId}`,
   );
-  const issue = await issueService.getIssue(user.id, issueId);
+  const issue = await orNotFound(issueService.getIssue(user.id, issueId));
   const trade = issue.diagnosis?.trade ?? null;
   const [appliances, handymen, messages] = await Promise.all([
     applianceService.listAppliances(user.id, issue.unitId),
@@ -56,11 +62,18 @@ async function Issue({
 
   return (
     <>
-      <AppTabBar language={user.language} />
+      <AppTabBar
+        language={user.language}
+        activeHref={isOpenedFromIssues ? "/issues" : undefined}
+      />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-2 pb-28">
         <PageHeader
           title={text.issue.title}
-          back={{ href: `/units/${issue.unitId}`, label: issue.unit.name }}
+          back={
+            isOpenedFromIssues
+              ? { href: "/issues", label: text.header.issues }
+              : { href: `/units/${issue.unitId}`, label: issue.unit.name }
+          }
         >
           <span className="flex flex-wrap gap-2">
             <StatusChip tone={isResolved ? "accent" : "muted"}>
@@ -73,6 +86,7 @@ async function Issue({
         <IssueDiagnosisCard
           issue={issue}
           appliances={appliances}
+          isResolved={isResolved}
           language={user.language}
         />
         {!isResolved && (

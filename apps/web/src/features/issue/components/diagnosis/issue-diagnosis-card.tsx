@@ -21,8 +21,10 @@ const SECTION_LABEL_CLASS =
 export default function IssueDiagnosisCard({
   issue,
   appliances,
+  isResolved,
   language,
 }: Readonly<{
+  isResolved: boolean;
   issue: Readonly<{
     id: string;
     category: IssueCategory | null;
@@ -44,7 +46,11 @@ export default function IssueDiagnosisCard({
   }>;
   language: UserLanguage;
 }>) {
-  const { locale, issue: text } = MANAGER_TEXT[language];
+  const {
+    locale,
+    issue: text,
+    appliance: applianceText,
+  } = MANAGER_TEXT[language];
   const dateFormat = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeZone: "UTC",
@@ -54,16 +60,35 @@ export default function IssueDiagnosisCard({
   return (
     <>
       <Card title={text.diagnosisTitle}>
-        <IssueApplianceSelect
-          issueId={issue.id}
-          applianceId={appliance?.id ?? null}
-          appliances={
-            appliance && !appliances.some(({ id }) => id === appliance.id)
-              ? [...appliances, appliance]
-              : appliances
-          }
-          language={language}
-        />
+        {isResolved ? (
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[13px] font-semibold text-foreground-soft">
+              {text.applianceLabel}
+            </span>
+            <p className="text-[15px] leading-[22px]">
+              {appliance
+                ? [
+                    applianceText.categories[appliance.category],
+                    appliance.brand,
+                    appliance.model,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
+                : text.noAppliance}
+            </p>
+          </div>
+        ) : (
+          <IssueApplianceSelect
+            issueId={issue.id}
+            applianceId={appliance?.id ?? null}
+            appliances={
+              appliance && !appliances.some(({ id }) => id === appliance.id)
+                ? [...appliances, appliance]
+                : appliances
+            }
+            language={language}
+          />
+        )}
         {appliance && (
           <p className="text-[13px] leading-[18px] text-muted">
             {text.warranty[appliance.warrantyStatus](
@@ -100,11 +125,13 @@ export default function IssueDiagnosisCard({
         ) : (
           <p className="text-sm text-muted">{text.notDiagnosed}</p>
         )}
-        <IssueDiagnoseButton
-          issueId={issue.id}
-          isDiagnosed={diagnosis !== null}
-          language={language}
-        />
+        {!isResolved && (
+          <IssueDiagnoseButton
+            issueId={issue.id}
+            isDiagnosed={diagnosis !== null}
+            language={language}
+          />
+        )}
       </Card>
       {diagnosis && issue.category && (
         <IssueCostEstimate

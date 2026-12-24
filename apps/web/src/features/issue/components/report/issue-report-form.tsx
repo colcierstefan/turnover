@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 
 import { ISSUE_REPORT_TEXT } from "@turnover/core/issue/constants/issue-report-text.constants";
 import {
@@ -12,6 +12,7 @@ import {
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { submitIssueReport } from "@/features/issue/actions/issue-report.actions";
 
@@ -23,35 +24,53 @@ const SPARKLE_ICON =
 export default function IssueReportForm({
   reportToken,
   language,
+  contactPhone,
   onStep,
 }: Readonly<{
   reportToken: string;
   language: ReporterLanguage;
+  contactPhone: string | null;
   onStep: (step: IssueReportStep) => void;
 }>) {
   const text = ISSUE_REPORT_TEXT[language];
   const [photoError, setPhotoError] = useState<string | null>(null);
-  const [photoNames, setPhotoNames] = useState<ReadonlyArray<string>>([]);
+  const [photos, setPhotos] = useState<
+    ReadonlyArray<{ file: File; previewUrl: string }>
+  >([]);
+  const photoInput = useRef<HTMLInputElement>(null);
+  const updatePhotos = (
+    nextPhotos: ReadonlyArray<{ file: File; previewUrl: string }>,
+  ) => {
+    const files = new DataTransfer();
+    for (const photo of nextPhotos) files.items.add(photo.file);
+    if (photoInput.current) photoInput.current.files = files.files;
+    setPhotos(nextPhotos);
+    setPhotoError(
+      checkPhotos(
+        nextPhotos.map((photo) => photo.file),
+        text,
+      ),
+    );
+  };
   const [error, formAction, isPending] = useActionState(
-    async (_previousError: string | null, formData: FormData) => {
+    async (
+      _previousError: "TOO_MANY_REPORTS" | "FAILED" | null,
+      formData: FormData,
+    ) => {
       try {
         const result = await submitIssueReport(formData);
-        if ("error" in result) {
-          return result.error === "TOO_MANY_REPORTS"
-            ? text.tooManyReports
-            : text.sendFailed;
-        }
+        if ("error" in result) return result.error;
         onStep(result.step);
         return null;
       } catch {
-        return text.sendFailed;
+        return "FAILED" as const;
       }
     },
     null,
   );
 
   return (
-    <form action={formAction} className="flex flex-1 flex-col gap-5">
+    <Form action={formAction} className="flex flex-1 flex-col gap-5">
       <input type="hidden" name="reportToken" value={reportToken} />
       <input type="hidden" name="reporterLanguage" value={language} />
       <label className="flex flex-col gap-2">
@@ -87,25 +106,60 @@ export default function IssueReportForm({
           <span className="text-[15px] font-semibold text-accent-strong">
             {text.addPhotos}
           </span>
-          {photoNames.length > 0 && (
-            <span className="text-[13px] break-all text-muted">
-              {photoNames.join(", ")}
-            </span>
-          )}
           <input
             type="file"
             name="photos"
             multiple
             accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
             aria-describedby="report-photos-label"
+            ref={photoInput}
             className="sr-only"
             onChange={(event) => {
-              const photos = Array.from(event.target.files ?? []);
-              setPhotoNames(photos.map((photo) => photo.name));
-              setPhotoError(checkPhotos(photos, text));
+              const pickedPhotos = Array.from(event.target.files ?? []).map(
+                (file) => ({ file, previewUrl: URL.createObjectURL(file) }),
+              );
+              updatePhotos([...photos, ...pickedPhotos]);
             }}
           />
         </label>
+        {photos.length > 0 && (
+          <ul className="grid grid-cols-3 gap-2.5">
+            {photos.map((photo, index) => (
+              <li key={photo.previewUrl} className="relative aspect-square">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a local blob preview, nothing for next/image to optimize */}
+                <img
+                  src={photo.previewUrl}
+                  alt=""
+                  className="size-full rounded-xl border border-line object-cover"
+                />
+                <button
+                  type="button"
+                  aria-label={text.removePhoto(index + 1)}
+                  className="absolute -top-2 -right-2 flex size-11 items-center justify-center"
+                  onClick={() => {
+                    URL.revokeObjectURL(photo.previewUrl);
+                    updatePhotos(photos.filter((other) => other !== photo));
+                  }}
+                >
+                  <span className="flex size-7 items-center justify-center rounded-full bg-foreground text-white shadow">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       <fieldset className="flex flex-col gap-2">
         <legend className="sr-only">{text.roleLabel}</legend>
@@ -142,8 +196,25 @@ export default function IssueReportForm({
         </div>
       </fieldset>
       <Input label={text.nameLabel} name="reporterName" maxLength={100} />
-      {(photoError ?? error) && (
-        <p className="text-sm text-emergency-text">{photoError ?? error}</p>
+      {photoError && (
+        <p className="text-sm text-emergency-text">{photoError}</p>
+      )}
+      {!photoError && error && (
+        <div className="flex flex-col gap-2.5">
+          <p className="text-sm text-emergency-text">
+            {error === "TOO_MANY_REPORTS"
+              ? text.tooManyReports
+              : text.sendFailed}
+          </p>
+          {error === "TOO_MANY_REPORTS" && contactPhone && (
+            <a
+              href={`tel:${contactPhone.replace(/\s/g, "")}`}
+              className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-accent bg-surface px-5 text-[15px] font-semibold text-accent-strong"
+            >
+              {text.callHost}: {contactPhone}
+            </a>
+          )}
+        </div>
       )}
       <Button
         type="submit"
@@ -152,7 +223,7 @@ export default function IssueReportForm({
       >
         {isPending ? text.sending : text.submit}
       </Button>
-    </form>
+    </Form>
   );
 }
 

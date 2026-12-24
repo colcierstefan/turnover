@@ -41,7 +41,7 @@ export default function IssueApplianceSelect({
             changeIssueAppliance({ issueId, applianceId: selected }),
           );
         }}
-        className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-[15px] text-foreground focus:border-accent focus:outline-none disabled:opacity-50"
+        className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-base text-foreground focus:border-accent focus:outline-none disabled:opacity-50"
       >
         <option value="">{text.issue.noAppliance}</option>
         {appliances.map((appliance) => (

@@ -38,6 +38,7 @@ export default function UnitReportLinkCard({
           text={reportUrl}
           copyLabel={text.copyLink}
           copiedLabel={text.copied}
+          copyFailedLabel={text.copyFailed}
         />
         <a
           href={qrDataUrl}

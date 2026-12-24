@@ -17,7 +17,10 @@ export default function OrganizationPendingInvitationList({
   language: UserLanguage;
 }>) {
   const text = MANAGER_TEXT[language];
-  const dateFormat = new Intl.DateTimeFormat(text.locale);
+  const dateFormat = new Intl.DateTimeFormat(text.locale, {
+    dateStyle: "medium",
+    timeZone: "Europe/Bucharest",
+  });
 
   return (
     <section className="flex flex-col gap-1 border-t border-line pt-3">
@@ -51,6 +54,7 @@ export default function OrganizationPendingInvitationList({
                 text={invitation.invitationUrl}
                 copyLabel={text.copyLink}
                 copiedLabel={text.copied}
+                copyFailedLabel={text.copyFailed}
               />
             </li>
           ))}
