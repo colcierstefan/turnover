@@ -363,8 +363,8 @@ type ManagerText = {
     ) => string;
     pendingTitle: string;
     noPending: string;
-    cancelInvite: string;
-    cancelInviteConfirm: (email: string) => string;
+    withdrawInvite: string;
+    withdrawInviteConfirm: (email: string) => string;
     expires: (date: string) => string;
   };
 };
@@ -836,9 +836,9 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         `Join ${organizationName} on Turnover: ${invitationUrl}`,
       pendingTitle: "Pending invites",
       noPending: "No pending invites.",
-      cancelInvite: "Cancel invite",
-      cancelInviteConfirm: (email) =>
-        `Cancel the invite for ${email}? Its link stops working.`,
+      withdrawInvite: "Withdraw",
+      withdrawInviteConfirm: (email) =>
+        `Withdraw the invite for ${email}? Its link stops working.`,
       expires: (date) => `Expires ${date}`,
     },
   },
@@ -1316,9 +1316,9 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         `Alătură-te organizației ${organizationName} în Turnover: ${invitationUrl}`,
       pendingTitle: "Invitații în așteptare",
       noPending: "Nicio invitație în așteptare.",
-      cancelInvite: "Anulează invitația",
-      cancelInviteConfirm: (email) =>
-        `Anulezi invitația pentru ${email}? Linkul nu va mai funcționa.`,
+      withdrawInvite: "Retrage",
+      withdrawInviteConfirm: (email) =>
+        `Retragi invitația pentru ${email}? Linkul nu va mai funcționa.`,
       expires: (date) => `Expiră pe ${date}`,
     },
   },

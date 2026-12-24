@@ -18,13 +18,12 @@ export default function OrganizationInvitationCancelButton({
   return (
     <ConfirmButton
       variant="secondary"
-      className="min-h-11 px-3 text-[13px]"
       cancelLabel={text.cancel}
       errorMessage={text.actionFailed}
-      confirmMessage={text.team.cancelInviteConfirm(invitation.email)}
+      confirmMessage={text.team.withdrawInviteConfirm(invitation.email)}
       onConfirm={() => cancelInvitation({ invitationId: invitation.id })}
     >
-      {text.team.cancelInvite}
+      {text.team.withdrawInvite}
     </ConfirmButton>
   );
 }

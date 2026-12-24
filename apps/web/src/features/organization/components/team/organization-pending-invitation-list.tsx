@@ -33,25 +33,24 @@ export default function OrganizationPendingInvitationList({
       ) : (
         <ul className="flex flex-col divide-y divide-line">
           {invitations.map((invitation) => (
-            <li
-              key={invitation.id}
-              className="flex min-h-16 items-center gap-3 py-2"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-line-strong bg-surface text-sm font-bold text-muted"
-              >
-                ?
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                <p className="w-full truncate text-[15px] leading-5 font-semibold">
-                  {invitation.email}
-                </p>
-                <StatusChip tone="attention">
-                  {text.team.expires(dateFormat.format(invitation.expiresAt))}
-                </StatusChip>
+            <li key={invitation.id} className="flex flex-col gap-2 py-3">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-line-strong bg-surface text-sm font-bold text-muted"
+                >
+                  ?
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                  <p className="w-full truncate text-[15px] leading-5 font-semibold">
+                    {invitation.email}
+                  </p>
+                  <StatusChip tone="attention">
+                    {text.team.expires(dateFormat.format(invitation.expiresAt))}
+                  </StatusChip>
+                </div>
               </div>
-              <div className="flex shrink-0 flex-col items-end gap-1">
+              <div className="grid grid-cols-2 gap-2">
                 <CopyButton
                   text={invitation.invitationUrl}
                   copyLabel={text.copyLink}

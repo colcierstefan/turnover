@@ -43,7 +43,7 @@ export default function OrganizationMemberList({
               </p>
               <p className="truncate text-[13px] leading-[18px] text-muted">
                 {member.role === "OWNER" ? text.owner : text.manager}
-                {member.user.name && ` · ${member.user.email}`}
+                {name !== member.user.email && ` · ${member.user.email}`}
               </p>
             </div>
             {canRemoveManagers && member.role === "MANAGER" && (
