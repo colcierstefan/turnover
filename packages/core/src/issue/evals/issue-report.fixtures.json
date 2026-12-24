@@ -342,8 +342,8 @@
         "hasTips": true,
         "diagnosis": {
           "applianceCategory": "AIR_CONDITIONER",
-          "category": "REPAIR",
-          "trade": "AC_TECHNICIAN"
+          "category": "SELF_FIX",
+          "trade": null
         }
       }
     },
