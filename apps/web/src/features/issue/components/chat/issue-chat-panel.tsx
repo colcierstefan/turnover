@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 
@@ -15,7 +15,17 @@ export default function IssueChatPanel({
 }: Readonly<{ language: UserLanguage }>) {
   const text = MANAGER_TEXT[language].chat;
   const [question, setQuestion] = useState("");
-  const { messages, sendMessage, status, error } = useChat({ transport });
+  const { messages, sendMessage, setMessages, clearError, status, error } =
+    useChat({ transport });
+  // Next.js keeps a left page alive but hidden; the chat must start empty when the manager comes back.
+  useLayoutEffect(
+    () => () => {
+      setMessages([]);
+      clearError();
+      setQuestion("");
+    },
+    [setMessages, clearError],
+  );
   const isBusy = status === "submitted" || status === "streaming";
 
   const ask = (value: string) => {

@@ -13,6 +13,8 @@ import {
   UserLanguage,
 } from "@turnover/db/enums";
 
+export const RECOMMENDATIONS = ["REPAIR", "REPLACE", "NONE"] as const;
+
 const FIXTURES_PATH = "src/agents/issue-chat/evals/issue-chat.fixtures.json";
 
 const organizationSchema = z.object({
@@ -75,6 +77,7 @@ const issueChatEvalCaseSchema = z.object({
   forbidden: z.array(z.string()).default([]),
   tools: z.array(z.string()).default([]),
   isRefusal: z.boolean().default(false),
+  recommendation: z.enum(RECOMMENDATIONS).optional(),
 });
 export type IssueChatEvalCase = z.infer<typeof issueChatEvalCaseSchema>;
 
