@@ -6,6 +6,7 @@ import documentService from "@turnover/core/appliance/services/document.service"
 import issueService from "@turnover/core/issue/services/issue.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -23,10 +24,11 @@ import {
   getReportUrl,
 } from "@/features/unit/server/unit-report-link.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function UnitPage({ params }: PageProps<"/units/[unitId]">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Unit params={params} />
     </Suspense>
   );
@@ -37,7 +39,7 @@ async function Unit({
 }: Readonly<{ params: PageProps<"/units/[unitId]">["params"] }>) {
   const { unitId } = await params;
   const { user } = await getSignedInMembership(`/units/${unitId}`);
-  const unit = await unitService.getUnit(user.id, unitId);
+  const unit = await orNotFound(unitService.getUnit(user.id, unitId));
   const reportUrl = getReportUrl(unit.reportToken);
   const [
     qrSvg,

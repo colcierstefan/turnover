@@ -1,14 +1,15 @@
 import Link from "next/link";
 
 import type { ApplianceCategory } from "@turnover/core/appliance/constants/appliance.constants";
-import type {
-  IssueResolution,
-  IssueStatus,
-  ReporterRole,
+import {
+  VISIT_TIME_ZONE,
+  type IssueResolution,
+  type IssueStatus,
+  type ReporterRole,
 } from "@turnover/core/issue/constants/issue.constants";
 import type { StoredIssueDiagnosis } from "@turnover/core/issue/schemas/issue-diagnosis.schema";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
-import { toIsoDate } from "@turnover/core/utils/date.utils";
+import { toIsoDate, toZonedIsoDate } from "@turnover/core/utils/date.utils";
 
 import Card from "@/components/card";
 import IssueCloseForm from "@/features/issue/components/repair/issue-close-form";
@@ -71,6 +72,7 @@ export default function IssueRepairCard({
     issues: issuesText,
     appliance: applianceText,
   } = MANAGER_TEXT[language];
+  const today = toZonedIsoDate(new Date(), VISIT_TIME_ZONE);
   const visitDateFormat = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeZone: "UTC",
@@ -133,14 +135,23 @@ export default function IssueRepairCard({
 
   return (
     <Card title={text.title}>
-      {issue.status === "SCHEDULED" && issue.scheduledFor && (
-        <p className="text-base font-semibold text-accent-strong">
-          {issuesText.visitOn(
-            visitDateFormat.format(issue.scheduledFor),
-            issue.scheduledTime,
-          )}
-        </p>
-      )}
+      {issue.status === "SCHEDULED" &&
+        issue.scheduledFor &&
+        (toIsoDate(issue.scheduledFor) < today ? (
+          <p className="text-base font-semibold text-attention-text">
+            {issuesText.visitWasDue(
+              visitDateFormat.format(issue.scheduledFor),
+              issue.scheduledTime,
+            )}
+          </p>
+        ) : (
+          <p className="text-base font-semibold text-accent-strong">
+            {issuesText.visitOn(
+              visitDateFormat.format(issue.scheduledFor),
+              issue.scheduledTime,
+            )}
+          </p>
+        ))}
       <details className="group border-t border-line">
         <summary className={SUMMARY_CLASS}>
           {text.scheduleTitle}
@@ -151,6 +162,7 @@ export default function IssueRepairCard({
             issueId={issue.id}
             scheduledFor={issue.scheduledFor && toIsoDate(issue.scheduledFor)}
             scheduledTime={issue.scheduledTime}
+            today={today}
             language={language}
           />
         </div>

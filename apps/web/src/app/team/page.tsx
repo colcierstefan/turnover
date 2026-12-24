@@ -2,6 +2,8 @@ import { Suspense } from "react";
 
 import organizationService from "@turnover/core/organization/services/organization.service";
 
+import AppAccountMenu from "@/components/app-account-menu";
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -15,7 +17,7 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function TeamPage() {
   return (
-    <Suspense fallback={<p className="p-6 text-muted">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Team />
     </Suspense>
   );
@@ -33,7 +35,15 @@ async function Team() {
     <>
       <AppTabBar language={user.language} />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-4 pb-28">
-        <PageHeader title={text.title} />
+        <PageHeader
+          title={text.title}
+          action={
+            <AppAccountMenu
+              userName={user.name ?? user.email}
+              language={user.language}
+            />
+          }
+        />
         {isOwner && (
           <Card>
             <OrganizationContactPhoneForm

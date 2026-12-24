@@ -1,7 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
-import type { UnitAppliance } from "@turnover/core/issue/schemas/report-triage.schema";
+import {
+  unitApplianceSchema,
+  type UnitAppliance,
+} from "@turnover/core/issue/schemas/report-triage.schema";
 import {
   ApplianceCategory,
   EmergencyType,
@@ -35,6 +38,7 @@ const issueReportEvalCaseSchema = z.object({
   language: z.enum(ReporterLanguage),
   role: z.enum(ReporterRole),
   description: z.string(),
+  appliances: z.array(unitApplianceSchema).optional(),
   followUps: z.array(z.object({ question: z.string(), answer: z.string() })),
   expected: z.object({
     emergencyType: z.union([

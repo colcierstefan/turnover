@@ -1,8 +1,8 @@
 import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
 
 import {
-  EVAL_DIAGNOSIS_APPLIANCES,
   loadPriceEvalCases,
+  toDiagnosisAppliances,
 } from "@turnover/core/issue/evals/issue-diagnosis.dataset";
 import {
   scoreDiagnosisFields,
@@ -40,7 +40,8 @@ const priceScores: PriceScore[] = [];
 let callCount = 0;
 try {
   for (const evalCase of reportCases) {
-    const actual = await diagnose(evalCase.id, {
+    const appliances = toDiagnosisAppliances(evalCase.appliances);
+    const actual = await diagnose(evalCase.id, appliances, {
       description: evalCase.description,
       reporterRole: evalCase.role,
       emergencyType: Array.isArray(evalCase.expected.emergencyType)
@@ -53,17 +54,13 @@ try {
       fieldScores.push({ parsed: false });
       continue;
     }
-    const score = scoreDiagnosisFields(
-      evalCase,
-      actual,
-      EVAL_DIAGNOSIS_APPLIANCES,
-    );
+    const score = scoreDiagnosisFields(evalCase, actual, appliances);
     fieldScores.push({ parsed: true, ...score });
     logger.info(
       {
         id: evalCase.id,
         expected: evalCase.expected.diagnosis,
-        appliance: EVAL_DIAGNOSIS_APPLIANCES.find(
+        appliance: appliances.find(
           (appliance) => appliance.id === actual.applianceId,
         )?.category,
         category: actual.category,
@@ -74,7 +71,7 @@ try {
   }
 
   for (const evalCase of priceCases) {
-    const actual = await diagnose(evalCase.id, {
+    const actual = await diagnose(evalCase.id, toDiagnosisAppliances(), {
       description: evalCase.description,
       reporterRole: "MANAGER",
       emergencyType: null,
@@ -121,6 +118,7 @@ logger.info(
 
 async function diagnose(
   id: string,
+  appliances: ReadonlyArray<IssueDiagnosisInput["appliances"][number]>,
   report: Pick<
     IssueDiagnosisInput,
     "description" | "reporterRole" | "emergencyType" | "followUps" | "language"
@@ -131,7 +129,7 @@ async function diagnose(
     .diagnose(
       issueDiagnosisInputSchema.parse({
         ...report,
-        appliances: EVAL_DIAGNOSIS_APPLIANCES,
+        appliances: [...appliances],
         confirmedApplianceId: null,
         today: toIsoDate(new Date()),
         photos: [],

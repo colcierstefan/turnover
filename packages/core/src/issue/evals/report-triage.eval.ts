@@ -43,7 +43,7 @@ try {
           description: evalCase.description,
           reporterRole: evalCase.role,
           reporterLanguage: evalCase.language,
-          appliances: EVAL_UNIT_APPLIANCES,
+          appliances: evalCase.appliances ?? EVAL_UNIT_APPLIANCES,
           photos: [],
         }),
       )

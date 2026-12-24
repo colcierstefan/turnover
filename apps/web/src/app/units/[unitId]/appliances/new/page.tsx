@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -10,12 +11,13 @@ import ApplianceForm from "@/features/appliance/components/appliance/appliance-f
 import DocumentUploadForm from "@/features/appliance/components/document/document-upload-form";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function NewAppliancePage({
   params,
 }: PageProps<"/units/[unitId]/appliances/new">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <NewAppliance params={params} />
     </Suspense>
   );
@@ -30,7 +32,7 @@ async function NewAppliance({
   const { user } = await getSignedInMembership(
     `/units/${unitId}/appliances/new`,
   );
-  const unit = await unitService.getUnit(user.id, unitId);
+  const unit = await orNotFound(unitService.getUnit(user.id, unitId));
   const text = MANAGER_TEXT[user.language].newAppliance;
 
   return (

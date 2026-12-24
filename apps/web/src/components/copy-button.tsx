@@ -4,21 +4,40 @@ import { useState } from "react";
 
 import Button from "@/components/button";
 
+const LABEL_RESET_MS = 2000;
+
 export default function CopyButton({
   text,
   copyLabel,
   copiedLabel,
-}: Readonly<{ text: string; copyLabel: string; copiedLabel: string }>) {
-  const [isCopied, setIsCopied] = useState(false);
+  copyFailedLabel,
+}: Readonly<{
+  text: string;
+  copyLabel: string;
+  copiedLabel: string;
+  copyFailedLabel: string;
+}>) {
+  const [result, setResult] = useState<"COPIED" | "FAILED" | null>(null);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(text);
-    setIsCopied(true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setResult("COPIED");
+    } catch {
+      setResult("FAILED");
+    }
+    setTimeout(() => setResult(null), LABEL_RESET_MS);
   };
 
   return (
     <Button type="button" onClick={copy}>
-      {isCopied ? copiedLabel : copyLabel}
+      <span role="status">
+        {result === "COPIED"
+          ? copiedLabel
+          : result === "FAILED"
+            ? copyFailedLabel
+            : copyLabel}
+      </span>
     </Button>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.constants";
+import { formatPhoneNumber } from "@turnover/core/handyman/utils/handyman-phone.utils";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import StatusChip from "@/components/status-chip";
@@ -45,7 +46,7 @@ export default function HandymanList({
                   {handyman.name}
                 </span>
                 <span className="text-[13px] leading-[18px] text-muted tabular-nums">
-                  {handyman.phone}
+                  {formatPhoneNumber(handyman.phone)}
                 </span>
               </span>
               <svg

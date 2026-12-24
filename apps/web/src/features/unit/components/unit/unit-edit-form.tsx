@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { updateUnit } from "@/features/unit/actions/unit.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -20,7 +21,7 @@ export default function UnitEditForm({
   const [error, formAction, isPending] = useActionState(updateUnit, null);
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
+    <Form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="unitId" value={unit.id} />
       <Input
         label={text.units.nameLabel}
@@ -38,6 +39,6 @@ export default function UnitEditForm({
       <Button type="submit" disabled={isPending}>
         {text.save}
       </Button>
-    </form>
+    </Form>
   );
 }

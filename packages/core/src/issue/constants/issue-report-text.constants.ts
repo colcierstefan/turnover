@@ -8,6 +8,7 @@ type EmergencyText = { title: string; steps: ReadonlyArray<string> };
 type IssueReportText = {
   title: (unitName: string) => string;
   invalidLink: string;
+  invalidLinkHint: string;
   roleLabel: string;
   guest: string;
   cleaner: string;
@@ -16,6 +17,8 @@ type IssueReportText = {
   descriptionPlaceholder: string;
   photosLabel: string;
   addPhotos: string;
+  removePhoto: (photoNumber: number) => string;
+  reportAnother: string;
   tooManyPhotos: string;
   photoTooLarge: string;
   photoNotSupported: string;
@@ -46,6 +49,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
   EN: {
     title: (unitName) => `Report a problem in ${unitName}`,
     invalidLink: "This link is no longer valid.",
+    invalidLinkHint: "Ask your host for the new link or QR code.",
     roleLabel: "Who is reporting",
     guest: "I'm a guest",
     cleaner: "I'm cleaning",
@@ -54,6 +58,8 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
     descriptionPlaceholder: "e.g. The washing machine does not start",
     photosLabel: "Photos (up to 3)",
     addPhotos: "Add photos",
+    removePhoto: (photoNumber) => `Remove photo ${photoNumber}`,
+    reportAnother: "Report another problem",
     tooManyPhotos: "Choose at most 3 photos.",
     photoTooLarge: "Each photo must be under 10 MB.",
     photoNotSupported: "Only photos can be added.",
@@ -113,6 +119,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
   RO: {
     title: (unitName) => `Raportează o problemă în ${unitName}`,
     invalidLink: "Acest link nu mai este valid.",
+    invalidLinkHint: "Cere gazdei linkul sau codul QR nou.",
     roleLabel: "Cine raportează",
     guest: "Sunt oaspete",
     cleaner: "Fac curățenie",
@@ -121,6 +128,8 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
     descriptionPlaceholder: "ex. Mașina de spălat nu pornește",
     photosLabel: "Fotografii (maximum 3)",
     addPhotos: "Adaugă poze",
+    removePhoto: (photoNumber) => `Șterge poza ${photoNumber}`,
+    reportAnother: "Raportează altă problemă",
     tooManyPhotos: "Alege cel mult 3 fotografii.",
     photoTooLarge: "Fiecare fotografie trebuie să aibă sub 10 MB.",
     photoNotSupported: "Poți adăuga doar fotografii.",

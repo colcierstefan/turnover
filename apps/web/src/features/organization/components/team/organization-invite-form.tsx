@@ -6,6 +6,7 @@ import type { UserLanguage } from "@turnover/core/user/constants/user.constants"
 
 import Button from "@/components/button";
 import CopyButton from "@/components/copy-button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { inviteManager } from "@/features/organization/actions/organization.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -19,7 +20,11 @@ export default function OrganizationInviteForm({
 
   return (
     <div className="flex flex-col gap-3">
-      <form action={formAction} className="flex flex-col gap-3">
+      <Form
+        key={state && "invitationUrl" in state ? state.invitationUrl : null}
+        action={formAction}
+        className="flex flex-col gap-3"
+      >
         <Input
           label={text.team.managerEmailLabel}
           name="email"
@@ -33,7 +38,7 @@ export default function OrganizationInviteForm({
         <Button type="submit" disabled={isPending}>
           {text.team.createInvite}
         </Button>
-      </form>
+      </Form>
       {state && "invitationUrl" in state && (
         <>
           <div className="flex min-h-[52px] items-center gap-2 rounded-xl border-[1.5px] border-accent-line bg-surface py-1.5 pr-1.5 pl-3.5">
@@ -44,6 +49,7 @@ export default function OrganizationInviteForm({
               text={state.invitationUrl}
               copyLabel={text.copyLink}
               copiedLabel={text.copied}
+              copyFailedLabel={text.copyFailed}
             />
           </div>
           <p className="text-[13px] leading-[18px] text-foreground-soft">

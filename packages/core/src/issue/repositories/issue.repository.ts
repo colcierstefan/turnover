@@ -33,12 +33,18 @@ class IssueRepository {
     });
   }
 
-  countByUnitIdSince(
+  countPublicReportsByUnitIdSince(
     unitId: string,
     since: Date,
     db: Prisma.TransactionClient = prisma,
   ) {
-    return db.issue.count({ where: { unitId, createdAt: { gte: since } } });
+    return db.issue.count({
+      where: {
+        unitId,
+        reporterRole: { in: ["GUEST", "CLEANER"] },
+        createdAt: { gte: since },
+      },
+    });
   }
 
   countByUnitId(unitId: string, db: Prisma.TransactionClient = prisma) {
@@ -48,7 +54,7 @@ class IssueRepository {
   listOpenByUnitId(unitId: string, db: Prisma.TransactionClient = prisma) {
     return db.issue.findMany({
       where: { unitId, status: { not: "RESOLVED" } },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ isEmergency: "desc" }, { createdAt: "desc" }],
     });
   }
 
@@ -59,7 +65,7 @@ class IssueRepository {
     return db.issue.findMany({
       where: { unit: { organizationId }, status: { not: "RESOLVED" } },
       include: { unit: { select: { name: true } } },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ isEmergency: "desc" }, { createdAt: "desc" }],
     });
   }
 

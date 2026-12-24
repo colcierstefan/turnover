@@ -3,17 +3,19 @@ import { Suspense } from "react";
 import documentService from "@turnover/core/appliance/services/document.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import PageHeader from "@/components/page-header";
 import DocumentReviewForm from "@/features/appliance/components/document/document-review-form";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function DocumentReviewPage({
   params,
 }: PageProps<"/units/[unitId]/documents/[documentId]/review">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <DocumentReview params={params} />
     </Suspense>
   );
@@ -28,13 +30,19 @@ async function DocumentReview({
   const { user } = await getSignedInMembership(
     `/units/${unitId}/documents/${documentId}/review`,
   );
-  const review = await documentService.getDocumentReview(user.id, documentId);
+  const review = await orNotFound(
+    documentService.getDocumentReview(user.id, documentId),
+  );
   const { document } = review;
   const unit = await unitService.getUnit(user.id, document.unitId);
   const fileUrl = `/units/${document.unitId}/documents/${document.id}`;
   const isInvoice = document.kind === "INVOICE";
   const isImage = document.contentType.startsWith("image/");
   const text = MANAGER_TEXT[user.language];
+  const purchaseDateFormat = new Intl.DateTimeFormat(text.locale, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  });
   const header = (
     <PageHeader
       title={
@@ -103,7 +111,11 @@ async function DocumentReview({
         <div className="flex min-w-0 flex-col gap-0.5 text-sm">
           {isInvoice && (review.shopName || review.purchaseDate) && (
             <p className="font-semibold">
-              {[review.shopName, review.purchaseDate]
+              {[
+                review.shopName,
+                review.purchaseDate &&
+                  purchaseDateFormat.format(new Date(review.purchaseDate)),
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             </p>

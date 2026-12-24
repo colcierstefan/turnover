@@ -5,6 +5,7 @@ import { toApplianceFormValues } from "@turnover/core/appliance/utils/appliance.
 import issueService from "@turnover/core/issue/services/issue.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
@@ -15,12 +16,13 @@ import ApplianceForm from "@/features/appliance/components/appliance/appliance-f
 import IssueRepairList from "@/features/issue/components/repair/issue-repair-list";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function AppliancePage({
   params,
 }: PageProps<"/units/[unitId]/appliances/[applianceId]">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Appliance params={params} />
     </Suspense>
   );
@@ -35,13 +37,18 @@ async function Appliance({
   const { user } = await getSignedInMembership(
     `/units/${unitId}/appliances/${applianceId}`,
   );
-  const [appliance, repairHistory] = await Promise.all([
-    applianceService.getAppliance(user.id, applianceId),
-    issueService.getApplianceRepairHistory(user.id, applianceId),
-  ]);
+  const [appliance, repairHistory] = await orNotFound(
+    Promise.all([
+      applianceService.getAppliance(user.id, applianceId),
+      issueService.getApplianceRepairHistory(user.id, applianceId),
+    ]),
+  );
   const unit = await unitService.getUnit(user.id, appliance.unitId);
   const text = MANAGER_TEXT[user.language];
-  const dateFormat = new Intl.DateTimeFormat(text.locale);
+  const dateFormat = new Intl.DateTimeFormat(text.locale, {
+    dateStyle: "medium",
+    timeZone: "Europe/Bucharest",
+  });
   const ronFormat = new Intl.NumberFormat(text.locale, {
     minimumFractionDigits: 2,
     trailingZeroDisplay: "stripIfInteger",

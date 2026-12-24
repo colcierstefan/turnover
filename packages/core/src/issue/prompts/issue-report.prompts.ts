@@ -1,9 +1,9 @@
 import type { ReportTriageInput } from "@turnover/core/issue/schemas/report-triage.schema";
 import type { ReporterLanguage } from "@turnover/db/enums";
 
-export const REPORTER_LANGUAGE_NAMES: Record<ReporterLanguage, string> = {
+export const READER_LANGUAGE_INSTRUCTIONS: Record<ReporterLanguage, string> = {
   EN: "English",
-  RO: "Romanian",
+  RO: 'Romanian, addressing the reader informally with "tu" ("Verifică", "Poți încerca"), the way the rest of the app speaks, never formally ("Verificați", "dumneavoastră")',
 };
 
 export const formatReportContext = (

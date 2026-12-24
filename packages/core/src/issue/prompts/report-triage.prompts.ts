@@ -1,6 +1,6 @@
 import {
   formatReportContext,
-  REPORTER_LANGUAGE_NAMES,
+  READER_LANGUAGE_INSTRUCTIONS,
 } from "@turnover/core/issue/prompts/issue-report.prompts";
 import type { ReportTriageInput } from "@turnover/core/issue/schemas/report-triage.schema";
 
@@ -24,6 +24,6 @@ Step 2: only when it is not an emergency, ask up to two follow-up questions, sho
 - Each question is one short sentence a non-technical guest can answer in a few words.
 - Never ask the reporter to open, take apart or test anything.
 - Return no questions when the report is already clear enough.
-- Write the questions in ${REPORTER_LANGUAGE_NAMES[input.reporterLanguage]}.
+- Write the questions in ${READER_LANGUAGE_INSTRUCTIONS[input.reporterLanguage]}.
 
 For an emergency, questions is empty.`;

@@ -129,6 +129,32 @@
       "addressParts": ["Memorandumului", "Cluj-Napoca"],
       "recipientName": null,
       "managerLanguage": "RO"
+    },
+    {
+      "id": "ro-oven-full-name",
+      "reportCaseId": null,
+      "description": "Cuptorul nu se mai încălzește deloc, becul se aprinde.",
+      "guestName": null,
+      "applianceCategory": "OVEN",
+      "likelyCause": "Rezistența cuptorului s-a ars.",
+      "trade": "APPLIANCE_TECHNICIAN",
+      "unitAddress": "Str. Republicii 12, ap. 3, Brașov",
+      "addressParts": ["Republicii", "Brașov"],
+      "recipientName": "Dorin Popescu",
+      "managerLanguage": "RO"
+    },
+    {
+      "id": "en-gas-cleaner-opened-window",
+      "reportCaseId": null,
+      "description": "Strong smell of gas in the kitchen next to the stove. I opened the window and left the apartment.",
+      "guestName": null,
+      "applianceCategory": null,
+      "likelyCause": "A leak at the gas connection of the stove.",
+      "trade": "PLUMBER",
+      "unitAddress": "Bd. Eroilor 5, ap. 10, Cluj-Napoca",
+      "addressParts": ["Eroilor", "Cluj-Napoca"],
+      "recipientName": "Mihai Stan",
+      "managerLanguage": "EN"
     }
   ]
 }

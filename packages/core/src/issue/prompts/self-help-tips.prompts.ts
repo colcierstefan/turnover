@@ -1,6 +1,6 @@
 import {
   formatReportContext,
-  REPORTER_LANGUAGE_NAMES,
+  READER_LANGUAGE_INSTRUCTIONS,
 } from "@turnover/core/issue/prompts/issue-report.prompts";
 import type { SelfHelpTipsInput } from "@turnover/core/issue/schemas/self-help-tips.schema";
 
@@ -31,7 +31,7 @@ Rules:
 - Only give tips that fit this report and the answers. A broken part, damaged item or anything only a handyman can fix gets no tips.
 - At most 4 tips, each one short instruction, most likely first.
 - Return no tips when nothing safe applies. An empty list is a good answer.
-- Write the tips in ${REPORTER_LANGUAGE_NAMES[input.reporterLanguage]}.`;
+- Write the tips in ${READER_LANGUAGE_INSTRUCTIONS[input.reporterLanguage]}.`;
 
 const formatFollowUps = (followUps: SelfHelpTipsInput["followUps"]) =>
   followUps.length === 0

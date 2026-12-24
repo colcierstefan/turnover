@@ -89,14 +89,15 @@ const DAY_MS = 24 * HOUR_MS;
 class IssueService {
   async submitReport(input: SubmitIssueReportInput): Promise<IssueReportStep> {
     const unit = await getReportedUnit(input.reportToken);
-    const recentCount = await issueRepository.countByUnitIdSince(
+    const appliances = await applianceService.listAppliancesByReportToken(
+      input.reportToken,
+    );
+    const recentCount = await issueRepository.countPublicReportsByUnitIdSince(
       unit.id,
       new Date(Date.now() - HOUR_MS),
     );
     if (recentCount >= MAX_REPORTS_PER_UNIT_PER_HOUR) {
-      throw new TooManyRequestsError(
-        `Unit ${unit.id} reached ${MAX_REPORTS_PER_UNIT_PER_HOUR} reports this hour`,
-      );
+      return submitEmergencyOverLimit(unit.id, input, appliances);
     }
 
     const issue = await issueRepository.create({
@@ -108,9 +109,6 @@ class IssueService {
     });
     const photos = await saveIssuePhotos(issue, input.photos);
 
-    const appliances = await applianceService.listAppliancesByReportToken(
-      input.reportToken,
-    );
     let triage;
     try {
       triage = await reportTriageService.triage(
@@ -297,9 +295,18 @@ class IssueService {
     if (!content) return null;
 
     const issuesById = Object.fromEntries(
-      [...openIssues, ...closedIssues].map((issue) => [
+      [
+        ...openIssues,
+        ...closedIssues.map((issue) => ({ ...issue, description: null })),
+      ].map((issue) => [
         issue.id,
-        { id: issue.id, unitId: issue.unitId, unitName: issue.unit.name },
+        {
+          id: issue.id,
+          unitId: issue.unitId,
+          unitName: issue.unit.name,
+          applianceCategory: issue.appliance?.category ?? null,
+          description: issue.description,
+        },
       ]),
     );
     return {
@@ -454,6 +461,55 @@ class IssueService {
     return issueRepository.countByUnitId(unitId);
   }
 }
+
+const submitEmergencyOverLimit = async (
+  unitId: string,
+  input: SubmitIssueReportInput,
+  appliances: ReadonlyArray<UnitAppliance>,
+): Promise<IssueReportStep> => {
+  const triage = await reportTriageService
+    .triage(
+      reportTriageInputSchema.parse({
+        description: input.description,
+        reporterRole: input.reporterRole,
+        reporterLanguage: input.reporterLanguage,
+        appliances: appliances.map(({ category, brand, model }) => ({
+          category,
+          brand,
+          model,
+        })),
+        photos: [],
+      }),
+    )
+    .catch((error: unknown) => {
+      logger.error(
+        { err: error, unitId },
+        "Report triage over the limit failed",
+      );
+      return null;
+    });
+  if (!triage?.emergencyType) {
+    throw new TooManyRequestsError(
+      `Unit ${unitId} reached ${MAX_REPORTS_PER_UNIT_PER_HOUR} reports this hour`,
+    );
+  }
+
+  const issue = await issueRepository.create({
+    unitId,
+    reporterRole: input.reporterRole,
+    reporterName: input.reporterName,
+    reporterLanguage: input.reporterLanguage,
+    description: input.description,
+    isEmergency: true,
+    emergencyType: triage.emergencyType,
+  });
+  await saveIssuePhotos(issue, input.photos);
+  return {
+    step: "EMERGENCY",
+    issueId: issue.id,
+    emergencyType: triage.emergencyType,
+  };
+};
 
 const getReportedUnit = async (reportToken: string) => {
   const unit = await unitService.getUnitByReportToken(reportToken);

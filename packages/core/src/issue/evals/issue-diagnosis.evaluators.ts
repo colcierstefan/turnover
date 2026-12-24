@@ -38,6 +38,9 @@ export const scoreDiagnosisFields = (
         isEqual,
       ),
     }),
+    ...(expected.applianceCategory === null && {
+      hasNoNewAppliancePrice: actual.newApplianceCostRon === null,
+    }),
     ...(expected.category !== undefined && {
       category: matchesExpected(expected.category, actual.category, isEqual),
     }),

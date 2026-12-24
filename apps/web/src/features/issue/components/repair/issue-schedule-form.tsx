@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import Input from "@/components/input";
 import { scheduleIssueVisit } from "@/features/issue/actions/issue.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -12,11 +13,13 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 export default function IssueScheduleForm({
   issueId,
   scheduledFor,
+  today,
   scheduledTime,
   language,
 }: Readonly<{
   issueId: string;
   scheduledFor: string | null;
+  today: string;
   scheduledTime: string | null;
   language: UserLanguage;
 }>) {
@@ -27,7 +30,7 @@ export default function IssueScheduleForm({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-3.5">
+    <Form action={formAction} className="flex flex-col gap-3.5">
       <input type="hidden" name="issueId" value={issueId} />
       <div className="grid grid-cols-2 gap-2.5">
         <Input
@@ -35,6 +38,7 @@ export default function IssueScheduleForm({
           name="scheduledFor"
           type="date"
           defaultValue={scheduledFor ?? ""}
+          min={today}
           required
         />
         <Input
@@ -53,6 +57,6 @@ export default function IssueScheduleForm({
       >
         {text.saveVisit}
       </Button>
-    </form>
+    </Form>
   );
 }

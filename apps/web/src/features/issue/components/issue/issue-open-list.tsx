@@ -1,12 +1,14 @@
 import Link from "next/link";
 
-import type {
-  EmergencyType,
-  IssueCategory,
-  IssueStatus,
-  ReporterRole,
+import {
+  VISIT_TIME_ZONE,
+  type EmergencyType,
+  type IssueCategory,
+  type IssueStatus,
+  type ReporterRole,
 } from "@turnover/core/issue/constants/issue.constants";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
+import { toIsoDate, toZonedIsoDate } from "@turnover/core/utils/date.utils";
 
 import StatusChip from "@/components/status-chip";
 import { ISSUE_CATEGORY_TONES } from "@/features/issue/constants/issue-category-tone.constants";
@@ -22,8 +24,10 @@ const BAR_CLASSES = {
 
 export default function IssueOpenList({
   issues,
+  isOpenedFromIssues = false,
   language,
 }: Readonly<{
+  isOpenedFromIssues?: boolean;
   issues: ReadonlyArray<{
     id: string;
     unitId: string;
@@ -46,6 +50,7 @@ export default function IssueOpenList({
     timeStyle: "short",
     timeZone: "Europe/Bucharest",
   });
+  const today = toZonedIsoDate(new Date(), VISIT_TIME_ZONE);
   const visitDateFormat = new Intl.DateTimeFormat(locale, {
     dateStyle: "medium",
     timeZone: "UTC",
@@ -66,7 +71,7 @@ export default function IssueOpenList({
         return (
           <li key={issue.id}>
             <Link
-              href={`/units/${issue.unitId}/issues/${issue.id}`}
+              href={`/units/${issue.unitId}/issues/${issue.id}${isOpenedFromIssues ? "?from=issues" : ""}`}
               className="flex overflow-hidden rounded-2xl border border-line bg-surface"
             >
               <span
@@ -84,14 +89,23 @@ export default function IssueOpenList({
                     .join(", ")}{" "}
                   · {createdAtFormat.format(issue.createdAt)}
                 </span>
-                {issue.status === "SCHEDULED" && issue.scheduledFor && (
-                  <span className="text-sm font-semibold text-accent-strong">
-                    {text.visitOn(
-                      visitDateFormat.format(issue.scheduledFor),
-                      issue.scheduledTime,
-                    )}
-                  </span>
-                )}
+                {issue.status === "SCHEDULED" &&
+                  issue.scheduledFor &&
+                  (toIsoDate(issue.scheduledFor) < today ? (
+                    <span className="text-sm font-semibold text-attention-text">
+                      {text.visitWasDue(
+                        visitDateFormat.format(issue.scheduledFor),
+                        issue.scheduledTime,
+                      )}
+                    </span>
+                  ) : (
+                    <span className="text-sm font-semibold text-accent-strong">
+                      {text.visitOn(
+                        visitDateFormat.format(issue.scheduledFor),
+                        issue.scheduledTime,
+                      )}
+                    </span>
+                  ))}
                 <span className="mt-2 flex flex-wrap gap-2">
                   {issue.emergencyType ? (
                     <StatusChip tone="emergency">

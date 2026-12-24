@@ -7,6 +7,7 @@ import {
   phoneNumberSchema,
   type HandymanMessageRecipient,
 } from "@turnover/core/handyman/schemas/handyman.schema";
+import { formatPhoneNumber } from "@turnover/core/handyman/utils/handyman-phone.utils";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
@@ -91,7 +92,7 @@ export default function HandymanRecipientPicker({
                         ...handyman.trades.map(
                           (trade) => issueText.trades[trade],
                         ),
-                        handyman.phone,
+                        formatPhoneNumber(handyman.phone),
                       ].join(" · ")}
                     </span>
                   </span>

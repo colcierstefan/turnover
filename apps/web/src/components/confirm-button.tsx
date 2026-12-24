@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useTransition, type ComponentProps } from "react";
+import { useRef, useState, useTransition, type ComponentProps } from "react";
+import { unstable_rethrow } from "next/navigation";
 
 import Button from "@/components/button";
 
 export default function ConfirmButton({
   confirmMessage,
   cancelLabel,
+  errorMessage,
   onConfirm,
   variant,
   children,
@@ -15,11 +17,13 @@ export default function ConfirmButton({
   Omit<ComponentProps<typeof Button>, "type" | "onClick"> & {
     confirmMessage: string;
     cancelLabel: string;
+    errorMessage: string;
     onConfirm: () => Promise<void>;
   }
 >) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isPending, startTransition] = useTransition();
+  const [isFailed, setIsFailed] = useState(false);
 
   return (
     <>
@@ -28,7 +32,10 @@ export default function ConfirmButton({
         variant={variant}
         type="button"
         disabled={isPending}
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={() => {
+          setIsFailed(false);
+          dialogRef.current?.showModal();
+        }}
       >
         {children}
       </Button>
@@ -44,6 +51,11 @@ export default function ConfirmButton({
         className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-surface p-5 text-foreground shadow-xl backdrop:bg-foreground/40"
       >
         <p className="text-[15px] leading-6">{confirmMessage}</p>
+        {isFailed && (
+          <p role="alert" className="mt-3 text-sm text-emergency-text">
+            {errorMessage}
+          </p>
+        )}
         <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
@@ -59,7 +71,13 @@ export default function ConfirmButton({
             disabled={isPending}
             onClick={() =>
               startTransition(async () => {
-                await onConfirm();
+                try {
+                  await onConfirm();
+                } catch (error) {
+                  unstable_rethrow(error);
+                  setIsFailed(true);
+                  return;
+                }
                 dialogRef.current?.close();
               })
             }

@@ -86,7 +86,7 @@ export const issueDiagnosisResultSchema = z.object({
   newApplianceCostRon: costRangeSchema
     .nullable()
     .describe(
-      "Price range in RON of a comparable new appliance, or null when the issue is not about an appliance.",
+      "Price range in RON of a comparable new appliance, or null when applianceId is null.",
     ),
 });
 export type IssueDiagnosisResult = z.infer<typeof issueDiagnosisResultSchema>;

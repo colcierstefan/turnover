@@ -44,6 +44,7 @@ vi.mock(
       create: vi.fn(),
       findByToken: vi.fn(),
       listPendingByOrganizationId: vi.fn(),
+      deletePending: vi.fn(),
       markAccepted: vi.fn(),
     },
   }),
@@ -103,14 +104,14 @@ describe("OrganizationService", () => {
       ).rejects.toThrow(ForbiddenError);
     });
 
-    it("throws a ForbiddenError when the user belongs to another organization", async () => {
+    it("throws a NotFoundError when the user belongs to another organization", async () => {
       vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
         buildMembership("user-1", "OWNER", "org-2"),
       );
 
       await expect(
         organizationService.requireMembership("user-1", organization.id),
-      ).rejects.toThrow(ForbiddenError);
+      ).rejects.toThrow(NotFoundError);
     });
 
     it("returns the membership when the user belongs to the organization", async () => {
@@ -322,6 +323,54 @@ describe("OrganizationService", () => {
     });
   });
 
+  describe("cancelInvitation", () => {
+    it("deletes a pending invitation of the owner's organization", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("owner-1", "OWNER"),
+      );
+      vi.mocked(invitationRepository.deletePending).mockResolvedValue({
+        count: 1,
+      });
+
+      await organizationService.cancelInvitation("owner-1", {
+        invitationId: "invitation-1",
+      });
+
+      expect(invitationRepository.deletePending).toHaveBeenCalledWith(
+        "invitation-1",
+        organization.id,
+      );
+    });
+
+    it("throws a ForbiddenError when a manager cancels an invitation", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("manager-1", "MANAGER"),
+      );
+
+      await expect(
+        organizationService.cancelInvitation("manager-1", {
+          invitationId: "invitation-1",
+        }),
+      ).rejects.toThrow(ForbiddenError);
+      expect(invitationRepository.deletePending).not.toHaveBeenCalled();
+    });
+
+    it("throws a NotFoundError when no pending invitation of the organization has that id", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("owner-1", "OWNER"),
+      );
+      vi.mocked(invitationRepository.deletePending).mockResolvedValue({
+        count: 0,
+      });
+
+      await expect(
+        organizationService.cancelInvitation("owner-1", {
+          invitationId: "invitation-9",
+        }),
+      ).rejects.toThrow(NotFoundError);
+    });
+  });
+
   describe("getInvitation", () => {
     it("returns null for an unknown token", async () => {
       vi.mocked(invitationRepository.findByToken).mockResolvedValue(null);
@@ -440,6 +489,23 @@ describe("OrganizationService", () => {
         reason: "INVITATION_EMAIL_MISMATCH",
       });
       expect(membershipRepository.create).not.toHaveBeenCalled();
+    });
+
+    it("throws INVITATION_EMAIL_MISMATCH rather than EMAIL_NOT_VERIFIED for an unverified account with another email", async () => {
+      vi.mocked(invitationRepository.findByToken).mockResolvedValue(
+        buildInvitation(),
+      );
+
+      await expect(
+        organizationService.acceptInvitation(
+          {
+            ...invitedUser,
+            email: "someone@example.com",
+            isEmailVerified: false,
+          },
+          { token: "token-1" },
+        ),
+      ).rejects.toMatchObject({ reason: "INVITATION_EMAIL_MISMATCH" });
     });
 
     it("accepts when the signed-in email differs only in letter case", async () => {

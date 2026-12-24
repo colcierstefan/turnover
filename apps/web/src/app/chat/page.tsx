@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import AppAccountMenu from "@/components/app-account-menu";
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import PageHeader from "@/components/page-header";
 import IssueChatPanel from "@/features/issue/components/chat/issue-chat-panel";
@@ -9,7 +10,7 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function ChatPage() {
   return (
-    <Suspense fallback={<p className="p-6 text-muted">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <Chat />
     </Suspense>
   );

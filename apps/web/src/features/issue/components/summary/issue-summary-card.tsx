@@ -15,7 +15,7 @@ export default async function IssueSummaryCard({
 }>) {
   const resolvedSummary = await summary;
   if (!resolvedSummary) return null;
-  const text = MANAGER_TEXT[language].issues;
+  const { issues: text, appliance: applianceText } = MANAGER_TEXT[language];
 
   return (
     <Card title={text.summaryTitle} tone="accent">
@@ -29,17 +29,23 @@ export default async function IssueSummaryCard({
               aria-hidden="true"
               className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
             />
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <p>{point.text}</p>
-              <span className="flex flex-wrap gap-x-2">
+              <span className="flex min-w-0 flex-wrap gap-x-2">
                 {point.issues.map((issue) => (
                   <Link
                     key={issue.id}
-                    href={`/units/${issue.unitId}/issues/${issue.id}`}
-                    className="inline-flex min-h-11 items-center"
+                    href={`/units/${issue.unitId}/issues/${issue.id}?from=issues`}
+                    className="inline-flex min-h-11 max-w-full items-center"
                   >
-                    <span className="inline-flex h-7 items-center rounded-full border border-accent-line bg-surface px-2.5 text-xs font-semibold text-accent-strong">
-                      {issue.unitName}
+                    <span className="inline-flex h-7 max-w-full items-center rounded-full border border-accent-line bg-surface px-2.5 text-xs font-semibold text-accent-strong">
+                      <span className="truncate">
+                        {issue.applianceCategory
+                          ? applianceText.categories[issue.applianceCategory]
+                          : issue.description}
+                        {" · "}
+                        {issue.unitName}
+                      </span>
                     </span>
                   </Link>
                 ))}

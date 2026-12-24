@@ -3,17 +3,19 @@ import { Suspense } from "react";
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import PageHeader from "@/components/page-header";
 import IssueNewForm from "@/features/issue/components/issue/issue-new-form";
 import { getSignedInMembership } from "@/features/organization/server/organization-membership.server";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
+import { orNotFound } from "@/server/not-found.server";
 
 export default function NewIssuePage({
   params,
 }: PageProps<"/units/[unitId]/issues/new">) {
   return (
-    <Suspense fallback={<p className="p-6">…</p>}>
+    <Suspense fallback={<AppPageLoading />}>
       <NewIssue params={params} />
     </Suspense>
   );
@@ -24,10 +26,12 @@ async function NewIssue({
 }: Readonly<{ params: PageProps<"/units/[unitId]/issues/new">["params"] }>) {
   const { unitId } = await params;
   const { user } = await getSignedInMembership(`/units/${unitId}/issues/new`);
-  const [unit, appliances] = await Promise.all([
-    unitService.getUnit(user.id, unitId),
-    applianceService.listAppliances(user.id, unitId),
-  ]);
+  const [unit, appliances] = await orNotFound(
+    Promise.all([
+      unitService.getUnit(user.id, unitId),
+      applianceService.listAppliances(user.id, unitId),
+    ]),
+  );
   const text = MANAGER_TEXT[user.language];
 
   return (

@@ -76,7 +76,7 @@ vi.mock("@turnover/core/issue/repositories/issue.repository", () => ({
     create: vi.fn(),
     findById: vi.fn(),
     findDetailsById: vi.fn(),
-    countByUnitIdSince: vi.fn(),
+    countPublicReportsByUnitIdSince: vi.fn(),
     countByUnitId: vi.fn(),
     listOpenByUnitId: vi.fn(),
     listResolvedByUnitId: vi.fn(),
@@ -232,7 +232,9 @@ describe("IssueService", () => {
       category: "REPAIR",
       ...diagnosis,
     });
-    vi.mocked(issueRepository.countByUnitIdSince).mockResolvedValue(0);
+    vi.mocked(
+      issueRepository.countPublicReportsByUnitIdSince,
+    ).mockResolvedValue(0);
     vi.mocked(issueRepository.create).mockResolvedValue(buildIssue());
     vi.mocked(issueRepository.findById).mockResolvedValue(buildIssue());
     vi.mocked(issueFollowUpRepository.listByIssueId).mockResolvedValue([]);
@@ -251,13 +253,43 @@ describe("IssueService", () => {
       expect(issueRepository.create).not.toHaveBeenCalled();
     });
 
-    it("throws a TooManyRequestsError after 10 reports in the last hour", async () => {
-      vi.mocked(issueRepository.countByUnitIdSince).mockResolvedValue(10);
+    it("throws a TooManyRequestsError for a report that is no emergency after 10 reports in the last hour", async () => {
+      vi.mocked(
+        issueRepository.countPublicReportsByUnitIdSince,
+      ).mockResolvedValue(10);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: null,
+        questions: [],
+      });
 
       await expect(issueService.submitReport(submitInput)).rejects.toThrow(
         TooManyRequestsError,
       );
       expect(issueRepository.create).not.toHaveBeenCalled();
+    });
+
+    it("saves an emergency and returns the emergency step after 10 reports in the last hour", async () => {
+      vi.mocked(
+        issueRepository.countPublicReportsByUnitIdSince,
+      ).mockResolvedValue(10);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: "GAS_SMELL",
+        questions: [],
+      });
+
+      const step = await issueService.submitReport(submitInput);
+
+      expect(step).toEqual({
+        step: "EMERGENCY",
+        issueId,
+        emergencyType: "GAS_SMELL",
+      });
+      expect(issueRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          isEmergency: true,
+          emergencyType: "GAS_SMELL",
+        }),
+      );
     });
 
     it("stores the photos under the unit folder and passes them to triage", async () => {
@@ -1059,7 +1091,15 @@ describe("IssueService", () => {
         points: [
           {
             text: content.points[0].text,
-            issues: [{ id: "open-3", unitId: "unit-3", unitName: "Unit 3" }],
+            issues: [
+              {
+                id: "open-3",
+                unitId: "unit-3",
+                unitName: "Unit 3",
+                applianceCategory: null,
+                description: "The tap drips",
+              },
+            ],
           },
         ],
       });

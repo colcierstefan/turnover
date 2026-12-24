@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
+import AppDocumentLanguage from "@/components/app-document-language";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TABS = [
@@ -34,44 +35,49 @@ const TABS = [
 
 export default function AppTabBar({
   language,
-}: Readonly<{ language: UserLanguage }>) {
+  activeHref,
+}: Readonly<{ language: UserLanguage; activeHref?: string }>) {
   const pathname = usePathname();
   const text = MANAGER_TEXT[language].header;
 
   return (
-    <nav
-      aria-label={text.mainNavigation}
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
-    >
-      <div className="mx-auto flex h-[68px] max-w-md">
-        {TABS.map((tab) => {
-          const isActive =
-            pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              aria-current={isActive ? "page" : undefined}
-              className={`flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${isActive ? "text-accent" : "text-muted"}`}
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+    <>
+      <AppDocumentLanguage language={language} />
+      <nav
+        aria-label={text.mainNavigation}
+        className="app-tab-bar fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="mx-auto flex h-[68px] max-w-md">
+          {TABS.map((tab) => {
+            const isActive = activeHref
+              ? activeHref === tab.href
+              : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${isActive ? "text-accent" : "text-muted"}`}
               >
-                <path d={tab.iconPath} />
-              </svg>
-              {text[tab.textKey]}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={tab.iconPath} />
+                </svg>
+                {text[tab.textKey]}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 }

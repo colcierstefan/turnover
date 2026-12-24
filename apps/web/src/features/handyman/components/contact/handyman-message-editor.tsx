@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 
 import type { HandymanMessageRecipient } from "@turnover/core/handyman/schemas/handyman.schema";
+import { formatPhoneNumber } from "@turnover/core/handyman/utils/handyman-phone.utils";
 import { buildWhatsAppUrl } from "@turnover/core/handyman/utils/handyman-whatsapp.utils";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
@@ -15,7 +16,7 @@ import HandymanAvatar from "@/features/handyman/components/handyman/handyman-ava
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TEXTAREA_CLASSES =
-  "rounded-[14px] border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-[15px] leading-[22px] text-foreground focus:border-accent focus:outline-none";
+  "rounded-[14px] border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-base leading-[22px] text-foreground focus:border-accent focus:outline-none";
 
 const LABEL_CLASSES = "text-[13px] font-semibold text-foreground-soft";
 
@@ -87,7 +88,7 @@ export default function HandymanMessageEditor({
           </span>
           {draft.phone && draft.phone !== draft.recipientLabel && (
             <span className="text-[13px] leading-[18px] text-muted tabular-nums">
-              {draft.phone}
+              {formatPhoneNumber(draft.phone)}
             </span>
           )}
         </span>

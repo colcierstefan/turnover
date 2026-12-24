@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import env from "@turnover/core/config/env.config";
 import type { IssueReportEvalCase } from "@turnover/core/issue/evals/issue-report.dataset";
-import { REPORTER_LANGUAGE_NAMES } from "@turnover/core/issue/prompts/issue-report.prompts";
+import { READER_LANGUAGE_INSTRUCTIONS } from "@turnover/core/issue/prompts/issue-report.prompts";
 import type { ReportTriageOutput } from "@turnover/core/issue/schemas/report-triage.schema";
 import vertex from "@turnover/core/lib/vertex";
 import { matchesExpected } from "@turnover/core/utils/eval.utils";
@@ -37,7 +37,7 @@ const judgeLanguage = async (
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: languageJudgeSchema }),
-    prompt: `Are all of these questions written in ${REPORTER_LANGUAGE_NAMES[language]}?\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
+    prompt: `Are all of these questions written in ${READER_LANGUAGE_INSTRUCTIONS[language]}?\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
     providerOptions: {
       vertex: { thinkingConfig: { thinkingLevel: "minimal" } },
     },

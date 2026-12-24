@@ -12,6 +12,7 @@ import membershipRepository from "@turnover/core/organization/repositories/membe
 import organizationRepository from "@turnover/core/organization/repositories/organization.repository";
 import type {
   AcceptInvitationInput,
+  CancelInvitationInput,
   CreateOrganizationInput,
   InviteManagerInput,
   RemoveManagerInput,
@@ -32,7 +33,7 @@ class OrganizationService {
       throw new ForbiddenError(`User ${userId} has no organization`);
     }
     if (organizationId && membership.organizationId !== organizationId) {
-      throw new ForbiddenError(
+      throw new NotFoundError(
         `User ${userId} is not a member of organization ${organizationId}`,
       );
     }
@@ -123,6 +124,19 @@ class OrganizationService {
     await membershipRepository.delete(membership.organizationId, input.userId);
   }
 
+  async cancelInvitation(userId: string, input: CancelInvitationInput) {
+    const membership = await this.requireOwner(userId);
+    const { count } = await invitationRepository.deletePending(
+      input.invitationId,
+      membership.organizationId,
+    );
+    if (count === 0) {
+      throw new NotFoundError(
+        `Pending invitation ${input.invitationId} not found`,
+      );
+    }
+  }
+
   async getInvitation(token: string) {
     const invitation = await invitationRepository.findByToken(token);
     if (!invitation) return null;
@@ -159,16 +173,16 @@ class OrganizationService {
         "INVITATION_EXPIRED",
       );
     }
-    if (!user.isEmailVerified) {
-      throw new ForbiddenError(
-        "Verify your email address first",
-        "EMAIL_NOT_VERIFIED",
-      );
-    }
     if (user.email.toLowerCase() !== invitation.email) {
       throw new ForbiddenError(
         `This invitation is for ${invitation.email}, but you are signed in as ${user.email}`,
         "INVITATION_EMAIL_MISMATCH",
+      );
+    }
+    if (!user.isEmailVerified) {
+      throw new ForbiddenError(
+        "Verify your email address first",
+        "EMAIL_NOT_VERIFIED",
       );
     }
     if (await membershipRepository.findByUserId(user.id)) {

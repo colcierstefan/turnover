@@ -17,6 +17,7 @@ export default function ApplianceDeleteButton({
       variant="danger"
       className="w-full"
       cancelLabel={MANAGER_TEXT[language].cancel}
+      errorMessage={MANAGER_TEXT[language].actionFailed}
       confirmMessage={text.deleteConfirm}
       onConfirm={() => deleteAppliance({ applianceId })}
     >

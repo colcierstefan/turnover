@@ -6,6 +6,7 @@ import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.c
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import Form from "@/components/form";
 import { saveRecipientAsHandyman } from "@/features/handyman/actions/handyman.actions";
 import HandymanFields from "@/features/handyman/components/handyman/handyman-fields";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
@@ -40,7 +41,7 @@ export default function HandymanSaveRecipientForm({
   if (isDismissed) return null;
 
   return (
-    <form
+    <Form
       action={formAction}
       className="flex flex-col gap-4 rounded-xl border border-line bg-background p-4"
     >
@@ -68,6 +69,6 @@ export default function HandymanSaveRecipientForm({
       >
         {text.notNow}
       </Button>
-    </form>
+    </Form>
   );
 }

@@ -3,13 +3,16 @@ import { z } from "zod";
 
 import { EVAL_UNIT_APPLIANCES } from "@turnover/core/issue/evals/issue-report.dataset";
 import type { DiagnosisAppliance } from "@turnover/core/issue/schemas/issue-diagnosis.schema";
+import type { UnitAppliance } from "@turnover/core/issue/schemas/report-triage.schema";
 import { ReporterLanguage } from "@turnover/db/enums";
 
 const PRICE_FIXTURES_PATH =
   "src/issue/evals/issue-diagnosis-prices.fixtures.json";
 
-export const EVAL_DIAGNOSIS_APPLIANCES: ReadonlyArray<DiagnosisAppliance> =
-  EVAL_UNIT_APPLIANCES.map((appliance, index) => ({
+export const toDiagnosisAppliances = (
+  appliances: ReadonlyArray<UnitAppliance> = EVAL_UNIT_APPLIANCES,
+): ReadonlyArray<DiagnosisAppliance> =>
+  appliances.map((appliance, index) => ({
     ...appliance,
     id: `appliance-${index + 1}`,
     manufactureDate: null,

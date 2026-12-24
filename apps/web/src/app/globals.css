@@ -11,7 +11,7 @@
   --color-surface: #ffffff;
   --color-surface-muted: #efebe4;
   --color-line: #e8e3db;
-  --color-line-strong: #cfc8bb;
+  --color-line-strong: #958d7f;
   --color-pending: #b9b2a6;
   --color-skeleton: #e0dad0;
 
@@ -41,4 +41,17 @@
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+}
+
+/* iOS keeps fixed elements above the on-screen keyboard, where the tab bar covers the field being typed in. */
+@media (pointer: coarse) {
+  body:has(
+      :is(
+        input:not([type="checkbox"], [type="radio"], [type="file"]),
+        textarea
+      ):focus
+    )
+    .app-tab-bar {
+    display: none;
+  }
 }

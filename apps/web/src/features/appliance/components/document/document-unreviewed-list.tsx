@@ -16,7 +16,10 @@ export default function DocumentUnreviewedList({
   language: UserLanguage;
 }>) {
   const text = MANAGER_TEXT[language];
-  const dateFormat = new Intl.DateTimeFormat(text.locale);
+  const dateFormat = new Intl.DateTimeFormat(text.locale, {
+    dateStyle: "medium",
+    timeZone: "Europe/Bucharest",
+  });
 
   return (
     <ul className="flex flex-col divide-y divide-line">
