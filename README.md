@@ -82,6 +82,8 @@ pnpm --filter @turnover/core exec web-push generate-vapid-keys
 | `pnpm test`                               | Vitest unit tests (never calls a model)                                                                  |
 | `pnpm db:migrate:create --name`           | Create a migration without applying it                                                                   |
 | `pnpm db:migrate`                         | Apply migrations                                                                                         |
+| `pnpm deploy:migrate`                     | Apply migrations to the hosted database                                                                  |
+| `pnpm deploy:app`                         | Build the image on Google Cloud and deploy it to Cloud Run                                               |
 | `pnpm check:vertex`                       | One plain and one search-grounded Vertex call, traced to Langfuse                                        |
 | `pnpm evals:label-extraction`             | Label extraction evals against Vertex (`--limit N`, `--only id,id`)                                      |
 | `pnpm evals:invoice-extraction`           | Invoice extraction evals against Vertex (`--limit N`, `--only id,id`)                                    |
@@ -92,3 +94,29 @@ pnpm --filter @turnover/core exec web-push generate-vapid-keys
 | `pnpm evals:handyman-message-translation` | Handyman message translation evals against Vertex (`--limit N`, `--only id,id`)                          |
 | `pnpm evals:issue-summary`                | Issue summary evals against Vertex (`--limit N`, `--only id,id`)                                         |
 | `pnpm evals:issue-chat`                   | Issue chat agent evals on a seeded test organization in the local database (`--limit N`, `--only id,id`) |
+
+## Deployment
+
+The app runs as one container on Cloud Run with a Neon Postgres database. `Dockerfile` builds the Next.js standalone output. To release, run both commands from an up-to-date `main`:
+
+```bash
+pnpm deploy:migrate
+pnpm deploy:app
+```
+
+`deploy:app` uploads the working tree without the files in `.dockerignore`, builds it with Cloud Build and switches the service to the new version. The service keeps its settings between deploys, so they are set once, on the first one:
+
+```bash
+gcloud run deploy turnover --source . --region=europe-west1 --project=<project-id> \
+  --service-account=turnover-app@<project-id>.iam.gserviceaccount.com \
+  --allow-unauthenticated --no-cpu-throttling --max-instances=1 --cpu=1 --memory=1Gi \
+  --set-env-vars=<every variable in .env.example that is not a secret> \
+  --set-secrets=DATABASE_URL=database-url:latest,AUTH0_CLIENT_SECRET=auth0-client-secret:latest,AUTH0_SECRET=auth0-secret:latest,LANGFUSE_SECRET_KEY=langfuse-secret-key:latest,VAPID_PRIVATE_KEY=vapid-private-key:latest
+```
+
+- `--no-cpu-throttling` keeps the CPU on after a response. The diagnosis of a guest report runs then, in `after()`.
+- `database-url` holds Neon's direct connection string, not the pooled one, because the migrations use it too.
+- `turnover-app` needs `roles/aiplatform.user` on the project, `roles/storage.objectUser` on the bucket and `roles/secretmanager.secretAccessor` on each secret.
+- The service address goes into `APP_BASE_URL` and into the Auth0 application: `<address>/auth/callback` as a callback URL and `<address>` as a logout URL.
+
+To go back to an earlier version, pick it under Revisions in the Cloud Run console. That does not undo a migration.
