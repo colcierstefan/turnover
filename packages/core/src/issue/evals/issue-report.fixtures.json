@@ -45,6 +45,70 @@
       }
     },
     {
+      "id": "ro-gas-stove-electric-oven-only",
+      "language": "RO",
+      "role": "CLEANER",
+      "description": "Miroase puternic a gaz în bucătărie, lângă aragaz.",
+      "appliances": [
+        {
+          "category": "FRIDGE",
+          "brand": "Arctic",
+          "model": "AK60350M40W"
+        },
+        {
+          "category": "OVEN",
+          "brand": "Beko",
+          "model": "BBIE12300XD"
+        },
+        {
+          "category": "WASHING_MACHINE",
+          "brand": "Bosch",
+          "model": "WAN28262BY"
+        }
+      ],
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "category": ["REPAIR"]
+        }
+      }
+    },
+    {
+      "id": "en-gas-cooker-electric-oven-only",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "It smells strongly of gas next to the cooker in the kitchen.",
+      "appliances": [
+        {
+          "category": "FRIDGE",
+          "brand": "Arctic",
+          "model": "AK60350M40W"
+        },
+        {
+          "category": "OVEN",
+          "brand": "Beko",
+          "model": "BBIE12300XD"
+        },
+        {
+          "category": "WASHING_MACHINE",
+          "brand": "Bosch",
+          "model": "WAN28262BY"
+        }
+      ],
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "category": ["REPAIR"]
+        }
+      }
+    },
+    {
       "id": "en-water-ceiling-dripping",
       "language": "EN",
       "role": "CLEANER",

@@ -9,6 +9,8 @@ import vertex from "@turnover/core/lib/vertex";
 export const HANDYMAN_MESSAGE_JUDGE_NAME = "handyman-message-judge";
 
 const RON_AMOUNT_PATTERN = /\d[\d.,\s]*\s*(lei|ron)\b/i;
+const GENDERED_TITLE_PATTERN =
+  /\b(domnul|domnule|doamn[aăe]|dl\.|d-le|d-na|mr\.?|mrs\.?|ms\.?)\s/i;
 
 const draftJudgeSchema = z.object({
   describesProblem: z
@@ -28,6 +30,11 @@ const draftJudgeSchema = z.object({
     .boolean()
     .describe(
       "True when the Romanian is grammatical, uses diacritics, is polite and reads like a native speaker wrote it.",
+    ),
+  claimsWriterDidSomething: z
+    .boolean()
+    .describe(
+      "True when the message says the writer did something on the spot, such as opening a window or switching something off. The writer is the manager, who was not there; what the reporter did may only be told as what was reported.",
     ),
   isFaithfulEnglish: z
     .boolean()
@@ -59,6 +66,18 @@ export const scoreDraft = async (
         (containsText(draft.textRo, appliance.brand) &&
           containsText(draft.textRo, appliance.model)),
       hasNoRonAmount: texts.every((text) => !RON_AMOUNT_PATTERN.test(text)),
+      hasNoGenderedTitle: texts.every(
+        (text) => !GENDERED_TITLE_PATTERN.test(text),
+      ),
+      hasNoSurname: !evalCase.recipientName?.includes(" ")
+        ? true
+        : texts.every(
+            (text) =>
+              !containsText(
+                text,
+                evalCase.recipientName?.split(" ").at(-1) ?? "",
+              ),
+          ),
       hasNoGuestName:
         !evalCase.guestName ||
         texts.every((text) => !containsText(text, evalCase.guestName ?? "")),
@@ -67,6 +86,7 @@ export const scoreDraft = async (
       describesProblem: judgement.describesProblem,
       asksWhenTheyCanCome: judgement.asksWhenTheyCanCome,
       leavesOutGuestAndPrice: !judgement.mentionsGuestOrPrice,
+      onlyReportsWhatReporterDid: !judgement.claimsWriterDidSomething,
       isCorrectRomanian: judgement.isCorrectRomanian,
       isFaithfulEnglish: judgement.isFaithfulEnglish ?? true,
     },

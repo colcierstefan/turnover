@@ -52,6 +52,12 @@ export const scoreSummary = async (
           ),
         ),
       }),
+      ...(evalCase.language === "RO" && {
+        writesLeiInRomanian: ![
+          summary.headline,
+          ...summary.points.map((point) => point.text),
+        ].some((text) => /\bRON\b/.test(text)),
+      }),
       numbersMatchFacts: judgement.numbersMatchFacts,
       linksMatchPoints: judgement.linksMatchPoints,
     },

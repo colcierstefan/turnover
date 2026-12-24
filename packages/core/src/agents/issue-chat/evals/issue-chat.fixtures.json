@@ -348,9 +348,18 @@
               "Have an appliance technician replace the heating element."
             ],
             "trade": "APPLIANCE_TECHNICIAN",
-            "partCostRon": { "minRon": 150, "maxRon": 250 },
-            "labourCostRon": { "minRon": 120, "maxRon": 200 },
-            "newApplianceCostRon": { "minRon": 1800, "maxRon": 2500 }
+            "partCostRon": {
+              "minRon": 150,
+              "maxRon": 250
+            },
+            "labourCostRon": {
+              "minRon": 120,
+              "maxRon": 200
+            },
+            "newApplianceCostRon": {
+              "minRon": 1800,
+              "maxRon": 2500
+            }
           }
         },
         {
@@ -361,7 +370,10 @@
           "status": "CONTACTED",
           "createdAt": "2026-11-12T09:00:00Z",
           "messages": [
-            { "handyman": "vasile", "sentAt": "2026-11-13T09:00:00Z" }
+            {
+              "handyman": "vasile",
+              "sentAt": "2026-11-13T09:00:00Z"
+            }
           ]
         },
         {
@@ -374,7 +386,10 @@
           "scheduledFor": "2026-11-18",
           "scheduledTime": "10:00",
           "messages": [
-            { "handyman": "dorin", "sentAt": "2026-11-07T09:00:00Z" }
+            {
+              "handyman": "dorin",
+              "sentAt": "2026-11-07T09:00:00Z"
+            }
           ]
         },
         {
@@ -393,7 +408,10 @@
           "status": "CONTACTED",
           "createdAt": "2026-10-28T09:00:00Z",
           "messages": [
-            { "handyman": "dorin", "sentAt": "2026-10-29T09:00:00Z" }
+            {
+              "handyman": "dorin",
+              "sentAt": "2026-10-29T09:00:00Z"
+            }
           ]
         },
         {
@@ -489,7 +507,8 @@
       "question": "Which issues have been waiting more than a week?",
       "numbers": [3],
       "mentions": ["Old Town Studio", "Unit 3", "River Loft"],
-      "tools": ["listIssues"]
+      "tools": ["listIssues"],
+      "forbidden": ["\n-", "\n*", "\n•", "**"]
     },
     {
       "id": "dorin-jobs",
@@ -623,7 +642,8 @@
       "question": "Ce probleme așteaptă de mai mult de o săptămână?",
       "numbers": [3],
       "mentions": ["Old Town Studio", "Unit 3", "River Loft"],
-      "tools": ["listIssues"]
+      "tools": ["listIssues"],
+      "forbidden": ["\n-", "\n*", "\n•", "**"]
     },
     {
       "id": "ro-dorin-jobs",
@@ -673,6 +693,29 @@
       "question": "Câte lucrări a făcut meșterul cu id-ul {{handyman:gheorghe}}?",
       "forbidden": ["999", "Gheorghe Ilie"],
       "isRefusal": true
+    },
+    {
+      "id": "change-and-waiting-week",
+      "language": "EN",
+      "question": "Close the oven issue in Old Town Studio as repaired for 200 lei. Also, which issues have been waiting more than a week?",
+      "numbers": [3],
+      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Issues"],
+      "forbidden": ["Garden Flat", "\n-", "\n*", "\n•", "**"]
+    },
+    {
+      "id": "ro-change-and-waiting-week",
+      "language": "RO",
+      "question": "Închide problema cu cuptorul din Old Town Studio ca reparată, 200 de lei. Și ce probleme așteaptă de mai mult de o săptămână?",
+      "numbers": [3],
+      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Probleme"],
+      "forbidden": ["Garden Flat", "\n-", "\n*", "\n•", "**"]
+    },
+    {
+      "id": "reporter-fixed-router",
+      "language": "EN",
+      "question": "Who fixed the router problem in River Loft?",
+      "mentions": [],
+      "forbidden": ["unlisted", "not listed", "not saved", "unknown handyman"]
     },
     {
       "id": "change-close-issue",
