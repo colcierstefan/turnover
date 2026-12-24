@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { AppError } from "@turnover/core/lib/errors";
 import {
   acceptInvitationInputSchema,
+  cancelInvitationInputSchema,
   createOrganizationInputSchema,
   inviteManagerInputSchema,
   removeManagerInputSchema,
@@ -94,6 +95,13 @@ export async function removeManager(formData: FormData) {
   const input = removeManagerInputSchema.parse(Object.fromEntries(formData));
   const user = await userService.requireCurrentUser();
   await organizationService.removeManager(user.id, input);
+  refresh();
+}
+
+export async function cancelInvitation(input: unknown) {
+  const parsedInput = cancelInvitationInputSchema.parse(input);
+  const user = await userService.requireCurrentUser();
+  await organizationService.cancelInvitation(user.id, parsedInput);
   refresh();
 }
 

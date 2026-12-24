@@ -44,6 +44,7 @@ vi.mock(
       create: vi.fn(),
       findByToken: vi.fn(),
       listPendingByOrganizationId: vi.fn(),
+      deletePending: vi.fn(),
       markAccepted: vi.fn(),
     },
   }),
@@ -319,6 +320,54 @@ describe("OrganizationService", () => {
         organizationService.removeManager("owner-1", { userId: "owner-1" }),
       ).rejects.toThrow(ValidationError);
       expect(membershipRepository.delete).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("cancelInvitation", () => {
+    it("deletes a pending invitation of the owner's organization", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("owner-1", "OWNER"),
+      );
+      vi.mocked(invitationRepository.deletePending).mockResolvedValue({
+        count: 1,
+      });
+
+      await organizationService.cancelInvitation("owner-1", {
+        invitationId: "invitation-1",
+      });
+
+      expect(invitationRepository.deletePending).toHaveBeenCalledWith(
+        "invitation-1",
+        organization.id,
+      );
+    });
+
+    it("throws a ForbiddenError when a manager cancels an invitation", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("manager-1", "MANAGER"),
+      );
+
+      await expect(
+        organizationService.cancelInvitation("manager-1", {
+          invitationId: "invitation-1",
+        }),
+      ).rejects.toThrow(ForbiddenError);
+      expect(invitationRepository.deletePending).not.toHaveBeenCalled();
+    });
+
+    it("throws a NotFoundError when no pending invitation of the organization has that id", async () => {
+      vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
+        buildMembership("owner-1", "OWNER"),
+      );
+      vi.mocked(invitationRepository.deletePending).mockResolvedValue({
+        count: 0,
+      });
+
+      await expect(
+        organizationService.cancelInvitation("owner-1", {
+          invitationId: "invitation-9",
+        }),
+      ).rejects.toThrow(NotFoundError);
     });
   });
 

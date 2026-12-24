@@ -12,6 +12,7 @@ import membershipRepository from "@turnover/core/organization/repositories/membe
 import organizationRepository from "@turnover/core/organization/repositories/organization.repository";
 import type {
   AcceptInvitationInput,
+  CancelInvitationInput,
   CreateOrganizationInput,
   InviteManagerInput,
   RemoveManagerInput,
@@ -121,6 +122,19 @@ class OrganizationService {
     }
 
     await membershipRepository.delete(membership.organizationId, input.userId);
+  }
+
+  async cancelInvitation(userId: string, input: CancelInvitationInput) {
+    const membership = await this.requireOwner(userId);
+    const { count } = await invitationRepository.deletePending(
+      input.invitationId,
+      membership.organizationId,
+    );
+    if (count === 0) {
+      throw new NotFoundError(
+        `Pending invitation ${input.invitationId} not found`,
+      );
+    }
   }
 
   async getInvitation(token: string) {

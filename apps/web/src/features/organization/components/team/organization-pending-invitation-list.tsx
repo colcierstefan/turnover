@@ -2,6 +2,7 @@ import type { UserLanguage } from "@turnover/core/user/constants/user.constants"
 
 import CopyButton from "@/components/copy-button";
 import StatusChip from "@/components/status-chip";
+import OrganizationInvitationCancelButton from "@/features/organization/components/team/organization-invitation-cancel-button";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function OrganizationPendingInvitationList({
@@ -50,12 +51,18 @@ export default function OrganizationPendingInvitationList({
                   {text.team.expires(dateFormat.format(invitation.expiresAt))}
                 </StatusChip>
               </div>
-              <CopyButton
-                text={invitation.invitationUrl}
-                copyLabel={text.copyLink}
-                copiedLabel={text.copied}
-                copyFailedLabel={text.copyFailed}
-              />
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <CopyButton
+                  text={invitation.invitationUrl}
+                  copyLabel={text.copyLink}
+                  copiedLabel={text.copied}
+                  copyFailedLabel={text.copyFailed}
+                />
+                <OrganizationInvitationCancelButton
+                  invitation={invitation}
+                  language={language}
+                />
+              </div>
             </li>
           ))}
         </ul>

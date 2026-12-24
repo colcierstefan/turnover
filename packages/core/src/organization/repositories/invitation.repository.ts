@@ -29,6 +29,16 @@ class InvitationRepository {
     });
   }
 
+  deletePending(
+    id: string,
+    organizationId: string,
+    db: Prisma.TransactionClient = prisma,
+  ) {
+    return db.invitation.deleteMany({
+      where: { id, organizationId, acceptedAt: null },
+    });
+  }
+
   markAccepted(
     id: string,
     acceptedAt: Date,

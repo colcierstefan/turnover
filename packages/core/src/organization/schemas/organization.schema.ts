@@ -30,6 +30,11 @@ export const removeManagerInputSchema = z.object({
 });
 export type RemoveManagerInput = z.infer<typeof removeManagerInputSchema>;
 
+export const cancelInvitationInputSchema = z.object({
+  invitationId: z.uuid(),
+});
+export type CancelInvitationInput = z.infer<typeof cancelInvitationInputSchema>;
+
 export const acceptInvitationInputSchema = z.object({
   token: z.string().min(1),
 });
