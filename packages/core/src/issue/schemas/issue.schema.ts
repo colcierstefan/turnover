@@ -7,7 +7,9 @@ import {
   MAX_REPORT_PHOTOS,
   REPAIR_COST_GROUPINGS,
   REPORT_PHOTO_CONTENT_TYPES,
+  VISIT_TIME_ZONE,
 } from "@turnover/core/issue/constants/issue.constants";
+import { toZonedIsoDate } from "@turnover/core/utils/date.utils";
 import { IssueStatus, ReporterLanguage } from "@turnover/db/enums";
 
 const reportPhotoSchema = z
@@ -84,7 +86,9 @@ export type ChangeIssueApplianceInput = z.infer<
 
 export const scheduleIssueVisitInputSchema = z.object({
   issueId: z.uuid(),
-  scheduledFor: z.iso.date(),
+  scheduledFor: z.iso
+    .date()
+    .refine((date) => date >= toZonedIsoDate(new Date(), VISIT_TIME_ZONE)),
   scheduledTime: z
     .union([z.literal(""), z.iso.time({ precision: -1 })])
     .transform((time) => time || null),

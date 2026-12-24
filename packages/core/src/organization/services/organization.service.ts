@@ -32,7 +32,7 @@ class OrganizationService {
       throw new ForbiddenError(`User ${userId} has no organization`);
     }
     if (organizationId && membership.organizationId !== organizationId) {
-      throw new ForbiddenError(
+      throw new NotFoundError(
         `User ${userId} is not a member of organization ${organizationId}`,
       );
     }
@@ -159,16 +159,16 @@ class OrganizationService {
         "INVITATION_EXPIRED",
       );
     }
-    if (!user.isEmailVerified) {
-      throw new ForbiddenError(
-        "Verify your email address first",
-        "EMAIL_NOT_VERIFIED",
-      );
-    }
     if (user.email.toLowerCase() !== invitation.email) {
       throw new ForbiddenError(
         `This invitation is for ${invitation.email}, but you are signed in as ${user.email}`,
         "INVITATION_EMAIL_MISMATCH",
+      );
+    }
+    if (!user.isEmailVerified) {
+      throw new ForbiddenError(
+        "Verify your email address first",
+        "EMAIL_NOT_VERIFIED",
       );
     }
     if (await membershipRepository.findByUserId(user.id)) {

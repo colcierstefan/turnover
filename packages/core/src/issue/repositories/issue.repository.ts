@@ -33,12 +33,18 @@ class IssueRepository {
     });
   }
 
-  countByUnitIdSince(
+  countPublicReportsByUnitIdSince(
     unitId: string,
     since: Date,
     db: Prisma.TransactionClient = prisma,
   ) {
-    return db.issue.count({ where: { unitId, createdAt: { gte: since } } });
+    return db.issue.count({
+      where: {
+        unitId,
+        reporterRole: { in: ["GUEST", "CLEANER"] },
+        createdAt: { gte: since },
+      },
+    });
   }
 
   countByUnitId(unitId: string, db: Prisma.TransactionClient = prisma) {

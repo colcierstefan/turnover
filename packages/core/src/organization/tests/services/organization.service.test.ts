@@ -103,14 +103,14 @@ describe("OrganizationService", () => {
       ).rejects.toThrow(ForbiddenError);
     });
 
-    it("throws a ForbiddenError when the user belongs to another organization", async () => {
+    it("throws a NotFoundError when the user belongs to another organization", async () => {
       vi.mocked(membershipRepository.findByUserId).mockResolvedValue(
         buildMembership("user-1", "OWNER", "org-2"),
       );
 
       await expect(
         organizationService.requireMembership("user-1", organization.id),
-      ).rejects.toThrow(ForbiddenError);
+      ).rejects.toThrow(NotFoundError);
     });
 
     it("returns the membership when the user belongs to the organization", async () => {
@@ -440,6 +440,23 @@ describe("OrganizationService", () => {
         reason: "INVITATION_EMAIL_MISMATCH",
       });
       expect(membershipRepository.create).not.toHaveBeenCalled();
+    });
+
+    it("throws INVITATION_EMAIL_MISMATCH rather than EMAIL_NOT_VERIFIED for an unverified account with another email", async () => {
+      vi.mocked(invitationRepository.findByToken).mockResolvedValue(
+        buildInvitation(),
+      );
+
+      await expect(
+        organizationService.acceptInvitation(
+          {
+            ...invitedUser,
+            email: "someone@example.com",
+            isEmailVerified: false,
+          },
+          { token: "token-1" },
+        ),
+      ).rejects.toMatchObject({ reason: "INVITATION_EMAIL_MISMATCH" });
     });
 
     it("accepts when the signed-in email differs only in letter case", async () => {
