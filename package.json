@@ -14,6 +14,8 @@
     "test": "pnpm -r test",
     "db:migrate:create": "pnpm --filter @turnover/db db:migrate:create",
     "db:migrate": "pnpm --filter @turnover/db db:migrate",
+    "deploy:migrate": "DATABASE_URL=$(gcloud secrets versions access latest --secret=database-url --project=turnover-app-ro) && export DATABASE_URL && pnpm --filter @turnover/db db:migrate:deploy",
+    "deploy:app": "gcloud run deploy turnover --source . --region=europe-west1 --project=turnover-app-ro",
     "check:vertex": "pnpm --filter @turnover/core check:vertex",
     "evals:label-extraction": "pnpm --filter @turnover/core evals:label-extraction",
     "evals:invoice-extraction": "pnpm --filter @turnover/core evals:invoice-extraction",
