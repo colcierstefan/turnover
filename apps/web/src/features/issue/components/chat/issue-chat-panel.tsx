@@ -49,6 +49,7 @@ export default function IssueChatPanel({
     isBusy && (lastMessage?.role !== "assistant" || !getText(lastMessage));
   const lastQuestionId = messages.findLast(({ role }) => role === "user")?.id;
   const lastQuestionRef = useRef<HTMLLIElement>(null);
+  const questionInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const lastQuestion = lastQuestionRef.current;
     if (isBusy && lastQuestion && lastQuestion.getBoundingClientRect().top > 16)
@@ -59,6 +60,9 @@ export default function IssueChatPanel({
     if (!value.trim() || isBusy) return;
     sendMessage({ text: value.trim() });
     setQuestion("");
+    // While the iPhone keyboard is open, the first answer sits above the visible part of the page.
+    if (window.matchMedia("(pointer: coarse)").matches)
+      questionInputRef.current?.blur();
   };
 
   return (
@@ -134,6 +138,7 @@ export default function IssueChatPanel({
                 {text.messageLabel}
               </label>
               <input
+                ref={questionInputRef}
                 id="chat-question"
                 type="text"
                 value={question}
