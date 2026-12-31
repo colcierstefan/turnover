@@ -39,6 +39,7 @@ const issueReportEvalCaseSchema = z.object({
   role: z.enum(ReporterRole),
   description: z.string(),
   appliances: z.array(unitApplianceSchema).optional(),
+  pickedApplianceCategory: z.enum(ApplianceCategory).nullable().default(null),
   followUps: z.array(z.object({ question: z.string(), answer: z.string() })),
   expected: z.object({
     emergencyType: z.union([
@@ -52,6 +53,8 @@ const issueReportEvalCaseSchema = z.object({
       ).optional(),
       category: expectedValueSchema(z.enum(IssueCategory)).optional(),
       trade: expectedValueSchema(z.enum(HandymanTrade)).optional(),
+      mentions: z.array(z.string()).optional(),
+      neverMentions: z.array(z.string()).optional(),
     }),
   }),
 });

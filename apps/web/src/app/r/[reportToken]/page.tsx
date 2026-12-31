@@ -2,21 +2,22 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 
 import { ISSUE_REPORT_TEXT } from "@turnover/core/issue/constants/issue-report-text.constants";
+import issueService from "@turnover/core/issue/services/issue.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
-import AppBrand from "@/components/app-brand";
 import AppDocumentLanguage from "@/components/app-document-language";
+import ApplianceDrawing from "@/features/appliance/components/appliance/appliance-drawing";
 import IssueReportFlow from "@/features/issue/components/report/issue-report-flow";
+import IssueReportHeader from "@/features/issue/components/report/issue-report-header";
 import IssueReportLanguageSwitch from "@/features/issue/components/report/issue-report-language-switch";
 import { getReporterLanguage } from "@/features/issue/server/issue-report-language.server";
+import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function ReportPage({ params }: PageProps<"/r/[reportToken]">) {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 pt-5 pb-7">
-      <Suspense fallback={<p className="text-muted">…</p>}>
-        <Report params={params} />
-      </Suspense>
-    </main>
+    <Suspense fallback={<div className="h-56 bg-accent" />}>
+      <Report params={params} />
+    </Suspense>
   );
 }
 
@@ -32,28 +33,30 @@ async function Report({
   if (!unit) {
     const text = ISSUE_REPORT_TEXT[language];
     return (
-      <>
+      <main>
         <AppDocumentLanguage language={language} />
-        <div className="flex items-center justify-between gap-3">
-          <AppBrand />
-          <IssueReportLanguageSwitch language={language} />
-        </div>
-        <div className="flex flex-col gap-2 pt-6">
-          <h1 className="text-headline text-balance">{text.invalidLink}</h1>
-          <p className="text-[17px] leading-relaxed text-muted">
-            {text.invalidLinkHint}
-          </p>
-        </div>
-      </>
+        <IssueReportHeader
+          place="Turnover"
+          title={text.invalidLink}
+          intro={text.invalidLinkHint}
+          languageSwitch={<IssueReportLanguageSwitch language={language} />}
+        />
+      </main>
     );
   }
 
+  const categories = await issueService.listReportableCategories(reportToken);
   return (
     <IssueReportFlow
       reportToken={reportToken}
       unitName={unit.name}
       language={language}
       contactPhone={unit.organization.contactPhone}
+      appliances={categories.map((category) => ({
+        category,
+        label: MANAGER_TEXT[language].appliance.categories[category],
+        drawing: <ApplianceDrawing category={category} className="size-full" />,
+      }))}
     />
   );
 }

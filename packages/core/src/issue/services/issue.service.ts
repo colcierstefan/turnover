@@ -60,6 +60,10 @@ import {
   getIssueSummaryFactsFingerprint,
 } from "@turnover/core/issue/utils/issue-summary.utils";
 import {
+  findReportedAppliance,
+  listReportableCategories,
+} from "@turnover/core/issue/utils/reported-appliance.utils";
+import {
   NotFoundError,
   TooManyRequestsError,
   ValidationError,
@@ -80,6 +84,7 @@ type IssueDetails = NonNullable<
 type ResolvedIssue = Awaited<
   ReturnType<typeof issueRepository.listResolvedByUnitId>
 >[number];
+type ReportedUnitAppliance = Readonly<UnitAppliance & { id: string }>;
 type Manager = Readonly<{
   id: string;
   name: string | null;
@@ -90,21 +95,32 @@ const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
 class IssueService {
+  async listReportableCategories(reportToken: string) {
+    return listReportableCategories(
+      await applianceService.listAppliancesByReportToken(reportToken),
+    );
+  }
+
   async submitReport(input: SubmitIssueReportInput): Promise<IssueReportStep> {
     const unit = await getReportedUnit(input.reportToken);
     const appliances = await applianceService.listAppliancesByReportToken(
       input.reportToken,
+    );
+    const appliance = findReportedAppliance(
+      appliances,
+      input.applianceCategory,
     );
     const recentCount = await issueRepository.countPublicReportsByUnitIdSince(
       unit.id,
       new Date(Date.now() - HOUR_MS),
     );
     if (recentCount >= MAX_REPORTS_PER_UNIT_PER_HOUR) {
-      return submitEmergencyOverLimit(unit.id, input, appliances);
+      return submitEmergencyOverLimit(unit.id, input, appliances, appliance);
     }
 
     const issue = await issueRepository.create({
       unitId: unit.id,
+      applianceId: appliance?.id ?? null,
       reporterRole: input.reporterRole,
       reporterName: input.reporterName,
       reporterLanguage: input.reporterLanguage,
@@ -503,7 +519,8 @@ const parseStoredDiagnosis = (diagnosis: Issue["diagnosis"]) =>
 const submitEmergencyOverLimit = async (
   unitId: string,
   input: SubmitIssueReportInput,
-  appliances: ReadonlyArray<UnitAppliance>,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
+  appliance: ReportedUnitAppliance | null,
 ): Promise<IssueReportStep> => {
   const triage = await reportTriageService
     .triage(
@@ -516,6 +533,7 @@ const submitEmergencyOverLimit = async (
           brand,
           model,
         })),
+        pickedApplianceCategory: appliance?.category ?? null,
         photos: [],
       }),
     )
@@ -534,6 +552,7 @@ const submitEmergencyOverLimit = async (
 
   const issue = await issueRepository.create({
     unitId,
+    applianceId: appliance?.id ?? null,
     reporterRole: input.reporterRole,
     reporterName: input.reporterName,
     reporterLanguage: input.reporterLanguage,
@@ -753,7 +772,10 @@ const toNewIssue = (issue: IssueDetails, likelyCause: string | null) => ({
   likelyCause,
 });
 
-const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
+const toReport = (
+  issue: Issue,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
+) => ({
   description: issue.description,
   reporterRole: issue.reporterRole,
   reporterLanguage: issue.reporterLanguage,
@@ -762,12 +784,15 @@ const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
     brand,
     model,
   })),
+  pickedApplianceCategory:
+    appliances.find((appliance) => appliance.id === issue.applianceId)
+      ?.category ?? null,
 });
 
 const suggestTips = async (
   issue: Issue,
   organizationId: string,
-  appliances: ReadonlyArray<UnitAppliance>,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
 ): Promise<IssueReportStep> => {
   const reachedLimit = await aiUsageService.getReachedLimit(
     organizationId,

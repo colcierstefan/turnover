@@ -185,6 +185,7 @@ const submitInput = {
   reporterRole: "GUEST" as const,
   reporterName: null,
   reporterLanguage: "EN" as const,
+  applianceCategory: null,
   description: "The washing machine does not start",
   photos: [new File(["photo"], "photo.jpg", { type: "image/jpeg" })],
 };
@@ -328,6 +329,7 @@ describe("IssueService", () => {
         appliances: [
           { category: "WASHING_MACHINE", brand: "Bosch", model: "WAN28262BY" },
         ],
+        pickedApplianceCategory: null,
         photos: [
           {
             fileUri: `gs://test-bucket/${storagePath}`,
@@ -335,6 +337,79 @@ describe("IssueService", () => {
           },
         ],
       });
+    });
+
+    it("saves the picked appliance on the issue and passes its category to triage and tips", async () => {
+      vi.mocked(issueRepository.create).mockResolvedValue(
+        buildIssue({ applianceId: appliance.id }),
+      );
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: null,
+        questions: [],
+      });
+      vi.mocked(selfHelpTipsService.suggest).mockResolvedValue({ tips: [] });
+
+      await issueService.submitReport({
+        ...submitInput,
+        applianceCategory: "WASHING_MACHINE",
+      });
+
+      expect(issueRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({ applianceId: appliance.id }),
+      );
+      const pick = expect.objectContaining({
+        pickedApplianceCategory: "WASHING_MACHINE",
+      });
+      expect(reportTriageService.triage).toHaveBeenCalledWith(pick);
+      expect(selfHelpTipsService.suggest).toHaveBeenCalledWith(pick);
+    });
+
+    it.each([
+      ["two active appliances share the picked category", "WASHING_MACHINE"],
+      ["the apartment has no active appliance of the category", "OVEN"],
+      ["nothing was picked", null],
+    ] as const)(
+      "leaves the appliance empty when %s",
+      async (_situation, applianceCategory) => {
+        vi.mocked(
+          applianceService.listAppliancesByReportToken,
+        ).mockResolvedValue([appliance, { ...appliance, id: "appliance-2" }]);
+        vi.mocked(reportTriageService.triage).mockResolvedValue({
+          emergencyType: "WATER_LEAK",
+          questions: [],
+        });
+
+        await issueService.submitReport({ ...submitInput, applianceCategory });
+
+        expect(issueRepository.create).toHaveBeenCalledWith(
+          expect.objectContaining({ applianceId: null }),
+        );
+        expect(reportTriageService.triage).toHaveBeenCalledWith(
+          expect.objectContaining({ pickedApplianceCategory: null }),
+        );
+      },
+    );
+
+    it("saves the picked appliance on an emergency over the hourly limit", async () => {
+      vi.mocked(
+        issueRepository.countPublicReportsByUnitIdSince,
+      ).mockResolvedValue(10);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: "ELECTRICAL_BURNING",
+        questions: [],
+      });
+
+      await issueService.submitReport({
+        ...submitInput,
+        applianceCategory: "WASHING_MACHINE",
+      });
+
+      expect(issueRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          applianceId: appliance.id,
+          emergencyType: "ELECTRICAL_BURNING",
+        }),
+      );
     });
 
     it("marks an emergency and returns the emergency step", async () => {

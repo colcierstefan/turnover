@@ -16,21 +16,21 @@ import { BUTTON_CLASSES } from "@/components/button.constants";
 import Form from "@/components/form";
 import Input from "@/components/input";
 import { submitIssueReport } from "@/features/issue/actions/issue-report.actions";
-
-const SUITCASE_ICON =
-  "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M4 7h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM8 7v13M16 7v13";
-const SPARKLE_ICON =
-  "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z";
+import IssueReportAppliancePicker, {
+  type ReportableAppliance,
+} from "@/features/issue/components/report/issue-report-appliance-picker";
 
 export default function IssueReportForm({
   reportToken,
   language,
   contactPhone,
+  appliances,
   onStep,
 }: Readonly<{
   reportToken: string;
   language: ReporterLanguage;
   contactPhone: string | null;
+  appliances: ReadonlyArray<ReportableAppliance>;
   onStep: (step: IssueReportStep) => void;
 }>) {
   const text = ISSUE_REPORT_TEXT[language];
@@ -74,101 +74,106 @@ export default function IssueReportForm({
     <Form action={formAction} className="flex flex-1 flex-col gap-5">
       <input type="hidden" name="reportToken" value={reportToken} />
       <input type="hidden" name="reporterLanguage" value={language} />
-      <label className="flex flex-col gap-2">
-        <span className="text-base font-semibold">{text.descriptionLabel}</span>
-        <textarea
-          name="description"
-          required
-          maxLength={2000}
-          rows={5}
-          placeholder={text.descriptionPlaceholder}
-          className="min-h-32 resize-none rounded-2xl bg-field px-4 py-3.5 text-[17px] leading-6"
+      {appliances.length > 0 && (
+        <IssueReportAppliancePicker
+          label={text.applianceLabel}
+          somethingElseLabel={text.somethingElse}
+          appliances={appliances}
         />
-      </label>
+      )}
       <div className="flex flex-col gap-2">
-        <span id="report-photos-label" className="text-base font-semibold">
-          {text.photosLabel}
-        </span>
-        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-field p-4 text-center has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="text-accent"
-          >
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
-          </svg>
-          <span className="text-[15px] font-semibold text-accent">
-            {text.addPhotos}
-          </span>
-          <input
-            type="file"
-            name="photos"
-            multiple
-            accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
-            aria-describedby="report-photos-label"
-            ref={photoInput}
-            className="sr-only"
-            onChange={(event) => {
-              const pickedPhotos = Array.from(event.target.files ?? []).map(
-                (file) => ({ file, previewUrl: URL.createObjectURL(file) }),
-              );
-              updatePhotos([...photos, ...pickedPhotos]);
-            }}
-          />
+        <label htmlFor="report-description" className="font-semibold">
+          {text.descriptionLabel}
         </label>
-        {photos.length > 0 && (
-          <ul className="grid grid-cols-3 gap-2.5">
-            {photos.map((photo, index) => (
-              <li key={photo.previewUrl} className="relative aspect-square">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a local blob preview, nothing for next/image to optimize */}
-                <img
-                  src={photo.previewUrl}
-                  alt=""
-                  className="size-full rounded-xl border border-line object-cover"
-                />
-                <button
-                  type="button"
-                  aria-label={text.removePhoto(index + 1)}
-                  className="absolute -top-2 -right-2 flex size-11 items-center justify-center"
-                  onClick={() => {
-                    URL.revokeObjectURL(photo.previewUrl);
-                    updatePhotos(photos.filter((other) => other !== photo));
-                  }}
-                >
-                  <span className="flex size-7 items-center justify-center rounded-full bg-foreground text-white shadow">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.6"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M18 6 6 18M6 6l12 12" />
-                    </svg>
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="rounded-2xl bg-field">
+          <textarea
+            id="report-description"
+            name="description"
+            required
+            maxLength={2000}
+            rows={3}
+            placeholder={text.descriptionPlaceholder}
+            className="block w-full resize-none rounded-2xl px-4 py-3 text-[17px] leading-6"
+          />
+          {photos.length > 0 && (
+            <ul className="grid grid-cols-3 gap-2.5 px-4 pt-1 pb-4">
+              {photos.map((photo, index) => (
+                <li key={photo.previewUrl} className="relative aspect-square">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a local blob preview, nothing for next/image to optimize */}
+                  <img
+                    src={photo.previewUrl}
+                    alt=""
+                    className="size-full rounded-xl border border-line object-cover"
+                  />
+                  <button
+                    type="button"
+                    aria-label={text.removePhoto(index + 1)}
+                    className="absolute -top-2 -right-2 flex size-11 items-center justify-center"
+                    onClick={() => {
+                      URL.revokeObjectURL(photo.previewUrl);
+                      updatePhotos(photos.filter((other) => other !== photo));
+                    }}
+                  >
+                    <span className="flex size-7 items-center justify-center rounded-full bg-foreground text-white shadow">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18M6 6l12 12" />
+                      </svg>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <label className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-b-2xl border-t border-line px-4 font-semibold text-accent has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+            </svg>
+            {text.addPhotos}
+            <span className="font-normal text-muted">{text.photosLimit}</span>
+            <input
+              type="file"
+              name="photos"
+              multiple
+              accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
+              ref={photoInput}
+              className="sr-only"
+              onChange={(event) => {
+                const pickedPhotos = Array.from(event.target.files ?? []).map(
+                  (file) => ({ file, previewUrl: URL.createObjectURL(file) }),
+                );
+                updatePhotos([...photos, ...pickedPhotos]);
+              }}
+            />
+          </label>
+        </div>
       </div>
-      <fieldset className="flex flex-col gap-2">
+      <fieldset>
         <legend className="sr-only">{text.roleLabel}</legend>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 rounded-xl bg-surface p-[3px]">
           {(["GUEST", "CLEANER"] as const).map((role) => (
             <label
               key={role}
-              className="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-2xl bg-field px-3.5 text-[15px] font-semibold has-checked:bg-accent has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
+              className="flex min-h-11 cursor-pointer items-center justify-center rounded-[9px] px-2 text-center text-[15px] font-medium has-checked:bg-white has-checked:font-semibold has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
             >
               <input
                 type="radio"
@@ -177,20 +182,6 @@ export default function IssueReportForm({
                 defaultChecked={role === "GUEST"}
                 className="sr-only"
               />
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <path d={role === "GUEST" ? SUITCASE_ICON : SPARKLE_ICON} />
-              </svg>
               {role === "GUEST" ? text.guest : text.cleaner}
             </label>
           ))}
@@ -198,10 +189,12 @@ export default function IssueReportForm({
       </fieldset>
       <Input label={text.nameLabel} name="reporterName" maxLength={100} />
       {photoError && (
-        <p className="text-sm text-attention-text">{photoError}</p>
+        <p role="alert" className="text-sm text-attention-text">
+          {photoError}
+        </p>
       )}
       {!photoError && error && (
-        <div className="flex flex-col gap-2.5">
+        <div role="alert" className="flex flex-col gap-2.5">
           <p className="text-sm text-attention-text">
             {error === "TOO_MANY_REPORTS"
               ? text.tooManyReports
@@ -220,7 +213,7 @@ export default function IssueReportForm({
       <Button
         type="submit"
         disabled={isPending || photoError !== null}
-        className="mt-auto w-full"
+        className="mt-auto w-full text-lg"
       >
         {isPending ? text.sending : text.submit}
       </Button>

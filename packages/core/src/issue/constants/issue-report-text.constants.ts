@@ -6,7 +6,10 @@ import type {
 type EmergencyText = { title: string; steps: ReadonlyArray<string> };
 
 type IssueReportText = {
-  title: (unitName: string) => string;
+  formTitle: string;
+  formIntro: string;
+  applianceLabel: string;
+  somethingElse: string;
   invalidLink: string;
   invalidLinkHint: string;
   roleLabel: string;
@@ -15,8 +18,8 @@ type IssueReportText = {
   nameLabel: string;
   descriptionLabel: string;
   descriptionPlaceholder: string;
-  photosLabel: string;
   addPhotos: string;
+  photosLimit: string;
   removePhoto: (photoNumber: number) => string;
   reportAnother: string;
   tooManyPhotos: string;
@@ -47,23 +50,26 @@ type IssueReportText = {
 
 export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
   EN: {
-    title: (unitName) => `Report a problem in ${unitName}`,
+    formTitle: "What isn't working?",
+    formIntro: "Your host gets this right away.",
+    applianceLabel: "Appliance (optional)",
+    somethingElse: "Something else",
     invalidLink: "This link is no longer valid.",
     invalidLinkHint: "Ask your host for the new link or QR code.",
     roleLabel: "Who is reporting",
     guest: "I'm a guest",
     cleaner: "I'm cleaning",
     nameLabel: "Your name (optional)",
-    descriptionLabel: "What is wrong?",
+    descriptionLabel: "What happened?",
     descriptionPlaceholder: "e.g. The washing machine does not start",
-    photosLabel: "Photos (up to 3)",
     addPhotos: "Add photos",
+    photosLimit: "up to 3",
     removePhoto: (photoNumber) => `Remove photo ${photoNumber}`,
     reportAnother: "Report another problem",
     tooManyPhotos: "Choose at most 3 photos.",
     photoTooLarge: "Each photo must be under 10 MB.",
     photoNotSupported: "Only photos can be added.",
-    submit: "Send report",
+    submit: "Send to my host",
     sending: "Sending…",
     tooManyReports:
       "Too many reports were sent for this apartment in the last hour. Please contact your host directly.",
@@ -117,23 +123,26 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
     },
   },
   RO: {
-    title: (unitName) => `Raportează o problemă în ${unitName}`,
+    formTitle: "Ce nu funcționează?",
+    formIntro: "Gazda primește mesajul imediat.",
+    applianceLabel: "Aparatul (opțional)",
+    somethingElse: "Altceva",
     invalidLink: "Acest link nu mai este valid.",
     invalidLinkHint: "Cere gazdei linkul sau codul QR nou.",
     roleLabel: "Cine raportează",
     guest: "Sunt oaspete",
     cleaner: "Fac curățenie",
     nameLabel: "Numele tău (opțional)",
-    descriptionLabel: "Ce nu funcționează?",
+    descriptionLabel: "Ce s-a întâmplat?",
     descriptionPlaceholder: "ex. Mașina de spălat nu pornește",
-    photosLabel: "Fotografii (maximum 3)",
     addPhotos: "Adaugă poze",
+    photosLimit: "maximum 3",
     removePhoto: (photoNumber) => `Șterge poza ${photoNumber}`,
     reportAnother: "Raportează altă problemă",
     tooManyPhotos: "Alege cel mult 3 fotografii.",
     photoTooLarge: "Fiecare fotografie trebuie să aibă sub 10 MB.",
     photoNotSupported: "Poți adăuga doar fotografii.",
-    submit: "Trimite raportul",
+    submit: "Trimite gazdei",
     sending: "Se trimite…",
     tooManyReports:
       "Au fost trimise prea multe rapoarte pentru acest apartament în ultima oră. Te rugăm să contactezi direct gazda.",

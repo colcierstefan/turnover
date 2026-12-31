@@ -54,6 +54,10 @@ try {
         ? null
         : evalCase.expected.emergencyType,
       followUps: evalCase.followUps,
+      confirmedApplianceId:
+        appliances.find(
+          ({ category }) => category === evalCase.pickedApplianceCategory,
+        )?.id ?? null,
       language: evalCase.language,
     });
     if (!actual) {
@@ -76,6 +80,7 @@ try {
         trade: actual.trade,
         problemTitle: actual.problemTitle,
         likelyCauseTitle: actual.likelyCauseTitle,
+        likelyCause: actual.likelyCause,
       },
       Object.values(score).every(Boolean) ? "ok" : "miss",
     );
@@ -87,6 +92,7 @@ try {
       reporterRole: "MANAGER",
       emergencyType: null,
       followUps: [],
+      confirmedApplianceId: null,
       language: evalCase.language,
     });
     if (!actual) continue;
@@ -106,6 +112,7 @@ try {
       reporterRole: evalCase.role,
       emergencyType: evalCase.emergencyType,
       followUps: evalCase.followUps,
+      confirmedApplianceId: null,
       language: evalCase.language,
     });
     if (!actual) {
@@ -165,7 +172,12 @@ async function diagnose(
   appliances: ReadonlyArray<IssueDiagnosisInput["appliances"][number]>,
   report: Pick<
     IssueDiagnosisInput,
-    "description" | "reporterRole" | "emergencyType" | "followUps" | "language"
+    | "description"
+    | "reporterRole"
+    | "emergencyType"
+    | "followUps"
+    | "confirmedApplianceId"
+    | "language"
   >,
 ) {
   callCount++;
@@ -174,7 +186,6 @@ async function diagnose(
       issueDiagnosisInputSchema.parse({
         ...report,
         appliances: [...appliances],
-        confirmedApplianceId: null,
         today: toIsoDate(new Date()),
         photos: [],
       }),

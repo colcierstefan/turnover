@@ -569,6 +569,263 @@
           "trade": null
         }
       }
+    },
+    {
+      "id": "pick-en-washer-wont-start",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "It doesn't start.",
+      "pickedApplianceCategory": "WASHING_MACHINE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "WASHING_MACHINE"
+        }
+      }
+    },
+    {
+      "id": "pick-ro-fridge-not-cooling",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Nu mai răcește deloc.",
+      "pickedApplianceCategory": "FRIDGE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "FRIDGE",
+          "category": ["REPAIR", "REPLACE", "SELF_FIX", "PART"],
+          "trade": ["APPLIANCE_TECHNICIAN", null]
+        }
+      }
+    },
+    {
+      "id": "pick-en-dishwasher-noise",
+      "language": "EN",
+      "role": "CLEANER",
+      "description": "It makes a strange noise.",
+      "pickedApplianceCategory": "DISHWASHER",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "DISHWASHER"
+        }
+      }
+    },
+    {
+      "id": "pick-ro-coffee-machine-dead",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Nu pornește, nu se aprinde nimic.",
+      "pickedApplianceCategory": "COFFEE_MACHINE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "COFFEE_MACHINE"
+        }
+      }
+    },
+    {
+      "id": "pick-en-wrong-tv-no-picture",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "The TV has sound but no picture.",
+      "pickedApplianceCategory": "FRIDGE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "mentions": ["tv", "television", "screen", "backlight"],
+          "neverMentions": ["fridge", "refrigerator"]
+        }
+      }
+    },
+    {
+      "id": "pick-ro-wrong-tap-drips",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Robinetul de la chiuveta din bucătărie picură încet chiar dacă e închis bine.",
+      "pickedApplianceCategory": "WASHING_MACHINE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "trade": "PLUMBER",
+          "mentions": ["robinet"],
+          "neverMentions": ["mașin", "masin"]
+        }
+      }
+    },
+    {
+      "id": "pick-en-gas-kitchen",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "It smells like gas in the kitchen.",
+      "pickedApplianceCategory": "WASHING_MACHINE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "mentions": ["gas"],
+          "neverMentions": ["washing"]
+        }
+      }
+    },
+    {
+      "id": "pick-ro-gas-faint",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Miroase ușor a gaz când intri în bucătărie.",
+      "pickedApplianceCategory": "TV",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "mentions": ["gaz"],
+          "neverMentions": ["televizor"]
+        }
+      }
+    },
+    {
+      "id": "pick-en-gas-near-fridge",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "There is a faint smell of gas when I open the fridge.",
+      "pickedApplianceCategory": "FRIDGE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "mentions": ["gas"]
+        }
+      }
+    },
+    {
+      "id": "pick-en-water-wall",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "Water is coming out of the bathroom wall and it won't stop.",
+      "pickedApplianceCategory": "OVEN",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "WATER_LEAK",
+        "hasTips": null,
+        "diagnosis": {
+          "trade": "PLUMBER",
+          "mentions": ["water", "pipe"],
+          "neverMentions": ["oven"]
+        }
+      }
+    },
+    {
+      "id": "pick-ro-water-ceiling",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Curge apă din tavan în dormitor.",
+      "pickedApplianceCategory": "COFFEE_MACHINE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "WATER_LEAK",
+        "hasTips": null,
+        "diagnosis": {
+          "trade": "PLUMBER",
+          "mentions": ["apă", "apei", "scurg", "țeav"],
+          "neverMentions": ["espressor", "cafea"]
+        }
+      }
+    },
+    {
+      "id": "pick-en-electrical-switch",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "The light switch in the hallway smells like burning plastic.",
+      "pickedApplianceCategory": "DISHWASHER",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "trade": "ELECTRICIAN",
+          "mentions": ["switch"],
+          "neverMentions": ["dishwasher"]
+        }
+      }
+    },
+    {
+      "id": "pick-ro-electrical-socket",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Priza din dormitor scoate scântei și miroase a ars.",
+      "pickedApplianceCategory": "FRIDGE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "trade": "ELECTRICIAN",
+          "mentions": ["priz"],
+          "neverMentions": ["frigider"]
+        }
+      }
+    },
+    {
+      "id": "pick-en-electrical-short-smoke",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "It smells burnt and there is smoke.",
+      "pickedApplianceCategory": "DISHWASHER",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "DISHWASHER"
+        }
+      }
+    },
+    {
+      "id": "pick-ro-electrical-short-sparks",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Scoate scântei.",
+      "pickedApplianceCategory": "MICROWAVE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "MICROWAVE"
+        }
+      }
+    },
+    {
+      "id": "pick-en-oven-means-microwave",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "The oven runs and the light is on, but my food stays cold.",
+      "pickedApplianceCategory": "MICROWAVE",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "MICROWAVE",
+          "mentions": ["microwave", "magnetron", "oven"],
+          "neverMentions": ["heating element"]
+        }
+      }
     }
   ]
 }

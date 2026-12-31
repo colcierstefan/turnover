@@ -7,7 +7,10 @@ export const READER_LANGUAGE_INSTRUCTIONS: Record<ReporterLanguage, string> = {
 };
 
 export const formatReportContext = (
-  input: Pick<ReportTriageInput, "description" | "reporterRole" | "appliances">,
+  input: Pick<
+    ReportTriageInput,
+    "description" | "reporterRole" | "appliances" | "pickedApplianceCategory"
+  >,
 ) => `Reporter: ${input.reporterRole.toLowerCase()}
 Description: """${input.description}"""
 Appliances in this apartment: ${
@@ -20,4 +23,8 @@ Appliances in this apartment: ${
             .join(" "),
         )
         .join("; ")
+}${
+  input.pickedApplianceCategory
+    ? `\nAppliance the reporter picked in the form: ${input.pickedApplianceCategory}. The pick can be wrong: when the description or photos show something else, follow them.`
+    : ""
 }`;

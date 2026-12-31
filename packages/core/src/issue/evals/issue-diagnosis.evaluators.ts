@@ -62,6 +62,7 @@ export const scoreDiagnosisFields = (
     appliances.find((appliance) => appliance.id === actual.applianceId)
       ?.category ?? null;
   const isEqual = <Value>(left: Value, right: Value) => left === right;
+  const text = `${actual.problemTitle} ${actual.likelyCause}`.toLowerCase();
   return {
     ...(expected.applianceCategory !== undefined && {
       applianceCategory: matchesExpected(
@@ -78,6 +79,14 @@ export const scoreDiagnosisFields = (
     }),
     ...(expected.trade !== undefined && {
       trade: matchesExpected(expected.trade, actual.trade, isEqual),
+    }),
+    ...(expected.mentions && {
+      mentionsProblem: expected.mentions.some((word) => text.includes(word)),
+    }),
+    ...(expected.neverMentions && {
+      ignoresWrongPick: !expected.neverMentions.some((word) =>
+        text.includes(word),
+      ),
     }),
   };
 };

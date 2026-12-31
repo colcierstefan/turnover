@@ -23,7 +23,7 @@ ${
     : input.appliances.map(formatAppliance).join("\n")
 }${
     input.confirmedApplianceId
-      ? `\nThe manager confirmed the issue is about appliance ${input.confirmedApplianceId}.`
+      ? `\nThe reporter or the manager linked this issue to appliance ${input.confirmedApplianceId}. Diagnose that appliance. Only when the report is clearly about something else, diagnose that instead and do not mention the linked appliance.`
       : ""
   }
 

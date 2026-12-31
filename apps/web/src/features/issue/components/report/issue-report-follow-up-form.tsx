@@ -48,12 +48,6 @@ export default function IssueReportFollowUpForm({
 
   return (
     <Form action={formAction} className="flex flex-1 flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-headline text-balance">{text.followUpsTitle}</h2>
-        <p className="text-[17px] leading-relaxed text-muted">
-          {text.followUpsIntro}
-        </p>
-      </div>
       {followUps.map((followUp) => (
         <Input
           key={followUp.id}
@@ -63,8 +57,16 @@ export default function IssueReportFollowUpForm({
           maxLength={1000}
         />
       ))}
-      {error && <p className="text-sm text-attention-text">{error}</p>}
-      <Button type="submit" disabled={isPending} className="mt-auto w-full">
+      {error && (
+        <p role="alert" className="text-sm text-attention-text">
+          {error}
+        </p>
+      )}
+      <Button
+        type="submit"
+        disabled={isPending}
+        className="mt-auto w-full text-lg"
+      >
         {isPending ? text.sending : text.continue}
       </Button>
     </Form>
