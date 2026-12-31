@@ -31,7 +31,7 @@ export default function IssueReportForm({
   language: ReporterLanguage;
   contactPhone: string | null;
   appliances: ReadonlyArray<ReportableAppliance>;
-  onStep: (step: IssueReportStep) => void;
+  onStep: (step: IssueReportStep, applianceCategory: string) => void;
 }>) {
   const text = ISSUE_REPORT_TEXT[language];
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export default function IssueReportForm({
       try {
         const result = await submitIssueReport(formData);
         if ("error" in result) return result.error;
-        onStep(result.step);
+        onStep(result.step, String(formData.get("applianceCategory") ?? ""));
         return null;
       } catch {
         return "FAILED" as const;

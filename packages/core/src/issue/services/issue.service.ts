@@ -3,6 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 
 import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
+import type { ApplianceCategory } from "@turnover/core/appliance/constants/appliance.constants";
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import {
@@ -205,8 +206,17 @@ class IssueService {
     await getOpenReportedIssue(input);
   }
 
-  async diagnoseReportedIssue(issueId: string) {
+  async diagnoseReportedIssue(
+    issueId: string,
+    reportedCategory: ApplianceCategory | null,
+  ) {
     const issue = await getIssueDetails(issueId);
+    const reportedAppliance = findReportedAppliance(
+      await applianceService.listAppliancesByUnitId(issue.unitId),
+      reportedCategory,
+    );
+    const isApplianceSetByManager =
+      issue.applianceId !== (reportedAppliance?.id ?? null);
     const ownerLanguage = await organizationService.getOwnerLanguage(
       issue.unit.organizationId,
     );
@@ -215,6 +225,7 @@ class IssueService {
       likelyCause = await diagnose(
         issue,
         ownerLanguage ?? issue.reporterLanguage,
+        isApplianceSetByManager,
       );
     } catch (error) {
       logger.error({ err: error, issueId }, "Issue diagnosis failed");
@@ -228,7 +239,7 @@ class IssueService {
   async diagnoseIssue(manager: Manager, issueId: string) {
     const issue = await getIssueDetails(issueId);
     await unitService.getUnit(manager.id, issue.unitId);
-    await diagnose(issue, manager.language);
+    await diagnose(issue, manager.language, issue.applianceId !== null);
   }
 
   async reportIssueAsManager(
@@ -251,7 +262,11 @@ class IssueService {
     const details = await getIssueDetails(issue.id);
     let likelyCause = null;
     try {
-      likelyCause = await diagnose(details, manager.language);
+      likelyCause = await diagnose(
+        details,
+        manager.language,
+        details.applianceId !== null,
+      );
     } catch (error) {
       logger.error({ err: error, issueId: issue.id }, "Issue diagnosis failed");
     }
@@ -730,7 +745,11 @@ const requireUnitAppliance = async (unitId: string, applianceId: string) => {
   }
 };
 
-const diagnose = async (issue: IssueDetails, language: UserLanguage) => {
+const diagnose = async (
+  issue: IssueDetails,
+  language: UserLanguage,
+  isApplianceDecided: boolean,
+) => {
   const reachedLimit = await aiUsageService.takeUse(
     issue.unit.organizationId,
     "DIAGNOSIS",
@@ -772,11 +791,17 @@ const diagnose = async (issue: IssueDetails, language: UserLanguage) => {
       }),
     );
   await issueRepository.update(issue.id, {
-    applianceId: issue.applianceId ?? applianceId,
     category,
     diagnosis,
     status: issue.status === "NEW" ? "DIAGNOSED" : issue.status,
   });
+  if (!isApplianceDecided) {
+    await issueRepository.replaceAppliance(
+      issue.id,
+      issue.applianceId,
+      applianceId,
+    );
+  }
   return diagnosis.likelyCause;
 };
 

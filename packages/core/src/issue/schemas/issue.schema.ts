@@ -27,6 +27,11 @@ export const reporterLanguageSchema = z.enum(ReporterLanguage);
 
 const reportTokenSchema = z.string().min(1);
 
+const reportedCategorySchema = z
+  .union([z.enum(ApplianceCategory), z.literal("")])
+  .default("")
+  .transform((category) => category || null);
+
 export const submitIssueReportInputSchema = z.object({
   reportToken: reportTokenSchema,
   reporterRole: z.enum(["GUEST", "CLEANER"]),
@@ -36,10 +41,7 @@ export const submitIssueReportInputSchema = z.object({
     .max(100)
     .transform((name) => name || null),
   reporterLanguage: reporterLanguageSchema,
-  applianceCategory: z
-    .union([z.enum(ApplianceCategory), z.literal("")])
-    .default("")
-    .transform((category) => category || null),
+  applianceCategory: reportedCategorySchema,
   description: z.string().trim().min(1).max(2000),
   photos: z.array(reportPhotoSchema).max(MAX_REPORT_PHOTOS),
 });
@@ -50,6 +52,7 @@ export type SubmitIssueReportInput = z.infer<
 export const answerIssueFollowUpsInputSchema = z.object({
   reportToken: reportTokenSchema,
   issueId: z.uuid(),
+  applianceCategory: reportedCategorySchema,
   answers: z
     .array(
       z.object({
@@ -69,6 +72,10 @@ export const reportedIssueInputSchema = z.object({
   issueId: z.uuid(),
 });
 export type ReportedIssueInput = z.infer<typeof reportedIssueInputSchema>;
+
+export const markIssueStillBrokenInputSchema = reportedIssueInputSchema.extend({
+  applianceCategory: reportedCategorySchema,
+});
 
 export const reportIssueAsManagerInputSchema = z.object({
   unitId: z.uuid(),

@@ -3,8 +3,10 @@
 import { cookies } from "next/headers";
 import { after } from "next/server";
 
+import type { ApplianceCategory } from "@turnover/core/appliance/constants/appliance.constants";
 import {
   answerIssueFollowUpsInputSchema,
+  markIssueStillBrokenInputSchema,
   reportedIssueInputSchema,
   reporterLanguageSchema,
   submitIssueReportInputSchema,
@@ -33,7 +35,10 @@ export async function submitIssueReport(
 
   try {
     return {
-      step: diagnoseWhenFinished(await issueService.submitReport(parsed.data)),
+      step: diagnoseWhenFinished(
+        await issueService.submitReport(parsed.data),
+        parsed.data.applianceCategory,
+      ),
     };
   } catch (error) {
     if (error instanceof TooManyRequestsError) {
@@ -49,7 +54,10 @@ export async function answerIssueFollowUps(
   const parsed = answerIssueFollowUpsInputSchema.safeParse(input);
   if (!parsed.success) return { error: "FAILED" };
   return {
-    step: diagnoseWhenFinished(await issueService.answerFollowUps(parsed.data)),
+    step: diagnoseWhenFinished(
+      await issueService.answerFollowUps(parsed.data),
+      parsed.data.applianceCategory,
+    ),
   };
 }
 
@@ -58,9 +66,14 @@ export async function markIssueFixed(input: unknown) {
 }
 
 export async function markIssueStillBroken(input: unknown) {
-  const parsed = reportedIssueInputSchema.parse(input);
+  const parsed = markIssueStillBrokenInputSchema.parse(input);
   await issueService.confirmStillBrokenByReporter(parsed);
-  after(() => issueService.diagnoseReportedIssue(parsed.issueId));
+  after(() =>
+    issueService.diagnoseReportedIssue(
+      parsed.issueId,
+      parsed.applianceCategory,
+    ),
+  );
 }
 
 export async function chooseReporterLanguage(input: unknown) {
@@ -73,9 +86,14 @@ export async function chooseReporterLanguage(input: unknown) {
   });
 }
 
-const diagnoseWhenFinished = (step: IssueReportStep) => {
+const diagnoseWhenFinished = (
+  step: IssueReportStep,
+  reportedCategory: ApplianceCategory | null,
+) => {
   if (step.step === "SENT" || step.step === "EMERGENCY") {
-    after(() => issueService.diagnoseReportedIssue(step.issueId));
+    after(() =>
+      issueService.diagnoseReportedIssue(step.issueId, reportedCategory),
+    );
   }
   return step;
 };

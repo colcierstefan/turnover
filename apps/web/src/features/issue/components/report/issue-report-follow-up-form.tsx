@@ -15,12 +15,14 @@ export default function IssueReportFollowUpForm({
   reportToken,
   language,
   issueId,
+  applianceCategory,
   followUps,
   onStep,
 }: Readonly<{
   reportToken: string;
   language: ReporterLanguage;
   issueId: string;
+  applianceCategory: string;
   followUps: ReadonlyArray<{ id: string; question: string }>;
   onStep: (step: IssueReportStep) => void;
 }>) {
@@ -31,6 +33,7 @@ export default function IssueReportFollowUpForm({
         const result = await answerIssueFollowUps({
           reportToken,
           issueId,
+          applianceCategory,
           answers: followUps.map((followUp) => ({
             followUpId: followUp.id,
             answer: formData.get(followUp.id),

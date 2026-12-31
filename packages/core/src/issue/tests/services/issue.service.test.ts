@@ -93,6 +93,7 @@ vi.mock("@turnover/core/issue/repositories/issue.repository", () => ({
     listResolvedApplianceIssuesSinceByOrganizationId: vi.fn(),
     listForQueryByOrganizationId: vi.fn(),
     update: vi.fn(),
+    replaceAppliance: vi.fn(),
   },
 }));
 vi.mock("@turnover/core/issue/repositories/issue-photo.repository", () => ({
@@ -539,6 +540,7 @@ describe("IssueService", () => {
       await issueService.answerFollowUps({
         reportToken,
         issueId,
+        applianceCategory: null,
         answers: [{ followUpId, answer: "E18" }],
       });
 
@@ -560,6 +562,7 @@ describe("IssueService", () => {
         await issueService.answerFollowUps({
           reportToken,
           issueId,
+          applianceCategory: null,
           answers: [{ followUpId, answer: "E18" }],
         }),
       ).toEqual({ step: "SENT", issueId });
@@ -576,6 +579,7 @@ describe("IssueService", () => {
         issueService.answerFollowUps({
           reportToken,
           issueId,
+          applianceCategory: null,
           answers: [{ followUpId, answer: "E18" }],
         }),
       ).rejects.toThrow(NotFoundError);
@@ -627,7 +631,7 @@ describe("IssueService", () => {
 
   describe("diagnoseReportedIssue", () => {
     it("diagnoses in the owner's language and stores the result", async () => {
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(issueDiagnosisService.diagnose).toHaveBeenCalledWith({
         description: "The washing machine does not start",
@@ -659,17 +663,105 @@ describe("IssueService", () => {
         ],
       });
       expect(issueRepository.update).toHaveBeenCalledWith(issueId, {
-        applianceId: "appliance-1",
         category: "REPAIR",
         diagnosis,
         status: "DIAGNOSED",
       });
+      expect(issueRepository.replaceAppliance).toHaveBeenCalledWith(
+        issueId,
+        null,
+        "appliance-1",
+      );
     });
+
+    it("keeps the picked appliance when the diagnosis is about it", async () => {
+      vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
+        buildIssueDetails({ applianceId: "appliance-1" }),
+      );
+
+      await issueService.diagnoseReportedIssue(issueId, "WASHING_MACHINE");
+
+      expect(issueDiagnosisService.diagnose).toHaveBeenCalledWith(
+        expect.objectContaining({ confirmedApplianceId: "appliance-1" }),
+      );
+      expect(issueRepository.replaceAppliance).toHaveBeenCalledWith(
+        issueId,
+        "appliance-1",
+        "appliance-1",
+      );
+    });
+
+    it("moves the issue to the appliance the diagnosis found when the pick was wrong", async () => {
+      vi.mocked(applianceService.listAppliancesByUnitId).mockResolvedValue([
+        appliance,
+        { ...appliance, id: "appliance-2", category: "TV" },
+      ]);
+      vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
+        buildIssueDetails({ applianceId: "appliance-2" }),
+      );
+
+      await issueService.diagnoseReportedIssue(issueId, "TV");
+
+      expect(issueRepository.replaceAppliance).toHaveBeenCalledWith(
+        issueId,
+        "appliance-2",
+        "appliance-1",
+      );
+    });
+
+    it("removes the picked appliance when the problem is not about an appliance", async () => {
+      vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
+        buildIssueDetails({ applianceId: "appliance-1" }),
+      );
+      vi.mocked(issueDiagnosisService.diagnose).mockResolvedValue({
+        applianceId: null,
+        category: "REPAIR",
+        ...diagnosis,
+      });
+
+      await issueService.diagnoseReportedIssue(issueId, "WASHING_MACHINE");
+
+      expect(issueRepository.replaceAppliance).toHaveBeenCalledWith(
+        issueId,
+        "appliance-1",
+        null,
+      );
+    });
+
+    it.each([
+      ["another appliance", "TV" as const, "appliance-1"],
+      ["no appliance", "WASHING_MACHINE" as const, null],
+      ["an appliance for a report without a pick", null, "appliance-1"],
+    ])(
+      "keeps the manager's choice of %s made before the diagnosis",
+      async (_choice, reportedCategory, applianceId) => {
+        vi.mocked(applianceService.listAppliancesByUnitId).mockResolvedValue([
+          appliance,
+          { ...appliance, id: "appliance-2", category: "TV" },
+        ]);
+        vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
+          buildIssueDetails({ applianceId }),
+        );
+        vi.mocked(issueDiagnosisService.diagnose).mockResolvedValue({
+          applianceId: "appliance-2",
+          category: "REPAIR",
+          ...diagnosis,
+        });
+
+        await issueService.diagnoseReportedIssue(issueId, reportedCategory);
+
+        expect(issueRepository.update).toHaveBeenCalledWith(
+          issueId,
+          expect.not.objectContaining({ applianceId: expect.anything() }),
+        );
+        expect(issueRepository.replaceAppliance).not.toHaveBeenCalled();
+      },
+    );
 
     it("uses the reporter's language when the owner has not chosen one", async () => {
       vi.mocked(organizationService.getOwnerLanguage).mockResolvedValue(null);
 
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(issueDiagnosisService.diagnose).toHaveBeenCalledWith(
         expect.objectContaining({ language: "EN" }),
@@ -681,14 +773,14 @@ describe("IssueService", () => {
         new Error("Vertex unavailable"),
       );
 
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(logger.error).toHaveBeenCalled();
       expect(issueRepository.update).not.toHaveBeenCalled();
     });
 
     it("notifies the managers with the unit, the problem and the likely cause", async () => {
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
         {
@@ -708,7 +800,7 @@ describe("IssueService", () => {
     it("notifies the managers without a likely cause when the diagnosis limit is reached", async () => {
       vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
 
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(aiUsageService.takeUse).toHaveBeenCalledExactlyOnceWith(
         "org-1",
@@ -730,7 +822,7 @@ describe("IssueService", () => {
         new Error("Vertex unavailable"),
       );
 
-      await issueService.diagnoseReportedIssue(issueId);
+      await issueService.diagnoseReportedIssue(issueId, null);
 
       expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
         expect.objectContaining({ isEmergency: true, likelyCause: null }),
@@ -759,11 +851,11 @@ describe("IssueService", () => {
         }),
       );
       expect(issueRepository.update).toHaveBeenCalledWith(issueId, {
-        applianceId: "appliance-1",
         category: "REPLACE",
         diagnosis,
         status: "CONTACTED",
       });
+      expect(issueRepository.replaceAppliance).not.toHaveBeenCalled();
     });
 
     it("keeps the existing diagnosis when the diagnosis limit is reached", async () => {
