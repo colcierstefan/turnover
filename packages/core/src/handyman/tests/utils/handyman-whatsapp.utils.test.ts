@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { buildWhatsAppUrl } from "@turnover/core/handyman/utils/handyman-whatsapp.utils";
+import {
+  buildWhatsAppChatUrl,
+  buildWhatsAppUrl,
+} from "@turnover/core/handyman/utils/handyman-whatsapp.utils";
+
+describe("buildWhatsAppChatUrl", () => {
+  it("opens the chat with the number and no text", () => {
+    expect(buildWhatsAppChatUrl("+40712345678")).toBe(
+      "https://wa.me/40712345678",
+    );
+  });
+});
 
 describe("buildWhatsAppUrl", () => {
   it("opens the chat with the number and the encoded text", () => {

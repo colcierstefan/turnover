@@ -1173,14 +1173,15 @@ describe("IssueService", () => {
 
     const buildTodayIssue = (
       overrides: Partial<{
-        status: "NEW" | "DIAGNOSED" | "CONTACTED";
+        status: "NEW" | "DIAGNOSED" | "CONTACTED" | "SCHEDULED";
+        scheduledFor: Date;
         category: "REPAIR" | null;
         diagnosis: Prisma.JsonValue;
         appliance: {
           category: "WASHING_MACHINE";
           warrantyUntil: Date | null;
         } | null;
-        handymanMessages: { handyman: { name: string } | null }[];
+        handymanMessages: { handyman: { id: string; name: string } | null }[];
       }> = {},
     ) => ({
       id: issueId,
@@ -1229,7 +1230,7 @@ describe("IssueService", () => {
       ).mockResolvedValue([
         buildTodayIssue({
           status: "CONTACTED",
-          handymanMessages: [{ handyman: { name: "Ion" } }],
+          handymanMessages: [{ handyman: { id: "handyman-1", name: "Ion" } }],
         }),
       ]);
 
@@ -1238,6 +1239,25 @@ describe("IssueService", () => {
       expect(needsManager).toMatchObject([
         { nextStep: "SET_VISIT", handymanName: "Ion" },
       ]);
+    });
+
+    it("finds the next visit of the manager's own organization with its handyman", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([
+        buildTodayIssue({
+          status: "SCHEDULED",
+          scheduledFor: new Date("2099-01-31"),
+          handymanMessages: [{ handyman: { id: "handyman-1", name: "Ion" } }],
+        }),
+      ]);
+
+      const visit = await issueService.getNextVisit("user-1");
+
+      expect(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).toHaveBeenCalledWith("org-1");
+      expect(visit).toMatchObject({ id: issueId, handymanId: "handyman-1" });
     });
 
     it("names nobody when no saved handyman was messaged", async () => {

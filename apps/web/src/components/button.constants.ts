@@ -5,5 +5,6 @@ export const BUTTON_CLASSES = {
   primary: `${BASE_CLASSES} bg-accent text-white`,
   secondary: `${BASE_CLASSES} bg-accent-tint`,
   lamp: `${BASE_CLASSES} bg-lamp-light text-foreground`,
+  raised: `${BASE_CLASSES} bg-accent-raised text-white`,
   danger: `${BASE_CLASSES} bg-attention-tint text-attention-text`,
 };

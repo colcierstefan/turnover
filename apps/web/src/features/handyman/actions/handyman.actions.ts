@@ -30,10 +30,11 @@ export async function createHandyman(
   );
   if (!parsed.success) return getFormErrorMessage(user.language, parsed.error);
 
-  return runWithUserError(user.language, async () => {
+  const error = await runWithUserError(user.language, async () => {
     await handymanService.createHandyman(user.id, parsed.data);
-    refresh();
   });
+  if (error) return error;
+  redirect("/handymen");
 }
 
 export async function updateHandyman(

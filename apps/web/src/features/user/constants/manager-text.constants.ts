@@ -304,8 +304,12 @@ type ManagerText = {
   };
   handymen: {
     title: string;
-    intro: string;
-    empty: string;
+    emptyTitle: string;
+    emptyIntro: string;
+    call: string;
+    callHandyman: (name: string) => string;
+    whatsApp: string;
+    whatsAppHandyman: (name: string) => string;
     addTitle: string;
     nameLabel: string;
     phoneLabel: string;
@@ -313,7 +317,6 @@ type ManagerText = {
     tradesLabel: string;
     notesLabel: string;
     addHandyman: string;
-    allHandymen: string;
     detailsTitle: string;
     saved: string;
     deleteHandyman: string;
@@ -547,10 +550,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       ],
     },
     chat: {
-      title: "Chat",
-      readOnly: "Read only",
+      title: "Ask about your apartments",
+      readOnly: "It only reads, so nothing gets changed.",
       intro:
-        "Ask about your issues, apartments, appliances, handymen and repair costs. The chat only reads; it changes nothing, and it is gone when you leave the page.",
+        "Ask about issues, appliances, handymen and repair costs. The chat is gone when you leave the page.",
       examples: [
         "How much did I spend on repairs this year?",
         "Which issues have been waiting more than a week?",
@@ -836,9 +839,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     handymen: {
       title: "Handymen",
-      intro:
-        "Your own contacts. The issue view offers them when an issue needs their trade.",
-      empty: "No handymen yet.",
+      emptyTitle: "Add your first handyman",
+      emptyIntro:
+        "Save the people you trust. The app suggests them when an issue needs their trade.",
+      call: "Call",
+      callHandyman: (name) => `Call ${name}`,
+      whatsApp: "WhatsApp",
+      whatsAppHandyman: (name) => `WhatsApp ${name}`,
       addTitle: "Add a handyman",
       nameLabel: "Name",
       phoneLabel: "Phone",
@@ -846,7 +853,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Trades",
       notesLabel: "Notes (optional)",
       addHandyman: "Add handyman",
-      allHandymen: "All handymen",
       detailsTitle: "Details",
       saved: "Saved.",
       deleteHandyman: "Delete handyman",
@@ -1126,10 +1132,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       ],
     },
     chat: {
-      title: "Chat",
-      readOnly: "Doar citire",
+      title: "Întreabă despre apartamente",
+      readOnly: "Doar citește, deci nu schimbă nimic.",
       intro:
-        "Întreabă despre probleme, apartamente, aparate, meșteri și costurile reparațiilor. Chatul doar citește; nu schimbă nimic și dispare când părăsești pagina.",
+        "Întreabă despre probleme, aparate, meșteri și costurile reparațiilor. Chatul dispare când părăsești pagina.",
       examples: [
         "Cât am cheltuit pe reparații anul acesta?",
         "Ce probleme așteaptă de mai mult de o săptămână?",
@@ -1427,9 +1433,13 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     handymen: {
       title: "Meșteri",
-      intro:
-        "Contactele tale. Pagina problemei ți le propune când e nevoie de meseria lor.",
-      empty: "Niciun meșter încă.",
+      emptyTitle: "Adaugă primul meșter",
+      emptyIntro:
+        "Salvează oamenii în care ai încredere. Aplicația ți-i propune când o problemă are nevoie de meseria lor.",
+      call: "Sună",
+      callHandyman: (name) => `Sună pe ${name}`,
+      whatsApp: "WhatsApp",
+      whatsAppHandyman: (name) => `WhatsApp ${name}`,
       addTitle: "Adaugă un meșter",
       nameLabel: "Nume",
       phoneLabel: "Telefon",
@@ -1437,7 +1447,6 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       tradesLabel: "Meserii",
       notesLabel: "Notițe (opțional)",
       addHandyman: "Adaugă meșterul",
-      allHandymen: "Toți meșterii",
       detailsTitle: "Detalii",
       saved: "Salvat.",
       deleteHandyman: "Șterge meșterul",

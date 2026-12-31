@@ -38,13 +38,23 @@ export const groupIssuesForToday = <Issue extends OpenIssue>(
   return {
     emergencies: withNextStep.filter((issue) => issue.emergencyType),
     needsManager: others.filter((issue) => !isArranged(issue)),
-    arranged: others
-      .filter(isArranged)
-      .sort((first, second) =>
-        getVisitSortKey(first).localeCompare(getVisitSortKey(second)),
-      ),
+    arranged: others.filter(isArranged).sort(compareVisits),
   };
 };
+
+export const findNextVisit = <
+  Issue extends OpenIssue & Readonly<{ handymanId: string | null }>,
+>(
+  issues: ReadonlyArray<Issue>,
+  today: string,
+) =>
+  issues
+    .filter(
+      (issue) =>
+        issue.handymanId && getIssueNextStep(issue, today) === "WAIT_FOR_VISIT",
+    )
+    .sort(compareVisits)
+    .at(0) ?? null;
 
 export const getIssueNextStep = (
   issue: OpenIssue,
@@ -63,6 +73,9 @@ export const getIssueNextStep = (
   }
   return issue.category === "REPAIR" ? "MESSAGE_HANDYMAN" : "SEE_STEPS";
 };
+
+const compareVisits = (first: OpenIssue, second: OpenIssue) =>
+  getVisitSortKey(first).localeCompare(getVisitSortKey(second));
 
 const getVisitSortKey = (issue: OpenIssue) =>
   `${issue.scheduledFor && toIsoDate(issue.scheduledFor)} ${issue.scheduledTime ?? ""}`;

@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.constants";
-import { formatPhoneNumber } from "@turnover/core/handyman/utils/handyman-phone.utils";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
-import StatusChip from "@/components/status-chip";
-import HandymanAvatar from "@/features/handyman/components/handyman/handyman-avatar";
+import HandymanContactLinks from "@/features/handyman/components/handyman/handyman-contact-links";
+import HandymanDrawing from "@/features/handyman/components/handyman/handyman-drawing";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function HandymanList({
@@ -21,62 +20,38 @@ export default function HandymanList({
   }>;
   language: UserLanguage;
 }>) {
-  const { handymen: text, issue: issueText } = MANAGER_TEXT[language];
-
-  if (handymen.length === 0) {
-    return (
-      <p className="rounded-[20px] bg-surface p-5 text-center text-base text-muted">
-        {text.empty}
-      </p>
-    );
-  }
+  const { trades } = MANAGER_TEXT[language].issue;
 
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex flex-col gap-4">
       {handymen.map((handyman) => (
-        <li key={handyman.id}>
+        <li key={handyman.id} className="flex items-center gap-2">
           <Link
             href={`/handymen/${handyman.id}`}
-            className="flex flex-col gap-3 rounded-[20px] bg-surface p-3.5"
+            className="flex min-w-0 flex-1 items-center gap-3"
           >
-            <span className="flex items-center gap-3">
-              <HandymanAvatar name={handyman.name} />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-base leading-[22px] font-semibold">
-                  {handyman.name}
-                </span>
-                <span className="text-sm text-muted tabular-nums">
-                  {formatPhoneNumber(handyman.phone)}
-                </span>
-              </span>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="shrink-0 text-muted"
-              >
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-[18px] bg-surface">
+              <HandymanDrawing trades={handyman.trades} className="size-11" />
             </span>
-            {handyman.trades.length > 0 && (
-              <span className="flex flex-wrap gap-1.5">
-                {handyman.trades.map((trade) => (
-                  <StatusChip key={trade} tone="muted">
-                    {issueText.trades[trade]}
-                  </StatusChip>
-                ))}
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="line-clamp-2 text-[17px] leading-snug font-semibold break-words">
+                {handyman.name}
               </span>
-            )}
-            {handyman.notes && (
-              <span className="text-sm text-muted">{handyman.notes}</span>
-            )}
+              <span className="text-[15px] leading-snug break-words">
+                {handyman.trades.map((trade) => trades[trade]).join(", ")}
+              </span>
+              {handyman.notes && (
+                <span className="line-clamp-3 text-sm break-words text-muted">
+                  {handyman.notes}
+                </span>
+              )}
+            </span>
           </Link>
+          <HandymanContactLinks
+            handyman={handyman}
+            look="icon"
+            language={language}
+          />
         </li>
       ))}
     </ul>

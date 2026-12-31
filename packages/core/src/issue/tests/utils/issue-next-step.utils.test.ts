@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  findNextVisit,
   getIssueNextStep,
   groupIssuesForToday,
 } from "@turnover/core/issue/utils/issue-next-step.utils";
@@ -28,6 +29,46 @@ const getPlace = (overrides: Partial<OpenIssue>) => {
     issues.map(({ nextStep }) => ({ group, nextStep })),
   );
 };
+
+describe("findNextVisit", () => {
+  const buildVisit = (
+    overrides: Partial<OpenIssue & { handymanId: string | null }>,
+  ) => ({
+    ...buildIssue({ status: "SCHEDULED", scheduledFor: tomorrow }),
+    handymanId: "handyman-1",
+    ...overrides,
+  });
+
+  it("returns the earliest visit by day and time", () => {
+    const nextWeek = buildVisit({ scheduledFor: new Date("2027-01-07") });
+    const afternoon = buildVisit({ scheduledTime: "15:00" });
+    const morning = buildVisit({ scheduledTime: "09:30" });
+
+    expect(findNextVisit([nextWeek, afternoon, morning], today)).toBe(morning);
+  });
+
+  it("includes a visit today and one for an emergency", () => {
+    const emergencyToday = buildVisit({
+      emergencyType: "WATER_LEAK",
+      scheduledFor: new Date(today),
+    });
+
+    expect(findNextVisit([buildVisit({}), emergencyToday], today)).toBe(
+      emergencyToday,
+    );
+  });
+
+  it.each([
+    ["a passed visit", { scheduledFor: yesterday }],
+    ["a visit without a known handyman", { handymanId: null }],
+    [
+      "an issue without a visit",
+      { status: "CONTACTED" as const, scheduledFor: null },
+    ],
+  ])("leaves out %s", (_case, overrides) => {
+    expect(findNextVisit([buildVisit(overrides)], today)).toBeNull();
+  });
+});
 
 describe("groupIssuesForToday", () => {
   it.each<[string, Partial<OpenIssue>, string, string]>([
