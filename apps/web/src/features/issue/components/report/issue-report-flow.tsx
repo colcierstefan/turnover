@@ -34,6 +34,7 @@ export default function IssueReportFlow({
   appliances: ReadonlyArray<ReportableAppliance>;
 }>) {
   const [current, setCurrent] = useState<FlowStep>(OPENING_STEP);
+  const [applianceCategory, setApplianceCategory] = useState("");
   const titleRef = useRef<HTMLHeadingElement>(null);
   const text = ISSUE_REPORT_TEXT[language];
 
@@ -89,7 +90,10 @@ export default function IssueReportFlow({
               language={language}
               contactPhone={contactPhone}
               appliances={appliances}
-              onStep={setCurrent}
+              onStep={(step, pickedCategory) => {
+                setApplianceCategory(pickedCategory);
+                setCurrent(step);
+              }}
             />
           ),
         };
@@ -102,6 +106,7 @@ export default function IssueReportFlow({
               reportToken={reportToken}
               language={language}
               issueId={shown.issueId}
+              applianceCategory={applianceCategory}
               followUps={shown.followUps}
               onStep={setCurrent}
             />
@@ -116,6 +121,7 @@ export default function IssueReportFlow({
               reportToken={reportToken}
               language={language}
               issueId={shown.issueId}
+              applianceCategory={applianceCategory}
               tips={shown.tips}
               onFixed={() => setCurrent({ step: "FIXED" })}
               onStillBroken={() =>

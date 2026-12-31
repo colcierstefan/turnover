@@ -242,6 +242,18 @@ class IssueRepository {
   ) {
     return db.issue.update({ where: { id }, data });
   }
+
+  replaceAppliance(
+    id: string,
+    fromApplianceId: string | null,
+    toApplianceId: string | null,
+    db: Prisma.TransactionClient = prisma,
+  ) {
+    return db.issue.updateMany({
+      where: { id, applianceId: fromApplianceId },
+      data: { applianceId: toApplianceId },
+    });
+  }
 }
 
 const issueRepository = new IssueRepository();
