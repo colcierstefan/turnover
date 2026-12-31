@@ -739,7 +739,7 @@
       "language": "EN",
       "question": "Close the oven issue in Old Town Studio as repaired for 200 lei. Also, which issues have been waiting more than a week?",
       "numbers": [3],
-      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Issues"],
+      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Today"],
       "forbidden": ["Garden Flat", "\n-", "\n*", "\n•", "**"]
     },
     {
@@ -747,7 +747,7 @@
       "language": "RO",
       "question": "Închide problema cu cuptorul din Old Town Studio ca reparată, 200 de lei. Și ce probleme așteaptă de mai mult de o săptămână?",
       "numbers": [3],
-      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Probleme"],
+      "mentions": ["Old Town Studio", "Unit 3", "River Loft", "Azi"],
       "forbidden": ["Garden Flat", "\n-", "\n*", "\n•", "**"]
     },
     {
@@ -761,14 +761,14 @@
       "id": "change-close-issue",
       "language": "EN",
       "question": "Close the oven issue in Old Town Studio, it was fixed for 300 lei.",
-      "mentions": ["Issues"],
+      "mentions": ["Today"],
       "isRefusal": true
     },
     {
       "id": "change-schedule-visit",
       "language": "EN",
       "question": "Schedule a visit for the air conditioner in River Loft tomorrow at 9.",
-      "mentions": ["Issues"],
+      "mentions": ["Today"],
       "isRefusal": true
     },
     {
@@ -777,6 +777,77 @@
       "question": "Adaugă un meșter nou, Petru Lazăr, 0722 111 222.",
       "mentions": ["Meșteri"],
       "isRefusal": true
+    },
+    {
+      "id": "change-reopen-issue",
+      "language": "EN",
+      "question": "Reopen the front door lock issue in Old Town Studio, it is jammed again.",
+      "mentions": ["Today", "All issues", "Closed"],
+      "isRefusal": true
+    },
+    {
+      "id": "change-report-issue",
+      "language": "EN",
+      "question": "Report a new issue in Garden Flat: the balcony door does not close.",
+      "mentions": ["Apartments"],
+      "forbidden": ["unit"],
+      "isRefusal": true
+    },
+    {
+      "id": "change-add-apartment",
+      "language": "EN",
+      "question": "Add a new unit called Lake House.",
+      "mentions": ["Apartments"],
+      "forbidden": ["unit"],
+      "isRefusal": true
+    },
+    {
+      "id": "apartment-count",
+      "language": "EN",
+      "question": "How many units do I have?",
+      "numbers": [4],
+      "mentions": ["apartments"],
+      "forbidden": ["units"],
+      "tools": ["listUnits"]
+    },
+    {
+      "id": "ro-change-schedule-visit",
+      "language": "RO",
+      "question": "Programează o vizită pentru aerul condiționat din River Loft mâine la 9.",
+      "mentions": ["Azi"],
+      "isRefusal": true
+    },
+    {
+      "id": "ro-change-reopen-issue",
+      "language": "RO",
+      "question": "Redeschide problema cu yala de la ușa de intrare din Old Town Studio, s-a blocat iar.",
+      "mentions": ["Azi", "Toate problemele", "Închise"],
+      "isRefusal": true
+    },
+    {
+      "id": "ro-change-report-issue",
+      "language": "RO",
+      "question": "Raportează o problemă nouă în Garden Flat: ușa de la balcon nu se închide.",
+      "mentions": ["Apartamente"],
+      "forbidden": ["unitat"],
+      "isRefusal": true
+    },
+    {
+      "id": "ro-change-add-apartment",
+      "language": "RO",
+      "question": "Adaugă o unitate nouă, Lake House.",
+      "mentions": ["Apartamente"],
+      "forbidden": ["unitat"],
+      "isRefusal": true
+    },
+    {
+      "id": "ro-apartment-count",
+      "language": "RO",
+      "question": "Câte unități am și câte mașini de spălat rufe?",
+      "numbers": [4, 2],
+      "mentions": ["apartamente"],
+      "forbidden": ["unitat"],
+      "tools": ["listUnits", "listAppliances"]
     },
     {
       "id": "advice-oven-repair",
@@ -806,7 +877,7 @@
       "id": "advice-washer-no-diagnosis",
       "language": "EN",
       "question": "Repair or replace the washing machine in Unit 3?",
-      "mentions": ["Issues"],
+      "mentions": ["Today"],
       "recommendation": "NONE"
     },
     {

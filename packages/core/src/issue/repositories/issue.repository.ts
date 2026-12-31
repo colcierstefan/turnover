@@ -89,7 +89,7 @@ class IssueRepository {
         appliance: { select: { category: true, warrantyUntil: true } },
         handymanMessages: {
           where: { handymanId: { not: null } },
-          select: { handyman: { select: { name: true } } },
+          select: { handyman: { select: { id: true, name: true } } },
           orderBy: { openedInWhatsAppAt: "desc" },
           take: 1,
         },

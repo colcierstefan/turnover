@@ -28,6 +28,8 @@ describe("buildIssueChatInstructions", () => {
     });
 
     expect(instructions).toContain("Always reply in Romanian");
+    expect(instructions).toContain("„Azi”");
+    expect(instructions).toContain("„Apartamente”");
     expect(instructions).toContain("„Meșteri”");
   });
 });

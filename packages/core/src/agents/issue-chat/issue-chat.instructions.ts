@@ -7,15 +7,17 @@ const LANGUAGE_NAMES: Record<UserLanguage, string> = {
 };
 
 const APP_PLACES: Record<UserLanguage, string> = {
-  EN: `- Schedule a visit, close or reopen an issue, change its appliance, diagnose it again or contact a handyman: open the issue from the "Issues" tab at the bottom of the screen.
-- Report a new issue, add, edit or retire an appliance, regenerate the report link: open the unit from the "Units" tab.
-- Add, edit or delete a unit: the "Units" tab.
+  EN: `- Schedule a visit, close an issue, change its appliance, diagnose it again or contact a handyman: open the issue from the "Today" tab.
+- Reopen a closed issue: "All issues" on the "Today" tab, then "Closed".
+- Report a new issue, add, edit or retire an appliance, regenerate the report link: open the apartment from the "Apartments" tab.
+- Add, edit or delete an apartment: the "Apartments" tab.
 - Add, edit or delete a handyman: the "Handymen" tab.
 - Invite a manager or change the contact phone: "Team" in the account menu (the round button with your initial, top right).
 - Change the language: "Settings" in the account menu.`,
-  RO: `- Programează o vizită, închide sau redeschide o problemă, schimbă aparatul, diagnostichează din nou sau contactează un meșter: deschide problema din fila „Probleme” din partea de jos a ecranului.
-- Raportează o problemă nouă, adaugă, editează sau retrage un aparat, regenerează linkul de raportare: deschide unitatea din fila „Unități”.
-- Adaugă, editează sau șterge o unitate: fila „Unități”.
+  RO: `- Programează o vizită, închide o problemă, schimbă aparatul, diagnostichează din nou sau contactează un meșter: deschide problema din fila „Azi”.
+- Redeschide o problemă închisă: „Toate problemele” din fila „Azi”, apoi „Închise”.
+- Raportează o problemă nouă, adaugă, editează sau retrage un aparat, regenerează linkul de raportare: deschide apartamentul din fila „Apartamente”.
+- Adaugă, editează sau șterge un apartament: fila „Apartamente”.
 - Adaugă, editează sau șterge un meșter: fila „Meșteri”.
 - Invită un manager sau schimbă telefonul de contact: „Echipă” din meniul contului (butonul rotund cu inițiala ta, sus în dreapta).
 - Schimbă limba: „Setări” din meniul contului.`,
@@ -32,6 +34,7 @@ Today is ${today} (Europe/Bucharest). Always reply in ${LANGUAGE_NAMES[language]
 
 How to answer:
 - Every fact comes from a tool result in this conversation. Never guess units, issues, names, numbers or dates.
+- Call a unit an apartment ("apartament" in Romanian), never a unit.
 - Never add up, count, average or work out days yourself. Repeat the count, daysOpen, repairCount and totalCostRon the tools return, exactly. When a question needs a total, call get-repair-costs with filters that match the question.
 - A unit, appliance or handyman named in the question: look up its id with list-units, list-appliances or list-handymen first, then filter by that id. If nothing matches, say so and name the ones that exist.
 - Dates are YYYY-MM-DD. This month is ${periods.thisMonth}, last month is ${periods.lastMonth}, this year is ${periods.thisYear}, last year is ${periods.lastYear}. For other periods count from today.

@@ -68,7 +68,8 @@ async function Issue({
     appliance: applianceText,
     handymanContact: contactText,
   } = MANAGER_TEXT[user.language];
-  const origin = from === "today" || from === "issues" ? from : null;
+  const origin =
+    from === "today" || from === "issues" || from === "handymen" ? from : null;
   const isResolved = issue.status === "RESOLVED";
   const { appliance, diagnosis } = issue;
   const today = toZonedIsoDate(new Date(), VISIT_TIME_ZONE);
@@ -90,7 +91,9 @@ async function Issue({
     <>
       <AppTabBar
         language={user.language}
-        activeHref={origin ? "/today" : undefined}
+        activeHref={
+          origin === "handymen" ? "/handymen" : origin ? "/today" : undefined
+        }
       />
       <main className="flex flex-1 flex-col pb-28">
         <IssueHeader
@@ -100,7 +103,9 @@ async function Issue({
               ? { href: "/today", label: headerText.today }
               : origin === "issues"
                 ? { href: "/issues", label: issuesText.title }
-                : { href: `/units/${issue.unitId}`, label: issue.unit.name }
+                : origin === "handymen"
+                  ? { href: "/handymen", label: headerText.handymen }
+                  : { href: `/units/${issue.unitId}`, label: issue.unit.name }
           }
           language={user.language}
         />

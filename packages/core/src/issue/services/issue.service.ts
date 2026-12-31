@@ -51,7 +51,10 @@ import reportTriageService from "@turnover/core/issue/services/report-triage.ser
 import selfHelpTipsService from "@turnover/core/issue/services/self-help-tips.service";
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 import { getWarrantyStatus } from "@turnover/core/issue/utils/appliance-warranty.utils";
-import { groupIssuesForToday } from "@turnover/core/issue/utils/issue-next-step.utils";
+import {
+  findNextVisit,
+  groupIssuesForToday,
+} from "@turnover/core/issue/utils/issue-next-step.utils";
 import {
   filterIssues,
   sumRepairCosts,
@@ -311,21 +314,17 @@ class IssueService {
   }
 
   async listIssuesForToday(userId: string) {
-    const { organizationId } =
-      await organizationService.requireMembership(userId);
-    const issues =
-      await issueRepository.listOpenForTodayByOrganizationId(organizationId);
     const now = new Date();
     return groupIssuesForToday(
-      issues.map(({ handymanMessages, ...issue }) => ({
-        ...issue,
-        diagnosis: parseStoredDiagnosis(issue.diagnosis),
-        appliance: issue.appliance && {
-          ...issue.appliance,
-          warrantyStatus: getWarrantyStatus(issue.appliance.warrantyUntil, now),
-        },
-        handymanName: handymanMessages.at(0)?.handyman?.name ?? null,
-      })),
+      await listOpenIssuesWithHandyman(userId, now),
+      toZonedIsoDate(now, VISIT_TIME_ZONE),
+    );
+  }
+
+  async getNextVisit(userId: string) {
+    const now = new Date();
+    return findNextVisit(
+      await listOpenIssuesWithHandyman(userId, now),
       toZonedIsoDate(now, VISIT_TIME_ZONE),
     );
   }
@@ -601,6 +600,26 @@ const getOpenReportedIssue = async (input: ReportedIssueInput) => {
     );
   }
   return { issue, unit };
+};
+
+const listOpenIssuesWithHandyman = async (userId: string, now: Date) => {
+  const { organizationId } =
+    await organizationService.requireMembership(userId);
+  const issues =
+    await issueRepository.listOpenForTodayByOrganizationId(organizationId);
+  return issues.map(({ handymanMessages, ...issue }) => {
+    const handyman = handymanMessages.at(0)?.handyman;
+    return {
+      ...issue,
+      diagnosis: parseStoredDiagnosis(issue.diagnosis),
+      appliance: issue.appliance && {
+        ...issue.appliance,
+        warrantyStatus: getWarrantyStatus(issue.appliance.warrantyUntil, now),
+      },
+      handymanId: handyman?.id ?? null,
+      handymanName: handyman?.name ?? null,
+    };
+  });
 };
 
 const getManagedIssue = async (userId: string, issueId: string) => {

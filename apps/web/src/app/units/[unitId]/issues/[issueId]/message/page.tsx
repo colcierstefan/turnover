@@ -37,7 +37,8 @@ async function IssueMessage({
   const issuePath = `/units/${issue.unitId}/issues/${issue.id}`;
   if (issue.status === "RESOLVED") redirect(issuePath);
 
-  const origin = from === "today" || from === "issues" ? from : null;
+  const origin =
+    from === "today" || from === "issues" || from === "handymen" ? from : null;
   const trade = issue.diagnosis?.trade ?? null;
   const isVisitComing =
     getIssueNextStep(issue, toZonedIsoDate(new Date(), VISIT_TIME_ZONE)) ===
@@ -47,7 +48,9 @@ async function IssueMessage({
     <>
       <AppTabBar
         language={user.language}
-        activeHref={origin ? "/today" : undefined}
+        activeHref={
+          origin === "handymen" ? "/handymen" : origin ? "/today" : undefined
+        }
       />
       <HandymanMessageComposer
         issueId={issue.id}
