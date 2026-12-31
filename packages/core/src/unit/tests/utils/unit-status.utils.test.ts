@@ -13,6 +13,7 @@ const buildIssue = (overrides: Partial<OpenIssue> = {}): OpenIssue => ({
   status: "NEW",
   scheduledFor: null,
   scheduledTime: null,
+  diagnosis: null,
   ...overrides,
 });
 
@@ -69,6 +70,20 @@ describe("listUnitsByUrgency", () => {
     expect(getStatus([buildIssue({ applianceId: "washer" })])).toEqual({
       kind: "OPEN_ISSUE",
       applianceId: "washer",
+      problemTitle: null,
+    });
+  });
+
+  it("carries the problem title of a single open issue", () => {
+    expect(
+      getStatus([
+        buildIssue({
+          diagnosis: { problemTitle: "The washing machine won't drain" },
+        }),
+      ]),
+    ).toMatchObject({
+      kind: "OPEN_ISSUE",
+      problemTitle: "The washing machine won't drain",
     });
   });
 

@@ -10,6 +10,7 @@ import {
   ISSUE_SUMMARY_REPEAT_WINDOW_DAYS,
   MAX_REPORTS_PER_UNIT_PER_HOUR,
   REPAIR_HISTORY_TIME_ZONE,
+  VISIT_TIME_ZONE,
 } from "@turnover/core/issue/constants/issue.constants";
 import issueFollowUpRepository from "@turnover/core/issue/repositories/issue-follow-up.repository";
 import issuePhotoRepository from "@turnover/core/issue/repositories/issue-photo.repository";
@@ -49,6 +50,7 @@ import reportTriageService from "@turnover/core/issue/services/report-triage.ser
 import selfHelpTipsService from "@turnover/core/issue/services/self-help-tips.service";
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 import { getWarrantyStatus } from "@turnover/core/issue/utils/appliance-warranty.utils";
+import { groupIssuesForToday } from "@turnover/core/issue/utils/issue-next-step.utils";
 import {
   filterIssues,
   sumRepairCosts,
@@ -68,7 +70,7 @@ import notificationService from "@turnover/core/notification/services/notificati
 import organizationService from "@turnover/core/organization/services/organization.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
-import { toIsoDate } from "@turnover/core/utils/date.utils";
+import { toIsoDate, toZonedIsoDate } from "@turnover/core/utils/date.utils";
 import { getUnitStoragePrefix } from "@turnover/core/utils/storage.utils";
 
 type Issue = NonNullable<Awaited<ReturnType<typeof issueRepository.findById>>>;
@@ -250,7 +252,7 @@ class IssueService {
       selfHelpTips: selfHelpTipsOutputSchema.shape.tips
         .nullable()
         .parse(issue.selfHelpTips),
-      diagnosis: storedIssueDiagnosisSchema.nullable().parse(issue.diagnosis),
+      diagnosis: parseStoredDiagnosis(issue.diagnosis),
       appliance: issue.appliance && {
         id: issue.appliance.id,
         category: issue.appliance.category,
@@ -268,7 +270,39 @@ class IssueService {
 
   async listOpenIssuesForUser(userId: string) {
     const membership = await organizationService.requireMembership(userId);
-    return issueRepository.listOpenByOrganizationId(membership.organizationId);
+    const issues = await issueRepository.listOpenByOrganizationId(
+      membership.organizationId,
+    );
+    return issues.map((issue) => ({
+      ...issue,
+      diagnosis: parseStoredDiagnosis(issue.diagnosis),
+    }));
+  }
+
+  async listIssuesForToday(userId: string) {
+    const { organizationId } =
+      await organizationService.requireMembership(userId);
+    const issues =
+      await issueRepository.listOpenForTodayByOrganizationId(organizationId);
+    const now = new Date();
+    return groupIssuesForToday(
+      issues.map(({ handymanMessages, ...issue }) => ({
+        ...issue,
+        diagnosis: parseStoredDiagnosis(issue.diagnosis),
+        appliance: issue.appliance && {
+          ...issue.appliance,
+          warrantyStatus: getWarrantyStatus(issue.appliance.warrantyUntil, now),
+        },
+        handymanName: handymanMessages.at(0)?.handyman?.name ?? null,
+      })),
+      toZonedIsoDate(now, VISIT_TIME_ZONE),
+    );
+  }
+
+  async getLastFixedIssue(userId: string) {
+    const { organizationId } =
+      await organizationService.requireMembership(userId);
+    return issueRepository.findLastFixedByOrganizationId(organizationId);
   }
 
   async getIssueSummary(manager: Manager) {
@@ -462,6 +496,9 @@ class IssueService {
     return issueRepository.countByUnitId(unitId);
   }
 }
+
+const parseStoredDiagnosis = (diagnosis: Issue["diagnosis"]) =>
+  storedIssueDiagnosisSchema.nullable().parse(diagnosis);
 
 const submitEmergencyOverLimit = async (
   unitId: string,

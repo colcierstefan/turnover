@@ -1,8 +1,13 @@
 import type { ComponentProps } from "react";
 
-export default function TapDrawing(
-  props: Readonly<Omit<ComponentProps<"svg">, "viewBox" | "children">>,
-) {
+export default function TapDrawing({
+  isDripping = false,
+  ...props
+}: Readonly<
+  Omit<ComponentProps<"svg">, "viewBox" | "children"> & {
+    isDripping?: boolean;
+  }
+>) {
   return (
     <svg viewBox="0 0 200 196" fill="none" aria-hidden="true" {...props}>
       <path
@@ -36,6 +41,24 @@ export default function TapDrawing(
         strokeLinecap="round"
       />
       <rect x="30" y="186" width="44" height="10" rx="3" fill="#77878f" />
+      {isDripping && (
+        <>
+          <path
+            className="animate-drop"
+            d="M140 128c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z"
+            fill="#2f7fb8"
+          />
+          <ellipse
+            className="origin-center animate-ring opacity-0 [transform-box:fill-box]"
+            cx="140"
+            cy="190"
+            rx="26"
+            ry="5"
+            stroke="#2f7fb8"
+            strokeWidth="3"
+          />
+        </>
+      )}
     </svg>
   );
 }

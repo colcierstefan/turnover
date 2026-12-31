@@ -3,10 +3,16 @@ import type { ReactNode } from "react";
 export default function FoldedSection({
   title,
   note,
+  sectionName,
   children,
-}: Readonly<{ title: string; note?: string; children: ReactNode }>) {
+}: Readonly<{
+  title: string;
+  note?: string;
+  sectionName?: string;
+  children: ReactNode;
+}>) {
   return (
-    <details className="group border-t border-line">
+    <details data-section={sectionName} className="group border-t border-line">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-2 py-2 [&::-webkit-details-marker]:hidden">
         <h2 className="min-w-0 flex-1 text-base font-semibold">{title}</h2>
         {note && (

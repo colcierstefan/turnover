@@ -1,12 +1,9 @@
 import type {
-  EmergencyType,
   IssueResolution,
   ReporterRole,
 } from "@turnover/core/issue/constants/issue.constants";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
-import Card from "@/components/card";
-import StatusChip from "@/components/status-chip";
 import IssueStepList from "@/features/issue/components/issue/issue-step-list";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
@@ -22,7 +19,6 @@ export default function IssueReporterDetails({
     description: string;
     reporterRole: ReporterRole;
     reporterName: string | null;
-    emergencyType: EmergencyType | null;
     resolution: IssueResolution | null;
     createdAt: Date;
     photos: ReadonlyArray<{ id: string }>;
@@ -43,15 +39,8 @@ export default function IssueReporterDetails({
   });
 
   return (
-    <Card>
-      {issue.emergencyType && (
-        <span className="self-start">
-          <StatusChip tone="emergency">
-            {listText.emergency(listText.emergencyTypes[issue.emergencyType])}
-          </StatusChip>
-        </span>
-      )}
-      <p className="text-[15px] leading-[22px] whitespace-pre-line">
+    <>
+      <p className="text-[15px] leading-[22px] break-words whitespace-pre-line">
         {issue.description}
       </p>
       <p className="text-sm text-muted">
@@ -105,6 +94,6 @@ export default function IssueReporterDetails({
           )}
         </div>
       )}
-    </Card>
+    </>
   );
 }

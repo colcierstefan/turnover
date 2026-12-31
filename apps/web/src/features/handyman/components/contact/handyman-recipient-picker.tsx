@@ -62,7 +62,7 @@ export default function HandymanRecipientPicker({
   return (
     <fieldset disabled={isDrafting} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h3 className="text-[15px] font-semibold">{text.yourHandymenTitle}</h3>
+        <h2 className="text-[15px] font-semibold">{text.yourHandymenTitle}</h2>
         {handymen.length === 0 ? (
           <p className="text-sm text-muted">{text.noHandymen}</p>
         ) : (
@@ -71,7 +71,7 @@ export default function HandymanRecipientPicker({
               <li key={handyman.id}>
                 <button
                   type="button"
-                  className="flex min-h-11 w-full items-center gap-3 rounded-2xl bg-background p-3 text-left disabled:opacity-50"
+                  className="flex min-h-11 w-full items-center gap-3 rounded-2xl bg-surface p-3 text-left disabled:opacity-50"
                   onClick={() =>
                     onPick(
                       { kind: "HANDYMAN", handymanId: handyman.id },
@@ -82,7 +82,7 @@ export default function HandymanRecipientPicker({
                 >
                   <HandymanAvatar name={handyman.name} />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-base leading-[22px] font-semibold">
+                    <span className="text-base leading-[22px] font-semibold break-words">
                       {handyman.name}
                     </span>
                     <span className="text-sm text-muted">
@@ -105,7 +105,7 @@ export default function HandymanRecipientPicker({
         )}
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="text-[15px] font-semibold">{text.someoneElseTitle}</h3>
+        <h2 className="text-[15px] font-semibold">{text.someoneElseTitle}</h2>
         <Input
           label={text.phoneLabel}
           type="tel"

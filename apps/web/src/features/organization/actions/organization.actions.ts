@@ -41,7 +41,7 @@ export async function createOrganization(
     }
     throw error;
   }
-  redirect("/units");
+  redirect("/today");
 }
 
 export async function updateContactPhone(
@@ -119,5 +119,5 @@ export async function acceptInvitation(
     }
     throw error;
   }
-  redirect("/units");
+  redirect("/today");
 }

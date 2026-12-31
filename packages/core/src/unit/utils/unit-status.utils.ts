@@ -11,12 +11,17 @@ type OpenIssue = Readonly<{
   status: IssueStatus;
   scheduledFor: Date | null;
   scheduledTime: string | null;
+  diagnosis: Readonly<{ problemTitle: string | null }> | null;
 }>;
 
 export type UnitStatus =
   | Readonly<{ kind: "EMERGENCY"; emergencyType: EmergencyType }>
   | Readonly<{ kind: "VISIT_PASSED"; applianceId: string | null }>
-  | Readonly<{ kind: "OPEN_ISSUE"; applianceId: string | null }>
+  | Readonly<{
+      kind: "OPEN_ISSUE";
+      applianceId: string | null;
+      problemTitle: string | null;
+    }>
   | Readonly<{ kind: "OPEN_ISSUES"; count: number }>
   | Readonly<{
       kind: "VISIT_COMING";
@@ -77,7 +82,11 @@ const getUnitStatus = (
 
   if (issues.length > visits.length) {
     return issues.length === 1
-      ? { kind: "OPEN_ISSUE", applianceId: issues[0].applianceId }
+      ? {
+          kind: "OPEN_ISSUE",
+          applianceId: issues[0].applianceId,
+          problemTitle: issues[0].diagnosis?.problemTitle ?? null,
+        }
       : { kind: "OPEN_ISSUES", count: issues.length };
   }
 

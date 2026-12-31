@@ -43,9 +43,9 @@ export default function HandymanSaveRecipientForm({
   return (
     <Form
       action={formAction}
-      className="flex flex-col gap-4 rounded-2xl bg-background p-4 [--color-field:var(--color-surface)]"
+      className="flex flex-col gap-4 rounded-[20px] bg-surface p-4 [--color-field:var(--color-background)]"
     >
-      <h3 className="text-base font-semibold">{text.saveAsHandymanTitle}</h3>
+      <h2 className="text-base font-semibold">{text.saveAsHandymanTitle}</h2>
       <input type="hidden" name="handymanMessageId" value={handymanMessageId} />
       <HandymanFields
         handyman={{

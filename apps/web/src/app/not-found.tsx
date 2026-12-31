@@ -31,7 +31,7 @@ async function NotFoundMessage() {
         <h1 className="text-headline text-balance">{text.title}</h1>
         <p className="text-[17px] leading-relaxed text-muted">{text.body}</p>
       </div>
-      <Link href="/issues" className={BUTTON_CLASSES.primary}>
+      <Link href="/today" className={BUTTON_CLASSES.primary}>
         {text.action}
       </Link>
     </>

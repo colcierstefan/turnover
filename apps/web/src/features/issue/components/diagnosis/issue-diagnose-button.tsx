@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ComponentProps } from "react";
 
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
@@ -11,10 +11,12 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 export default function IssueDiagnoseButton({
   issueId,
   isDiagnosed,
+  variant,
   language,
 }: Readonly<{
   issueId: string;
   isDiagnosed: boolean;
+  variant: ComponentProps<typeof Button>["variant"];
   language: UserLanguage;
 }>) {
   const text = MANAGER_TEXT[language].issue;
@@ -28,7 +30,7 @@ export default function IssueDiagnoseButton({
       )}
       <Button
         type="button"
-        variant={isDiagnosed ? "secondary" : "primary"}
+        variant={variant}
         disabled={isPending}
         onClick={() =>
           startTransition(async () => {

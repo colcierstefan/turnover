@@ -62,6 +62,16 @@ export const issueDiagnosisResultSchema = z.object({
     .describe(
       "The most likely cause in one or two short sentences, in the requested language.",
     ),
+  likelyCauseTitle: z
+    .string()
+    .describe(
+      'likelyCause as a headline of at most 7 words, in the requested language, such as "Blocked pump filter". Reuse the words of likelyCause and add nothing. When likelyCause says "or", so does the title: "Door seal worn or dirty". When likelyCause does not know the cause, the title says that. The app shows it after the words "Most likely", so do not write "probably" yourself. No full stop at the end.',
+    ),
+  problemTitle: z
+    .string()
+    .describe(
+      'What is wrong, as one plain sentence of at most 7 words in the requested language, such as "The washing machine won\'t drain". Use the reporter\'s own words where you can. Only what the reporter said or the photos show: never the cause, and nothing they did not mention. Name the appliance or thing by its everyday name, without brand or model. When the reporter did not say what is broken, call it "something" ("ceva" in Romanian), not an appliance or equipment: "Something in the bathroom is broken". No full stop at the end.',
+    ),
   nextSteps: z
     .array(z.string())
     .min(1)
@@ -91,9 +101,14 @@ export const issueDiagnosisResultSchema = z.object({
 });
 export type IssueDiagnosisResult = z.infer<typeof issueDiagnosisResultSchema>;
 
-export const storedIssueDiagnosisSchema = issueDiagnosisResultSchema.omit({
-  category: true,
-});
+const storedTitleSchema = z.string().nullable().default(null);
+
+export const storedIssueDiagnosisSchema = issueDiagnosisResultSchema
+  .omit({ category: true })
+  .extend({
+    problemTitle: storedTitleSchema,
+    likelyCauseTitle: storedTitleSchema,
+  });
 export type StoredIssueDiagnosis = z.infer<typeof storedIssueDiagnosisSchema>;
 
 export const buildIssueDiagnosisOutputSchema = (

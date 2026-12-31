@@ -2,11 +2,14 @@ import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
 
 import {
   loadPriceEvalCases,
+  loadTitleEvalCases,
   toDiagnosisAppliances,
 } from "@turnover/core/issue/evals/issue-diagnosis.dataset";
 import {
   scoreDiagnosisFields,
   scorePrices,
+  scoreTitleForm,
+  scoreTitles,
   summarizePriceScores,
   type PriceScore,
 } from "@turnover/core/issue/evals/issue-diagnosis.evaluators";
@@ -35,7 +38,10 @@ const args = parseEvalArgs(process.argv);
 const reportCases = selectEvalCases(await loadIssueReportEvalCases(), args);
 const priceCases = selectEvalCases(await loadPriceEvalCases(), args);
 
+const titleCases = selectEvalCases(await loadTitleEvalCases(), args);
+
 const fieldScores = [];
+const titleScores = [];
 const priceScores: PriceScore[] = [];
 let callCount = 0;
 try {
@@ -54,7 +60,10 @@ try {
       fieldScores.push({ parsed: false });
       continue;
     }
-    const score = scoreDiagnosisFields(evalCase, actual, appliances);
+    const score = {
+      ...scoreDiagnosisFields(evalCase, actual, appliances),
+      ...scoreTitleForm(actual),
+    };
     fieldScores.push({ parsed: true, ...score });
     logger.info(
       {
@@ -65,6 +74,8 @@ try {
         )?.category,
         category: actual.category,
         trade: actual.trade,
+        problemTitle: actual.problemTitle,
+        likelyCauseTitle: actual.likelyCauseTitle,
       },
       Object.values(score).every(Boolean) ? "ok" : "miss",
     );
@@ -88,6 +99,35 @@ try {
       );
     }
   }
+
+  for (const evalCase of titleCases) {
+    const actual = await diagnose(evalCase.id, toDiagnosisAppliances(), {
+      description: evalCase.description,
+      reporterRole: evalCase.role,
+      emergencyType: evalCase.emergencyType,
+      followUps: evalCase.followUps,
+      language: evalCase.language,
+    });
+    if (!actual) {
+      titleScores.push({ parsed: false });
+      continue;
+    }
+    const { score, judgement } = await scoreTitles(evalCase, actual);
+    titleScores.push({ parsed: true, ...score });
+    logger.info(
+      {
+        id: evalCase.id,
+        problemTitle: actual.problemTitle,
+        likelyCauseTitle: actual.likelyCauseTitle,
+        likelyCause: actual.likelyCause,
+        judgement,
+        missed: Object.entries(score).flatMap(([field, isCorrect]) =>
+          isCorrect ? [] : [field],
+        ),
+      },
+      Object.values(score).every(Boolean) ? "title ok" : "title miss",
+    );
+  }
 } finally {
   await langfuseSpanProcessor.forceFlush();
 }
@@ -110,6 +150,10 @@ logger.info(
     ),
   },
   "issue-diagnosis price results",
+);
+logger.info(
+  { cases: titleScores.length, accuracy: summarizeFieldScores(titleScores) },
+  "issue-diagnosis title results",
 );
 logger.info(
   { diagnosis: await fetchModelCallUsage(CALL_NAME, startedAt, callCount) },
