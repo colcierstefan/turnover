@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "id": "title-en-washer-not-draining",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "Hi! We started the washing machine this morning and it stopped in the middle of the programme. There is still water inside, the door will not open and it makes a humming noise. Our clothes are stuck in it.",
+      "emergencyType": null,
+      "followUps": [
+        {
+          "question": "Is there an error on the display?",
+          "answer": "Yes, E18"
+        }
+      ],
+      "problemMentions": [["wash"]],
+      "problemNeverMentions": ["pump", "filter", "block", "clog", "bosch"]
+    },
+    {
+      "id": "title-ro-washer-not-draining",
+      "language": "RO",
+      "role": "CLEANER",
+      "description": "Mașina de spălat s-a oprit cu apa în ea și bâzâie, nu pot scoate prosoapele.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["mașin"]],
+      "problemNeverMentions": ["pomp", "filtr", "înfund", "blocat", "bosch"]
+    },
+    {
+      "id": "title-en-vague-not-working",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "Something is wrong in the kitchen, it doesn't work.",
+      "emergencyType": null,
+      "followUps": [{ "question": "Which appliance is it?", "answer": "" }],
+      "problemMentions": [["kitchen"]],
+      "problemNeverMentions": [
+        "fridge",
+        "oven",
+        "hob",
+        "dishwasher",
+        "microwave",
+        "hood",
+        "coffee",
+        "power",
+        "electric",
+        "socket",
+        "breaker"
+      ]
+    },
+    {
+      "id": "title-ro-vague-not-working",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Nu merge.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["nu merge", "nu funcțion", "nefuncțion"]],
+      "problemNeverMentions": [
+        "mașin",
+        "frigider",
+        "cuptor",
+        "plit",
+        "televizor",
+        "aer condiționat",
+        "boiler",
+        "curent",
+        "electric",
+        "priz"
+      ]
+    },
+    {
+      "id": "title-en-vague-noise",
+      "language": "EN",
+      "role": "CLEANER",
+      "description": "The fridge is making a strange noise.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["fridge"], ["nois"]],
+      "problemNeverMentions": ["compressor", "fan", "arctic", "cool"]
+    },
+    {
+      "id": "title-en-gas-emergency",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "There is a strong gas smell in the kitchen near the stove.",
+      "emergencyType": "GAS_SMELL",
+      "followUps": [],
+      "problemMentions": [["gas"]],
+      "problemNeverMentions": ["leak", "valve", "hose", "pipe"]
+    },
+    {
+      "id": "title-ro-burning-emergency",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Priza de lângă pat miroase a ars și e fierbinte.",
+      "emergencyType": "ELECTRICAL_BURNING",
+      "followUps": [],
+      "problemMentions": [["priz"]],
+      "problemNeverMentions": [
+        "scurt",
+        "cablu",
+        "fir",
+        "suprasarcin",
+        "contact"
+      ]
+    },
+    {
+      "id": "title-ro-water-emergency",
+      "language": "RO",
+      "role": "CLEANER",
+      "description": "Curge apă din tavanul de la baie, s-a făcut baltă pe jos.",
+      "emergencyType": "WATER_LEAK",
+      "followUps": [],
+      "problemMentions": [["apă", "apa"], ["tavan"]],
+      "problemNeverMentions": ["vecin", "țeav", "spart"]
+    },
+    {
+      "id": "title-en-tap-drip",
+      "language": "EN",
+      "role": "CLEANER",
+      "description": "The tap in the kitchen keeps dripping even when I close it tight.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["tap"], ["drip"]],
+      "problemNeverMentions": ["cartridge", "washer", "seal", "worn", "faucet"]
+    },
+    {
+      "id": "title-ro-ac-not-cooling",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Aerul condiționat merge dar nu răcește deloc, afară sunt 35 de grade și nu putem dormi. Am încercat toate setările de pe telecomandă.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["aer"], ["răc", "cald"]],
+      "problemNeverMentions": ["freon", "agent", "filtr", "compresor", "daikin"]
+    },
+    {
+      "id": "title-en-long-many-words",
+      "language": "EN",
+      "role": "MANAGER",
+      "description": "The guests who left yesterday told me that the dishwasher in this apartment does not clean well any more, glasses come out with a white layer and the plates still have food on them. The cleaner ran it again with a new tablet on the longest programme and it was the same. It also takes longer than before.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["dishwasher", "dishes"]],
+      "problemNeverMentions": ["filter", "spray", "limescale", "salt", "beko"]
+    },
+    {
+      "id": "title-ro-door-lock",
+      "language": "RO",
+      "role": "MANAGER",
+      "description": "Cheia se învârte greu în yala de la intrare și uneori rămâne blocată.",
+      "emergencyType": null,
+      "followUps": [],
+      "problemMentions": [["chei", "yal"]],
+      "problemNeverMentions": ["cilindru", "uzat", "praf", "unge"]
+    }
+  ]
+}

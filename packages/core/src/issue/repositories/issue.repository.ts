@@ -69,6 +69,54 @@ class IssueRepository {
     });
   }
 
+  listOpenForTodayByOrganizationId(
+    organizationId: string,
+    db: Prisma.TransactionClient = prisma,
+  ) {
+    return db.issue.findMany({
+      where: { unit: { organizationId }, status: { not: "RESOLVED" } },
+      select: {
+        id: true,
+        unitId: true,
+        description: true,
+        status: true,
+        category: true,
+        diagnosis: true,
+        emergencyType: true,
+        scheduledFor: true,
+        scheduledTime: true,
+        unit: { select: { name: true } },
+        appliance: { select: { category: true, warrantyUntil: true } },
+        handymanMessages: {
+          where: { handymanId: { not: null } },
+          select: { handyman: { select: { name: true } } },
+          orderBy: { openedInWhatsAppAt: "desc" },
+          take: 1,
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+  }
+
+  findLastFixedByOrganizationId(
+    organizationId: string,
+    db: Prisma.TransactionClient = prisma,
+  ) {
+    return db.issue.findFirst({
+      where: {
+        unit: { organizationId },
+        status: "RESOLVED",
+        resolution: { not: "NOT_NEEDED" },
+      },
+      select: {
+        description: true,
+        diagnosis: true,
+        unit: { select: { name: true } },
+      },
+      orderBy: { resolvedAt: "desc" },
+    });
+  }
+
   listOpenForSummaryByOrganizationId(
     organizationId: string,
     db: Prisma.TransactionClient = prisma,

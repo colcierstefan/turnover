@@ -27,22 +27,36 @@ export default function HandymanSharePhotosButton({
   if (!canShare || photoUrls.length === 0) return null;
 
   return (
-    <Button
-      type="button"
-      variant="secondary"
-      onClick={async () => {
-        if (!files.current) return;
-        try {
-          await navigator.share({ files: await files.current });
-        } catch (error) {
-          if (!(error instanceof DOMException && error.name === "AbortError")) {
-            throw error;
+    <div className="flex flex-wrap items-center gap-2">
+      {photoUrls.map((url) => (
+        // eslint-disable-next-line @next/next/no-img-element -- private file streamed by our own route
+        <img
+          key={url}
+          src={url}
+          alt=""
+          className="size-13 rounded-xl bg-line object-cover"
+        />
+      ))}
+      <Button
+        type="button"
+        variant="secondary"
+        className="flex-1"
+        onClick={async () => {
+          if (!files.current) return;
+          try {
+            await navigator.share({ files: await files.current });
+          } catch (error) {
+            if (!(
+              error instanceof DOMException && error.name === "AbortError"
+            )) {
+              throw error;
+            }
           }
-        }
-      }}
-    >
-      {text.sharePhotos}
-    </Button>
+        }}
+      >
+        {text.sharePhotos}
+      </Button>
+    </div>
   );
 }
 

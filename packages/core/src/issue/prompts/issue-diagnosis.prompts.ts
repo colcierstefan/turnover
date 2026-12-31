@@ -32,6 +32,7 @@ Today is ${input.today}.
 Diagnose the problem:
 - applianceId: the appliance above the issue is about, or null when it is about none of them (plumbing, electrics, doors, furniture, or an appliance that is not listed). Match by what the appliance is and does, not by where it stands: a socket, wire or pipe next to an appliance is not that appliance. A gas smell comes from something that burns gas: match it only to a hob, or to an oven or water heater whose brand and model you know run on gas. A cooker or stove ("aragaz") that is not listed is not the listed oven; then applianceId is null.
 - category, likelyCause and trade as the schema describes. Choose the most likely cause; do not list every possibility.
+- problemTitle and likelyCauseTitle: two headlines the manager reads at a glance, as the schema describes.
 - nextSteps: what the manager does next. When the appliance is under warranty, the first step is to ask the seller or the brand's authorised service for a warranty repair instead of paying a handyman. When the warranty ended or is unknown, do not mention it. For an emergency, the first step is making the apartment safe.
 
 Estimate the costs as a Romanian customer would pay them today, in RON including VAT:
@@ -41,7 +42,7 @@ Estimate the costs as a Romanian customer would pay them today, in RON including
 - Every range is realistic and narrow: the maximum is at most about one and a half times the minimum.
 - Estimate the costs as if paid even when the appliance is under warranty.
 
-Write likelyCause and nextSteps in ${READER_LANGUAGE_INSTRUCTIONS[input.language]}. Do not name shops or give links.`;
+Write likelyCause, problemTitle, likelyCauseTitle and nextSteps in ${READER_LANGUAGE_INSTRUCTIONS[input.language]}. Do not name shops or give links.`;
 
 const formatFollowUps = (followUps: IssueDiagnosisInput["followUps"]) =>
   followUps.length === 0

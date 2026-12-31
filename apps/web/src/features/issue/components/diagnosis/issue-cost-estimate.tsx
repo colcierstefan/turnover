@@ -29,33 +29,9 @@ export default function IssueCostEstimate({
       colorClass: "bg-lamp",
     },
   ].flatMap(({ range, ...row }) => (range ? [{ ...row, range }] : []));
-  const repairTotal =
-    repairRows.length > 0
-      ? {
-          minRon: repairRows.reduce(
-            (total, { range }) => total + range.minRon,
-            0,
-          ),
-          maxRon: repairRows.reduce(
-            (total, { range }) => total + range.maxRon,
-            0,
-          ),
-        }
-      : null;
-
-  if (!repairTotal && !newApplianceCostRon) return null;
-
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] bg-surface p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 className="text-[15px] font-semibold">{text.estimateTitle}</h2>
-        {repairTotal && (
-          <p className="text-[28px] leading-8 font-semibold tracking-[-0.03em] tabular-nums">
-            {formatRange(repairTotal)}
-          </p>
-        )}
-      </div>
-      {repairTotal && (
+    <>
+      {repairRows.length > 0 && (
         <>
           <div
             aria-hidden="true"
@@ -85,7 +61,7 @@ export default function IssueCostEstimate({
       )}
       {newApplianceCostRon && (
         <dl
-          className={`flex justify-between gap-4 text-sm text-muted tabular-nums ${repairTotal ? "border-t border-line pt-2.5" : ""}`}
+          className={`flex justify-between gap-4 text-sm text-muted tabular-nums ${repairRows.length > 0 ? "border-t border-line pt-2.5" : ""}`}
         >
           <dt>{text.newApplianceCost}</dt>
           <dd className="text-right font-semibold text-foreground">
@@ -94,6 +70,6 @@ export default function IssueCostEstimate({
         </dl>
       )}
       <p className="text-[13px] text-muted">{text.estimateIntro}</p>
-    </section>
+    </>
   );
 }

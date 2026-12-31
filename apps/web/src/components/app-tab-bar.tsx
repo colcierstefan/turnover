@@ -10,7 +10,7 @@ import AppTabIcon from "@/components/app-tab-icon";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TABS = [
-  { href: "/issues", textKey: "issues", icon: "lamp" },
+  { href: "/today", textKey: "today", icon: "lamp" },
   { href: "/units", textKey: "units", icon: "building" },
   { href: "/handymen", textKey: "handymen", icon: "toolbox" },
   { href: "/chat", textKey: "chat", icon: "speech-bubble" },

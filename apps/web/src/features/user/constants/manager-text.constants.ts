@@ -64,8 +64,8 @@ type ManagerText = {
   formInvalid: string;
   userErrors: Record<UserErrorReason, string>;
   header: {
+    today: string;
     units: string;
-    issues: string;
     chat: string;
     team: string;
     handymen: string;
@@ -139,6 +139,42 @@ type ManagerText = {
     accept: string;
     logOutForOtherAccount: string;
   };
+  today: {
+    needsManager: (count: number) => string;
+    nothingNeedsManager: string;
+    allQuiet: (unitCount: number) => string;
+    lastFixed: (problem: string, unitName: string) => string;
+    arrangedTitle: string;
+    mostLikely: (cause: string) => string;
+    handymanMessaged: (handymanName: string | null) => string;
+  };
+  nextStep: {
+    openIssue: string;
+    seeWarrantySteps: string;
+    seeSteps: string;
+    messageHandyman: string;
+    setVisit: string;
+    wasItFixed: string;
+    fixed: string;
+    notFixed: string;
+  };
+  visit: {
+    yesterday: string;
+    today: string;
+    tomorrow: string;
+    onWeekday: (weekday: string) => string;
+    onDate: (date: string) => string;
+    coming: (
+      handymanName: string | null,
+      day: string,
+      time: string | null,
+    ) => string;
+    wasDue: (
+      handymanName: string | null,
+      day: string,
+      time: string | null,
+    ) => string;
+  };
   units: {
     title: string;
     addUnitTitle: string;
@@ -198,7 +234,18 @@ type ManagerText = {
     summaryLoading: string;
   };
   issue: {
-    title: string;
+    mostLikely: string;
+    progressLabel: string;
+    progressReported: string;
+    progressDiagnosed: string;
+    progressRepair: string;
+    progressFixed: string;
+    estimatedRepair: string;
+    similarNew: (range: string) => string;
+    stepsTitle: string;
+    stepCount: (count: number) => string;
+    reportTitle: string;
+    photoCount: (count: number) => string;
     photosTitle: string;
     photoAlt: (index: number) => string;
     followUpsTitle: string;
@@ -227,10 +274,10 @@ type ManagerText = {
     costRange: (minRon: string, maxRon: string) => string;
   };
   repair: {
-    title: string;
     historyTitle: string;
     historyEmpty: string;
-    scheduleTitle: string;
+    visitTitle: string;
+    visitNotSet: string;
     visitDateLabel: string;
     visitTimeLabel: string;
     saveVisit: string;
@@ -284,11 +331,12 @@ type ManagerText = {
     chooseChatInWhatsApp: string;
     drafting: string;
     draftFailed: string;
+    messageTitle: (recipient: string | null) => string;
     messageToChosenChat: string;
     messageRoLabel: string;
     messageEnLabel: string;
     messageEnReadOnlyLabel: string;
-    romanianPreviewLabel: string;
+    romanianPreviewLabel: (recipientName: string | null) => string;
     updateRomanian: string;
     updatingRomanian: string;
     romanianOutdated: string;
@@ -447,8 +495,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "A handyman with this phone number is already saved.",
     },
     header: {
+      today: "Today",
       units: "Apartments",
-      issues: "Issues",
       chat: "Chat",
       team: "Team",
       handymen: "Handymen",
@@ -465,7 +513,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     notFound: {
       title: "Page not found",
       body: "This page does not exist or was deleted, or the link is not for your team.",
-      action: "Go to Issues",
+      action: "Go to Today",
     },
     pageError: {
       title: "Something went wrong",
@@ -571,6 +619,43 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       accept: "Accept invitation",
       logOutForOtherAccount: "Log out to use a different account",
     },
+    today: {
+      needsManager: (count) =>
+        count === 1
+          ? "One thing needs you"
+          : `${ENGLISH_NUMBERS[count] ?? count} things need you`,
+      nothingNeedsManager: "Nothing needs you now",
+      allQuiet: (unitCount) =>
+        unitCount === 1
+          ? "All quiet in your apartment"
+          : `All quiet in your ${ENGLISH_NUMBERS[unitCount]?.toLowerCase() ?? unitCount} apartments`,
+      lastFixed: (problem, unitName) => `Last fixed in ${unitName}: ${problem}`,
+      arrangedTitle: "Already arranged",
+      mostLikely: (cause) => `Most likely: ${cause}`,
+      handymanMessaged: (handymanName) =>
+        `${handymanName ?? "A handyman"} was messaged`,
+    },
+    nextStep: {
+      openIssue: "Open the issue",
+      seeWarrantySteps: "See the warranty steps",
+      seeSteps: "See the steps",
+      messageHandyman: "Message a handyman",
+      setVisit: "Set the visit",
+      wasItFixed: "Was it fixed?",
+      fixed: "Yes, close it",
+      notFixed: "No, set a new visit",
+    },
+    visit: {
+      yesterday: "yesterday",
+      today: "today",
+      tomorrow: "tomorrow",
+      onWeekday: (weekday) => `on ${weekday}`,
+      onDate: (date) => `on ${date}`,
+      coming: (handymanName, day, time) =>
+        `${handymanName ? `${handymanName} comes` : "Visit"} ${day}${time ? ` at ${time}` : ""}`,
+      wasDue: (handymanName, day, time) =>
+        `${handymanName ? `${handymanName} was due` : "The visit was due"} ${day}${time ? ` at ${time}` : ""}`,
+    },
     units: {
       title: "Apartments",
       addUnitTitle: "Add an apartment",
@@ -624,7 +709,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "The current link and QR code will stop working at once. Continue?",
     },
     issues: {
-      title: "Issues",
+      title: "All issues",
       empty: "No open issues.",
       unitFilter: (unitName) => `Open issues in ${unitName}`,
       showAllUnits: "Show all apartments",
@@ -654,7 +739,18 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       summaryLoading: "Preparing the summary…",
     },
     issue: {
-      title: "Issue",
+      mostLikely: "Most likely",
+      progressLabel: "Progress",
+      progressReported: "Reported",
+      progressDiagnosed: "Diagnosed",
+      progressRepair: "Repair",
+      progressFixed: "Fixed",
+      estimatedRepair: "Estimated repair.",
+      similarNew: (range) => `A similar new appliance costs ${range}.`,
+      stepsTitle: "What to do",
+      stepCount: (count) => countEnglish(count, "step"),
+      reportTitle: "Report, photos and answers",
+      photoCount: (count) => countEnglish(count, "photo"),
       photosTitle: "Photos",
       photoAlt: (index) => `Photo ${index}`,
       followUpsTitle: "Follow-up questions",
@@ -700,10 +796,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       costRange: (minRon, maxRon) => `${minRon} to ${maxRon} RON`,
     },
     repair: {
-      title: "Visit and closing",
       historyTitle: "Repair history",
       historyEmpty: "No closed issues yet.",
-      scheduleTitle: "Visit scheduled",
+      visitTitle: "Visit",
+      visitNotSet: "Not set",
       visitDateLabel: "Day of the visit",
       visitTimeLabel: "Time (optional)",
       saveVisit: "Save visit",
@@ -768,11 +864,16 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Choose the chat in WhatsApp",
       drafting: "Writing the message…",
       draftFailed: "Could not write the message. Try again.",
+      messageTitle: (recipient) =>
+        recipient ? `Your message to ${recipient}` : "Your message",
       messageToChosenChat: "Message for a chat you choose in WhatsApp",
       messageRoLabel: "Message (Romanian)",
-      messageEnLabel: "Message (English, edit here)",
+      messageEnLabel: "Write in English",
       messageEnReadOnlyLabel: "Your message in English",
-      romanianPreviewLabel: "Romanian text that will be sent",
+      romanianPreviewLabel: (recipientName) =>
+        recipientName
+          ? `${recipientName} gets it in Romanian`
+          : "Sent in Romanian",
       updateRomanian: "Update Romanian text",
       updatingRomanian: "Updating…",
       romanianOutdated:
@@ -970,8 +1071,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "Un meșter cu acest număr de telefon este deja salvat.",
     },
     header: {
+      today: "Azi",
       units: "Apartamente",
-      issues: "Probleme",
       chat: "Chat",
       team: "Echipă",
       handymen: "Meșteri",
@@ -988,7 +1089,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     notFound: {
       title: "Pagina nu a fost găsită",
       body: "Această pagină nu există sau a fost ștearsă, ori linkul nu este pentru echipa ta.",
-      action: "Mergi la Probleme",
+      action: "Mergi la Azi",
     },
     pageError: {
       title: "A apărut o eroare",
@@ -1097,6 +1198,46 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       accept: "Acceptă invitația",
       logOutForOtherAccount: "Deconectează-te ca să folosești alt cont",
     },
+    today: {
+      needsManager: (count) =>
+        count === 1
+          ? "Un lucru te așteaptă"
+          : `${spellRomanianCount(count, "lucruri")} te așteaptă`,
+      nothingNeedsManager: "Nimic nu te așteaptă acum",
+      allQuiet: (unitCount) =>
+        unitCount === 1
+          ? "Totul e în regulă în apartamentul tău"
+          : `Totul e în regulă în cele ${spellRomanianCount(unitCount, "apartamente").toLowerCase()}`,
+      lastFixed: (problem, unitName) =>
+        `Ultima problemă rezolvată în ${unitName}: ${problem}`,
+      arrangedTitle: "Deja stabilite",
+      mostLikely: (cause) => `Cel mai probabil: ${cause}`,
+      handymanMessaged: (handymanName) =>
+        handymanName
+          ? `I-ai scris lui ${handymanName}`
+          : "Ai scris unui meșter",
+    },
+    nextStep: {
+      openIssue: "Deschide problema",
+      seeWarrantySteps: "Vezi pașii pentru garanție",
+      seeSteps: "Vezi pașii",
+      messageHandyman: "Scrie unui meșter",
+      setVisit: "Stabilește vizita",
+      wasItFixed: "S-a rezolvat?",
+      fixed: "Da, închide problema",
+      notFixed: "Nu, stabilește altă vizită",
+    },
+    visit: {
+      yesterday: "ieri",
+      today: "azi",
+      tomorrow: "mâine",
+      onWeekday: (weekday) => weekday,
+      onDate: (date) => `pe ${date}`,
+      coming: (handymanName, day, time) =>
+        `${handymanName ? `${handymanName} vine` : "Vizită"} ${day}${time ? `, la ora ${time}` : ""}`,
+      wasDue: (handymanName, day, time) =>
+        `${handymanName ? `${handymanName} trebuia să vină` : "Vizita era programată"} ${day}${time ? `, la ora ${time}` : ""}`,
+    },
     units: {
       title: "Apartamente",
       addUnitTitle: "Adaugă un apartament",
@@ -1153,7 +1294,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "Linkul și codul QR actuale nu vor mai funcționa imediat. Continui?",
     },
     issues: {
-      title: "Probleme",
+      title: "Toate problemele",
       empty: "Nicio problemă deschisă.",
       unitFilter: (unitName) => `Probleme deschise în ${unitName}`,
       showAllUnits: "Arată toate apartamentele",
@@ -1187,7 +1328,18 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       summaryLoading: "Se pregătește rezumatul…",
     },
     issue: {
-      title: "Problemă",
+      mostLikely: "Cel mai probabil",
+      progressLabel: "Progres",
+      progressReported: "Raportată",
+      progressDiagnosed: "Diagnosticată",
+      progressRepair: "Reparație",
+      progressFixed: "Rezolvată",
+      estimatedRepair: "Reparație estimată.",
+      similarNew: (range) => `Un aparat nou similar costă ${range}.`,
+      stepsTitle: "Ce ai de făcut",
+      stepCount: (count) => countRomanian(count, "un pas", "pași"),
+      reportTitle: "Raport, fotografii și răspunsuri",
+      photoCount: (count) => countRomanian(count, "o fotografie", "fotografii"),
       photosTitle: "Fotografii",
       photoAlt: (index) => `Fotografia ${index}`,
       followUpsTitle: "Întrebări suplimentare",
@@ -1234,10 +1386,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       costRange: (minRon, maxRon) => `între ${minRon} și ${maxRon} lei`,
     },
     repair: {
-      title: "Vizită și închidere",
       historyTitle: "Istoricul reparațiilor",
       historyEmpty: "Nicio problemă închisă încă.",
-      scheduleTitle: "Vizită programată",
+      visitTitle: "Vizită",
+      visitNotSet: "Nestabilită",
       visitDateLabel: "Ziua vizitei",
       visitTimeLabel: "Ora (opțional)",
       saveVisit: "Salvează vizita",
@@ -1302,11 +1454,16 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       chooseChatInWhatsApp: "Alege conversația în WhatsApp",
       drafting: "Se scrie mesajul…",
       draftFailed: "Mesajul nu a putut fi scris. Încearcă din nou.",
+      messageTitle: (recipient) =>
+        recipient ? `Mesajul tău pentru ${recipient}` : "Mesajul tău",
       messageToChosenChat: "Mesaj pentru o conversație aleasă în WhatsApp",
       messageRoLabel: "Mesaj",
       messageEnLabel: "Mesaj (engleză)",
       messageEnReadOnlyLabel: "Mesajul tău în engleză",
-      romanianPreviewLabel: "Textul în română care se trimite",
+      romanianPreviewLabel: (recipientName) =>
+        recipientName
+          ? `${recipientName} primește mesajul în română`
+          : "Se trimite în română",
       updateRomanian: "Actualizează textul în română",
       updatingRomanian: "Se actualizează…",
       romanianOutdated:
@@ -1462,6 +1619,34 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
   },
 };
 
+const ENGLISH_NUMBERS: ReadonlyArray<string> = [
+  "Zero",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+];
+
+const ROMANIAN_NUMBERS: ReadonlyArray<string> = [
+  "Zero",
+  "Un",
+  "Două",
+  "Trei",
+  "Patru",
+  "Cinci",
+  "Șase",
+  "Șapte",
+  "Opt",
+  "Nouă",
+  "Zece",
+];
+
 const countEnglish = (count: number, noun: string) =>
   `${count} ${noun}${count === 1 ? "" : "s"}`;
 
@@ -1472,3 +1657,8 @@ const countRomanian = (count: number, one: string, plural: string) => {
   const takesDe = count !== 0 && (lastTwoDigits === 0 || lastTwoDigits >= 20);
   return `${count} ${takesDe ? "de " : ""}${plural}`;
 };
+
+const spellRomanianCount = (count: number, plural: string) =>
+  ROMANIAN_NUMBERS[count]
+    ? `${ROMANIAN_NUMBERS[count]} ${plural}`
+    : countRomanian(count, "", plural);

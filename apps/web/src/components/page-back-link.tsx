@@ -1,17 +1,27 @@
 import Link from "next/link";
 
+const ICON_CLASSES = {
+  light: "bg-accent-tint",
+  accent: "bg-accent-raised",
+  emergency: "bg-emergency-raised",
+};
+
 export default function PageBackLink({
   href,
   label,
-  isOnAccent = false,
-}: Readonly<{ href: string; label: string; isOnAccent?: boolean }>) {
+  tone = "light",
+}: Readonly<{
+  href: string;
+  label: string;
+  tone?: keyof typeof ICON_CLASSES;
+}>) {
   return (
     <Link
       href={href}
       className="flex min-h-11 min-w-0 items-center gap-3 text-base font-semibold"
     >
       <span
-        className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${isOnAccent ? "bg-accent-raised" : "bg-accent-tint"}`}
+        className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${ICON_CLASSES[tone]}`}
       >
         <svg
           width="22"

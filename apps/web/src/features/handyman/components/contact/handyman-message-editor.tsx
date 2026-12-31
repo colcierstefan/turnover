@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 
 import type { ReachedAiLimit } from "@turnover/core/ai-usage/types/ai-usage.types";
 import type { HandymanMessageRecipient } from "@turnover/core/handyman/schemas/handyman.schema";
@@ -15,11 +15,10 @@ import {
   recordHandymanMessage,
   translateHandymanMessage,
 } from "@/features/handyman/actions/handyman.actions";
-import HandymanAvatar from "@/features/handyman/components/handyman/handyman-avatar";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TEXTAREA_CLASSES =
-  "rounded-2xl bg-field px-4 py-3 text-base leading-[22px] read-only:text-muted";
+  "field-sizing-content min-h-30 rounded-2xl bg-field px-4 py-3 text-base leading-[22px] read-only:text-muted";
 
 const LABEL_CLASSES = "text-[15px] font-semibold";
 
@@ -29,6 +28,7 @@ export default function HandymanMessageEditor({
   language,
   onSent,
   onChangeRecipient,
+  children,
 }: Readonly<{
   issueId: string;
   draft: Readonly<{
@@ -44,6 +44,7 @@ export default function HandymanMessageEditor({
     message: Readonly<{ id: string; handymanId: string | null }>,
   ) => void;
   onChangeRecipient: () => void;
+  children: ReactNode;
 }>) {
   const text = MANAGER_TEXT[language].handymanContact;
   const [textRo, setTextRo] = useState(draft.textRo);
@@ -53,6 +54,10 @@ export default function HandymanMessageEditor({
     useState<ReachedAiLimit | null>(null);
   const [isTranslating, startTranslating] = useTransition();
   const [isRecording, startRecording] = useTransition();
+  const recipientName =
+    draft.recipient.kind === "PHONE"
+      ? draft.recipient.name
+      : draft.recipientLabel;
   const canSend = !isRomanianOutdated && textRo.trim() !== "";
 
   const updateRomanian = () =>
@@ -81,28 +86,16 @@ export default function HandymanMessageEditor({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex items-center gap-3 rounded-2xl bg-background p-3">
-        <HandymanAvatar
-          name={
-            draft.recipient.kind === "PHONE"
-              ? draft.recipient.name
-              : draft.recipientLabel
-          }
-        />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-base leading-[22px] font-semibold">
-            {draft.recipientLabel ?? text.messageToChosenChat}
-          </span>
-          {draft.phone && draft.phone !== draft.recipientLabel && (
-            <span className="text-sm text-muted tabular-nums">
-              {formatPhoneNumber(draft.phone)}
-            </span>
-          )}
-        </span>
+      <div className="flex items-center justify-between gap-3">
+        <p className="min-w-0 text-[15px] break-words text-muted tabular-nums">
+          {draft.phone
+            ? formatPhoneNumber(draft.phone)
+            : text.messageToChosenChat}
+        </p>
         <button
           type="button"
           onClick={onChangeRecipient}
-          className="-mr-1 flex min-h-11 items-center px-1 text-[15px] font-semibold text-accent"
+          className="flex min-h-11 shrink-0 items-center px-1 text-[15px] font-semibold text-accent"
         >
           {text.change}
         </button>
@@ -119,7 +112,6 @@ export default function HandymanMessageEditor({
           <span className={LABEL_CLASSES}>{text.messageRoLabel}</span>
           <textarea
             value={textRo}
-            rows={8}
             maxLength={2000}
             onChange={(event) => setTextRo(event.target.value)}
             className={TEXTAREA_CLASSES}
@@ -135,7 +127,6 @@ export default function HandymanMessageEditor({
             </span>
             <textarea
               value={textEn}
-              rows={8}
               maxLength={2000}
               readOnly={reachedTranslationLimit !== null}
               onChange={(event) => {
@@ -156,7 +147,6 @@ export default function HandymanMessageEditor({
                 <span className={LABEL_CLASSES}>{text.messageRoLabel}</span>
                 <textarea
                   value={textRo}
-                  rows={8}
                   maxLength={2000}
                   onChange={(event) => {
                     setTextRo(event.target.value);
@@ -170,10 +160,11 @@ export default function HandymanMessageEditor({
             <>
               <div className="flex flex-col gap-1.5">
                 <span className={LABEL_CLASSES}>
-                  {text.romanianPreviewLabel}
+                  {text.romanianPreviewLabel(recipientName)}
                 </span>
                 <p
-                  className={`rounded-2xl rounded-br-[4px] bg-accent px-4 py-3 text-base leading-[22px] whitespace-pre-wrap text-white ${isRomanianOutdated ? "opacity-50" : ""}`}
+                  lang="ro"
+                  className={`rounded-2xl rounded-br-[4px] bg-accent px-4 py-3 text-base leading-[22px] break-words whitespace-pre-wrap text-white ${isRomanianOutdated ? "opacity-50" : ""}`}
                 >
                   {textRo}
                 </p>
@@ -197,6 +188,7 @@ export default function HandymanMessageEditor({
           )}
         </>
       )}
+      {children}
       <div className="flex flex-col gap-2">
         {canSend ? (
           <a
