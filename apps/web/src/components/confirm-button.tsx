@@ -48,11 +48,11 @@ export default function ConfirmButton({
         onCancel={(event) => {
           if (isPending) event.preventDefault();
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-surface p-5 text-foreground shadow-xl backdrop:bg-foreground/40"
+        className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-[20px] bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/40"
       >
-        <p className="text-[15px] leading-6">{confirmMessage}</p>
+        <p className="text-base leading-6">{confirmMessage}</p>
         {isFailed && (
-          <p role="alert" className="mt-3 text-sm text-emergency-text">
+          <p role="alert" className="mt-3 text-sm text-attention-text">
             {errorMessage}
           </p>
         )}

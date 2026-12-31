@@ -65,12 +65,12 @@ async function Appliance({
             <ApplianceCategoryIcon category={appliance.category} size="large" />
           }
         >
-          <p className="text-[13px] text-muted">
+          <p className="text-sm text-muted">
             {[appliance.brand, appliance.model].filter(Boolean).join(" ") ||
               text.appliance.noBrandOrModel}
           </p>
           {appliance.retiredAt && (
-            <p className="rounded-2xl bg-neutral-tint px-4 py-3 text-sm text-neutral-text">
+            <p className="rounded-2xl bg-neutral-tint px-4 py-3 text-[15px]">
               {text.appliance.retiredOn(dateFormat.format(appliance.retiredAt))}
             </p>
           )}
@@ -94,7 +94,7 @@ async function Appliance({
           />
         </div>
         <section className="flex flex-col gap-3">
-          <h2 className="text-[17px] font-bold">{text.repair.historyTitle}</h2>
+          <h2 className="text-title">{text.repair.historyTitle}</h2>
           <IssueRepairList
             repairs={repairHistory.repairs}
             showUnit={false}
@@ -117,7 +117,7 @@ async function Appliance({
                     href={`/units/${appliance.unitId}/documents/${document.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex min-h-11 items-center text-[15px] font-semibold text-accent-strong"
+                    className="flex min-h-11 items-center text-[15px] font-semibold text-accent"
                   >
                     {text.appliance.uploaded(
                       text.appliance.documentKinds[document.kind],

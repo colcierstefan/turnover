@@ -23,9 +23,9 @@ export default function UnitList({
         <li key={unit.id}>
           <Link
             href={`/units/${unit.id}`}
-            className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface p-3.5"
+            className="flex items-center gap-3.5 rounded-[20px] bg-surface p-3.5"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent-strong">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-tint">
               <svg
                 width="22"
                 height="22"
@@ -44,7 +44,7 @@ export default function UnitList({
               <span className="text-base leading-[22px] font-semibold">
                 {unit.name}
               </span>
-              <span className="text-[13px] break-words text-muted">
+              <span className="text-sm break-words text-muted">
                 {unit.address}
               </span>
             </span>

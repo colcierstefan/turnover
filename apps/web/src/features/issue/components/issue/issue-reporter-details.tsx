@@ -10,8 +10,7 @@ import StatusChip from "@/components/status-chip";
 import IssueStepList from "@/features/issue/components/issue/issue-step-list";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
-const SECTION_LABEL_CLASS =
-  "text-xs font-semibold tracking-wider text-muted uppercase";
+const SECTION_LABEL_CLASS = "text-[15px] font-semibold";
 
 export default function IssueReporterDetails({
   issue,
@@ -55,7 +54,7 @@ export default function IssueReporterDetails({
       <p className="text-[15px] leading-[22px] whitespace-pre-line">
         {issue.description}
       </p>
-      <p className="text-[13px] leading-[18px] text-muted">
+      <p className="text-sm text-muted">
         {[listText.reporterRoles[issue.reporterRole], issue.reporterName]
           .filter(Boolean)
           .join(", ")}{" "}
@@ -75,7 +74,7 @@ export default function IssueReporterDetails({
                 <img
                   src={`/units/${issue.unitId}/issues/${issue.id}/photos/${photo.id}`}
                   alt={text.photoAlt(index + 1)}
-                  className="aspect-square w-full rounded-xl bg-surface-muted object-cover"
+                  className="aspect-square w-full rounded-xl bg-line object-cover"
                 />
               </a>
             ))}
@@ -100,7 +99,7 @@ export default function IssueReporterDetails({
           <h3 className={SECTION_LABEL_CLASS}>{text.tipsTitle}</h3>
           <IssueStepList steps={issue.selfHelpTips} />
           {issue.resolution === "FIXED_BY_REPORTER" && (
-            <p className="text-sm font-semibold text-accent-strong">
+            <p className="text-sm font-semibold text-accent">
               {text.fixedByReporter}
             </p>
           )}

@@ -17,7 +17,7 @@ export default function ApplianceAddMethodTabs({
       <div
         role="tablist"
         aria-label={label}
-        className="flex gap-1 rounded-xl bg-surface-muted p-1"
+        className="flex gap-1 rounded-2xl bg-surface p-1"
       >
         {methods.map((method, index) => {
           const isSelected = index === selectedIndex;
@@ -30,7 +30,7 @@ export default function ApplianceAddMethodTabs({
               aria-selected={isSelected}
               aria-controls={`${id}-panel-${index}`}
               onClick={() => setSelectedIndex(index)}
-              className={`min-h-11 flex-1 rounded-[9px] px-2 text-sm font-semibold ${isSelected ? "bg-surface text-foreground shadow-sm" : "text-muted"}`}
+              className={`min-h-11 flex-1 rounded-xl px-2 text-[15px] ${isSelected ? "bg-background font-semibold shadow-sm" : "font-medium text-muted"}`}
             >
               {method.label}
             </button>

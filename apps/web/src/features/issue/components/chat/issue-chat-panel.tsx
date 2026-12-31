@@ -54,7 +54,7 @@ export default function IssueChatPanel({
         {messages.map((message) => (
           <li
             key={message.id}
-            className={`max-w-[85%] px-3.5 py-3 text-[15px] leading-[22px] ${message.role === "user" ? "self-end rounded-[18px] rounded-br-[4px] bg-accent text-white" : "self-start rounded-[18px] rounded-bl-[4px] border border-line bg-surface"}`}
+            className={`max-w-[85%] px-4 py-3 text-base ${message.role === "user" ? "self-end rounded-2xl rounded-br-[4px] bg-accent text-white" : "self-start rounded-2xl rounded-bl-[4px] bg-surface"}`}
           >
             <span className="sr-only">
               {message.role === "user" ? text.you : text.assistant}:{" "}
@@ -68,14 +68,14 @@ export default function IssueChatPanel({
         ))}
       </ol>
       {status === "submitted" && (
-        <p className="self-start rounded-[18px] rounded-bl-[4px] border border-line bg-surface px-3.5 py-3 text-[15px] leading-[22px] text-muted">
+        <p className="self-start rounded-2xl rounded-bl-[4px] bg-surface px-4 py-3 text-base text-muted">
           {text.thinking}
         </p>
       )}
       {error && !reachedLimit && !isCheckingLimit && (
-        <p className="text-sm text-emergency-text">{text.failed}</p>
+        <p className="text-sm text-attention-text">{text.failed}</p>
       )}
-      <div className="fixed inset-x-0 bottom-[calc(68px+env(safe-area-inset-bottom))] z-10 bg-background">
+      <div className="fixed inset-x-0 bottom-tab-bar z-10 bg-background">
         <div className="mx-auto flex max-w-md flex-col gap-2.5 px-4 pt-2.5 pb-3">
           {reachedLimit ? (
             <AiLimitNote
@@ -91,7 +91,7 @@ export default function IssueChatPanel({
                     <li key={example} className="shrink-0">
                       <button
                         type="button"
-                        className="flex h-11 items-center rounded-full border-[1.5px] border-line-strong bg-surface px-3.5 text-[13px] font-semibold whitespace-nowrap text-foreground-soft"
+                        className="flex h-11 items-center rounded-xl bg-accent-tint px-3.5 text-sm font-semibold whitespace-nowrap"
                         onClick={() => ask(example)}
                       >
                         {example}
@@ -116,14 +116,14 @@ export default function IssueChatPanel({
                   value={question}
                   maxLength={2000}
                   placeholder={text.messageLabel}
-                  className="h-[52px] min-w-0 flex-1 rounded-full border-[1.5px] border-line-strong bg-surface px-4 text-base text-foreground focus:border-accent focus:outline-none"
+                  className="h-13 min-w-0 flex-1 rounded-2xl bg-field px-4 text-base"
                   onChange={(event) => setQuestion(event.target.value)}
                 />
                 <button
                   type="submit"
                   aria-label={text.send}
                   disabled={isBusy || !question.trim()}
-                  className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-accent text-white disabled:opacity-50"
+                  className="flex size-13 shrink-0 items-center justify-center rounded-[14px] bg-accent text-white disabled:opacity-50"
                 >
                   <svg
                     width="22"

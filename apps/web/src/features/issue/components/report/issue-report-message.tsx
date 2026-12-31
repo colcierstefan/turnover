@@ -28,10 +28,8 @@ export default function IssueReportMessage({
           <path d="M20 6 9 17l-5-5" />
         </svg>
       </span>
-      <h2 className="text-[28px] leading-[34px] font-bold tracking-tight">
-        {title}
-      </h2>
-      <p className="text-base leading-6 text-foreground-soft">{body}</p>
+      <h2 className="text-headline text-balance">{title}</h2>
+      <p className="text-[17px] leading-relaxed text-muted">{body}</p>
       <Button variant="secondary" className="mt-3" onClick={onReportAnother}>
         {reportAnotherLabel}
       </Button>

@@ -32,31 +32,33 @@ export default function UserLanguageForm({
             lang={option.toLowerCase()}
             aria-pressed={isSelected}
             disabled={isPending}
-            className={`flex min-h-[76px] items-center gap-3.5 rounded-[18px] border-2 px-[18px] text-left disabled:opacity-50 ${isSelected ? "border-accent bg-accent-tint" : "border-line bg-surface"}`}
+            className={`flex min-h-[76px] items-center gap-3.5 rounded-[20px] px-[18px] py-3.5 text-left disabled:opacity-50 ${isSelected ? "bg-accent text-white" : "bg-surface"}`}
             onClick={() =>
               startTransition(() =>
                 chooseUserLanguage({ language: option, returnTo }),
               )
             }
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-muted text-sm font-bold text-foreground-soft">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-tint text-[15px] font-semibold text-foreground">
               {option}
             </span>
             <span className="flex flex-1 flex-col">
               <span className="text-lg leading-6 font-semibold">{name}</span>
-              <span className="text-[13px] leading-[18px] text-muted">
+              <span
+                className={`text-sm ${isSelected ? "text-accent-muted" : "text-muted"}`}
+              >
                 {description}
               </span>
             </span>
             <span
-              className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 ${isSelected ? "border-accent bg-accent" : "border-line-strong bg-surface"}`}
+              className={`flex size-7 shrink-0 items-center justify-center rounded-full ${isSelected ? "bg-lamp-light text-foreground" : "border-2 border-line-strong text-transparent"}`}
             >
               <svg
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="white"
+                stroke="currentColor"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"

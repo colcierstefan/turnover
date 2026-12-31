@@ -30,7 +30,7 @@ export default function UnitCreateForm({
         placeholder={text.addressPlaceholder}
         required
       />
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {text.addUnit}
       </Button>

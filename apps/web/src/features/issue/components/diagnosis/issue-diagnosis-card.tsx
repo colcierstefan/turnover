@@ -17,8 +17,7 @@ import IssueStepList from "@/features/issue/components/issue/issue-step-list";
 import { ISSUE_CATEGORY_TONES } from "@/features/issue/constants/issue-category-tone.constants";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
-const SECTION_LABEL_CLASS =
-  "text-xs font-semibold tracking-wider text-muted uppercase";
+const SECTION_LABEL_CLASS = "text-[15px] font-semibold";
 
 export default function IssueDiagnosisCard({
   issue,
@@ -66,7 +65,7 @@ export default function IssueDiagnosisCard({
       <Card title={text.diagnosisTitle}>
         {isResolved ? (
           <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] font-semibold text-foreground-soft">
+            <span className="text-[15px] font-semibold">
               {text.applianceLabel}
             </span>
             <p className="text-[15px] leading-[22px]">
@@ -94,7 +93,7 @@ export default function IssueDiagnosisCard({
           />
         )}
         {appliance && (
-          <p className="text-[13px] leading-[18px] text-muted">
+          <p className="text-sm text-muted">
             {text.warranty[appliance.warrantyStatus](
               appliance.warrantyUntil
                 ? dateFormat.format(appliance.warrantyUntil)

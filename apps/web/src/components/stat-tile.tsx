@@ -4,13 +4,13 @@ export default function StatTile({
   isAlert = false,
 }: Readonly<{ value: string; label: string; isAlert?: boolean }>) {
   return (
-    <div className="flex min-w-0 flex-col gap-0.5 rounded-[14px] border border-line bg-surface p-3">
+    <div className="flex min-w-0 flex-col gap-0.5 rounded-2xl bg-surface p-3">
       <span
-        className={`text-lg leading-6 font-bold tabular-nums ${isAlert ? "text-emergency" : "text-foreground"}`}
+        className={`text-title tabular-nums ${isAlert ? "text-attention-text" : "text-foreground"}`}
       >
         {value}
       </span>
-      <span className="text-xs text-muted">{label}</span>
+      <span className="text-[13px] leading-[17px] text-muted">{label}</span>
     </div>
   );
 }

@@ -90,7 +90,7 @@ export default function HandymanContactCard({
   return (
     <Card title={text.title}>
       {isUnderWarranty && (
-        <p className="rounded-xl border border-attention/30 bg-attention-tint p-3 text-sm text-attention-text">
+        <p className="rounded-2xl bg-attention-tint p-3 text-sm text-attention-text">
           {text.warrantyHint}
         </p>
       )}
@@ -139,7 +139,7 @@ export default function HandymanContactCard({
         </p>
       )}
       {hasDraftFailed && (
-        <p className="text-sm text-emergency-text">{text.draftFailed}</p>
+        <p className="text-sm text-attention-text">{text.draftFailed}</p>
       )}
       <HandymanSharePhotosButton photoUrls={photoUrls} language={language} />
     </Card>

@@ -22,16 +22,14 @@ export default function ApplianceCategorySelect({
   return (
     <label className="flex flex-col gap-1.5">
       <span className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-semibold text-foreground-soft">
-          {text.categoryLabel}
-        </span>
+        <span className="text-[15px] font-semibold">{text.categoryLabel}</span>
         {aside}
       </span>
       <select
         name={name}
         defaultValue={defaultValue}
         required
-        className={`h-12 min-w-0 rounded-xl border-[1.5px] bg-surface px-3 text-base text-foreground focus:border-accent focus:outline-none ${isHighlighted ? "border-attention" : "border-line-strong"}`}
+        className={`h-13 min-w-0 rounded-2xl border-r-12 border-transparent bg-field pl-3 text-base ${isHighlighted ? "ring-2 ring-attention" : ""}`}
       >
         <option value="" disabled>
           {text.chooseCategory}

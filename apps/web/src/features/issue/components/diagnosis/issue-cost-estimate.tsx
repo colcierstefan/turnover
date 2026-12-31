@@ -26,7 +26,7 @@ export default function IssueCostEstimate({
     {
       label: text.labourCost,
       range: labourCostRon,
-      colorClass: "bg-accent-soft",
+      colorClass: "bg-lamp",
     },
   ].flatMap(({ range, ...row }) => (range ? [{ ...row, range }] : []));
   const repairTotal =
@@ -46,13 +46,11 @@ export default function IssueCostEstimate({
   if (!repairTotal && !newApplianceCostRon) return null;
 
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+    <section className="flex flex-col gap-3 rounded-[20px] bg-surface p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
-          {text.estimateTitle}
-        </h2>
+        <h2 className="text-[15px] font-semibold">{text.estimateTitle}</h2>
         {repairTotal && (
-          <p className="text-[26px] leading-[30px] font-bold tabular-nums">
+          <p className="text-[28px] leading-8 font-semibold tracking-[-0.03em] tabular-nums">
             {formatRange(repairTotal)}
           </p>
         )}
@@ -71,7 +69,7 @@ export default function IssueCostEstimate({
               />
             ))}
           </div>
-          <dl className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-[13px] text-foreground-soft tabular-nums">
+          <dl className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm tabular-nums">
             {repairRows.map(({ label, range, colorClass }) => (
               <div key={label} className="flex items-center gap-1.5">
                 <span
@@ -87,7 +85,7 @@ export default function IssueCostEstimate({
       )}
       {newApplianceCostRon && (
         <dl
-          className={`flex justify-between gap-4 text-[13px] text-muted tabular-nums ${repairTotal ? "border-t border-line pt-2.5" : ""}`}
+          className={`flex justify-between gap-4 text-sm text-muted tabular-nums ${repairTotal ? "border-t border-line pt-2.5" : ""}`}
         >
           <dt>{text.newApplianceCost}</dt>
           <dd className="text-right font-semibold text-foreground">
@@ -95,7 +93,7 @@ export default function IssueCostEstimate({
           </dd>
         </dl>
       )}
-      <p className="text-xs text-muted">{text.estimateIntro}</p>
+      <p className="text-[13px] text-muted">{text.estimateIntro}</p>
     </section>
   );
 }

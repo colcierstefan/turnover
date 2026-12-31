@@ -71,7 +71,7 @@ async function Team() {
         </Card>
         {isOwner && (
           <Card tone="accent">
-            <h2 className="text-base font-bold">{text.inviteTitle}</h2>
+            <h2 className="text-title">{text.inviteTitle}</h2>
             <OrganizationInviteForm
               organizationName={membership.organization.name}
               language={user.language}

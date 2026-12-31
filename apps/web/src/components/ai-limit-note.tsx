@@ -24,7 +24,7 @@ export default function AiLimitNote({
   });
 
   return (
-    <p className="rounded-xl border border-line bg-surface-muted p-3 text-sm text-foreground-soft">
+    <p className="rounded-2xl bg-attention-tint px-4 py-3 text-[15px] leading-snug text-attention-text">
       {reachedLimit.availableAgainOn
         ? text.usedUp(
             dateFormat.format(new Date(reachedLimit.availableAgainOn)),

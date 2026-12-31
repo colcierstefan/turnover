@@ -11,7 +11,7 @@ export default function HandymanAvatar({
   return (
     <span
       aria-hidden="true"
-      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-tint text-[15px] font-bold text-accent-strong"
+      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-tint text-[15px] font-semibold"
     >
       {initials || (
         <svg

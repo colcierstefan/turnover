@@ -8,6 +8,7 @@ import unitService from "@turnover/core/unit/services/unit.service";
 
 import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import Card from "@/components/card";
 import PageHeader from "@/components/page-header";
 import StatTile from "@/components/stat-tile";
@@ -78,7 +79,7 @@ async function Unit({
           title={unit.name}
           back={{ href: "/units", label: text.allUnits }}
         >
-          <p className="text-[13px] text-muted">{unit.address}</p>
+          <p className="text-sm text-muted">{unit.address}</p>
         </PageHeader>
         <div className="grid grid-cols-3 gap-2.5">
           <StatTile
@@ -100,7 +101,7 @@ async function Unit({
           />
         </div>
         <section className="flex flex-col gap-3">
-          <h2 className="text-[17px] font-bold">{text.openIssuesTitle}</h2>
+          <h2 className="text-title">{text.openIssuesTitle}</h2>
           <IssueOpenList
             issues={openIssues.slice(0, OPEN_ISSUES_SHOWN)}
             language={user.language}
@@ -108,20 +109,20 @@ async function Unit({
           {openIssues.length > OPEN_ISSUES_SHOWN && (
             <Link
               href={`/issues?unit=${unit.id}`}
-              className="flex min-h-11 items-center justify-center text-[15px] font-semibold text-accent-strong"
+              className="flex min-h-11 items-center justify-center text-[15px] font-semibold text-accent"
             >
               {text.seeAllOpenIssues(openIssues.length)}
             </Link>
           )}
           <Link
             href={`/units/${unit.id}/issues/new`}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"
+            className={BUTTON_CLASSES.secondary}
           >
             {text.reportIssue}
           </Link>
         </section>
         <section className="flex flex-col gap-3">
-          <h2 className="text-[17px] font-bold">{text.appliancesTitle}</h2>
+          <h2 className="text-title">{text.appliancesTitle}</h2>
           <ApplianceList
             unitId={unit.id}
             appliances={appliances}
@@ -138,7 +139,7 @@ async function Unit({
           </Card>
         )}
         <section className="flex flex-col gap-3">
-          <h2 className="text-[17px] font-bold">{repairText.historyTitle}</h2>
+          <h2 className="text-title">{repairText.historyTitle}</h2>
           <IssueRepairList
             repairs={repairHistory.repairs}
             showUnit={false}
@@ -164,7 +165,7 @@ async function Unit({
       </main>
       <Link
         href={`/units/${unit.id}/appliances/new`}
-        className="fixed right-[max(1rem,calc(50vw-13rem))] bottom-[calc(84px+env(safe-area-inset-bottom))] z-10 flex h-[52px] items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-white shadow-[0_4px_14px_rgba(20,89,74,0.28)]"
+        className="fixed right-[max(1rem,calc(50vw-13rem))] bottom-[calc(var(--spacing-tab-bar)+16px)] z-10 flex h-13 items-center gap-2 rounded-2xl bg-accent px-5 text-base font-semibold text-white shadow-lg"
       >
         <svg
           width="20"

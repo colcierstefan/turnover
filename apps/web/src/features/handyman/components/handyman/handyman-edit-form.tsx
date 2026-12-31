@@ -32,10 +32,10 @@ export default function HandymanEditForm({
       <input type="hidden" name="handymanId" value={handyman.id} />
       <HandymanFields handyman={handyman} language={language} />
       {state && "error" in state && (
-        <p className="text-sm text-emergency-text">{state.error}</p>
+        <p className="text-sm text-attention-text">{state.error}</p>
       )}
       {state && "isSaved" in state && (
-        <p role="status" className="text-sm font-semibold text-accent-strong">
+        <p role="status" className="text-sm font-semibold text-accent">
           {text.handymen.saved}
         </p>
       )}

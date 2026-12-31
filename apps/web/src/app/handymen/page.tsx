@@ -36,7 +36,7 @@ async function Handymen() {
               <a
                 href="#add-handyman"
                 aria-label={text.addTitle}
-                className="flex size-11 items-center justify-center rounded-full bg-accent text-white"
+                className="flex size-11 items-center justify-center rounded-[14px] bg-accent text-white"
               >
                 <svg
                   width="22"

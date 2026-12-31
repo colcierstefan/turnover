@@ -25,7 +25,7 @@ export default function HandymanList({
 
   if (handymen.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-line-strong p-4 text-center text-sm text-muted">
+      <p className="rounded-[20px] bg-surface p-5 text-center text-base text-muted">
         {text.empty}
       </p>
     );
@@ -37,7 +37,7 @@ export default function HandymanList({
         <li key={handyman.id}>
           <Link
             href={`/handymen/${handyman.id}`}
-            className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-3.5"
+            className="flex flex-col gap-3 rounded-[20px] bg-surface p-3.5"
           >
             <span className="flex items-center gap-3">
               <HandymanAvatar name={handyman.name} />
@@ -45,7 +45,7 @@ export default function HandymanList({
                 <span className="text-base leading-[22px] font-semibold">
                   {handyman.name}
                 </span>
-                <span className="text-[13px] leading-[18px] text-muted tabular-nums">
+                <span className="text-sm text-muted tabular-nums">
                   {formatPhoneNumber(handyman.phone)}
                 </span>
               </span>
@@ -74,9 +74,7 @@ export default function HandymanList({
               </span>
             )}
             {handyman.notes && (
-              <span className="text-[13px] leading-[18px] text-muted">
-                {handyman.notes}
-              </span>
+              <span className="text-sm text-muted">{handyman.notes}</span>
             )}
           </Link>
         </li>

@@ -39,7 +39,7 @@ export default function HandymanMessageHistory({
                 .filter(Boolean)
                 .join(", ") || text.chosenInWhatsApp}
             </span>
-            <span className="text-[13px] text-muted">
+            <span className="text-sm text-muted">
               {text.openedOn(openedAtFormat.format(message.openedInWhatsAppAt))}
             </span>
             <p className="text-sm whitespace-pre-wrap text-foreground">

@@ -33,7 +33,7 @@ export default function OrganizationMemberList({
           >
             <span
               aria-hidden="true"
-              className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${member.userId === currentUserId ? "bg-accent-tint text-accent-strong" : "bg-surface-muted text-foreground-soft"}`}
+              className={`flex size-10 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold ${member.userId === currentUserId ? "bg-accent text-white" : "bg-accent-tint"}`}
             >
               {name.charAt(0).toUpperCase()}
             </span>
@@ -41,7 +41,7 @@ export default function OrganizationMemberList({
               <p className="truncate text-[15px] leading-5 font-semibold">
                 {name}
               </p>
-              <p className="truncate text-[13px] leading-[18px] text-muted">
+              <p className="truncate text-sm text-muted">
                 {member.role === "OWNER" ? text.owner : text.manager}
                 {name !== member.user.email && ` · ${member.user.email}`}
               </p>

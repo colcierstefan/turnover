@@ -51,13 +51,13 @@ export default function IssueCloseForm({
     <Form action={formAction} className="flex flex-col gap-3.5">
       <input type="hidden" name="issueId" value={issueId} />
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-[13px] font-semibold text-foreground-soft">
+        <legend className="mb-2 text-[15px] font-semibold">
           {text.resolutionLabel}
         </legend>
         {MANAGER_ISSUE_RESOLUTIONS.map((option) => (
           <label
             key={option}
-            className="group/outcome flex min-h-13 cursor-pointer items-center gap-3 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[15px] font-medium has-checked:border-accent has-checked:bg-accent-tint has-focus-visible:outline-2 has-focus-visible:outline-accent"
+            className="group/outcome flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl bg-field px-4 text-base font-medium has-checked:bg-accent has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
           >
             <input
               type="radio"
@@ -69,9 +69,9 @@ export default function IssueCloseForm({
             />
             <span
               aria-hidden="true"
-              className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-2 border-muted group-has-checked/outcome:border-accent"
+              className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-2 border-muted group-has-checked/outcome:border-lamp-light"
             >
-              <span className="size-2.5 rounded-full group-has-checked/outcome:bg-accent" />
+              <span className="size-2.5 rounded-full group-has-checked/outcome:bg-lamp-light" />
             </span>
             {text.resolutions[option]}
           </label>
@@ -102,13 +102,13 @@ export default function IssueCloseForm({
             />
           </div>
           <label className="flex min-w-0 flex-[1.4] flex-col gap-1.5">
-            <span className="text-[13px] font-semibold text-foreground-soft">
+            <span className="text-[15px] font-semibold">
               {text.handymanLabel}
             </span>
             <select
               name="resolvedByHandymanId"
               defaultValue={lastMessagedHandymanId ?? ""}
-              className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-base text-foreground focus:border-accent focus:outline-none"
+              className="h-13 min-w-0 rounded-2xl border-r-12 border-transparent bg-field pl-3 text-base"
             >
               <option value="">{text.noHandyman}</option>
               {handymen.map((handyman) => (
@@ -120,23 +120,21 @@ export default function IssueCloseForm({
           </label>
         </div>
         {estimates.map((estimate) => (
-          <p key={estimate} className="text-[13px] text-muted tabular-nums">
+          <p key={estimate} className="text-sm text-muted tabular-nums">
             {estimate}
           </p>
         ))}
       </div>
       <label className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold text-foreground-soft">
-          {text.costNoteLabel}
-        </span>
+        <span className="text-[15px] font-semibold">{text.costNoteLabel}</span>
         <textarea
           name="costNote"
           maxLength={1000}
           rows={2}
-          className="min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-base text-foreground focus:border-accent focus:outline-none"
+          className="min-w-0 rounded-2xl bg-field px-4 py-3 text-base"
         />
       </label>
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <Button type="submit" disabled={isPending} className="w-full">
         {text.closeIssue}
       </Button>

@@ -33,13 +33,10 @@ async function Language({
   return (
     <div className="flex flex-col gap-7">
       <div className="flex flex-col gap-2">
-        <h1
-          id="language-title"
-          className="text-[30px] leading-9 font-bold tracking-tight"
-        >
+        <h1 id="language-title" className="text-headline text-balance">
           {MANAGER_TEXT.RO.chooseLanguage}
         </h1>
-        <p className="text-base leading-6 text-foreground-soft">
+        <p className="text-[17px] leading-relaxed text-muted">
           <span lang="en">{MANAGER_TEXT.EN.chooseLanguage}.</span>{" "}
           {MANAGER_TEXT.RO.changeLanguageLater}
         </p>

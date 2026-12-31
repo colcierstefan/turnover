@@ -62,9 +62,7 @@ export default function HandymanRecipientPicker({
   return (
     <fieldset disabled={isDrafting} className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h3 className="text-[13px] font-semibold text-foreground-soft">
-          {text.yourHandymenTitle}
-        </h3>
+        <h3 className="text-[15px] font-semibold">{text.yourHandymenTitle}</h3>
         {handymen.length === 0 ? (
           <p className="text-sm text-muted">{text.noHandymen}</p>
         ) : (
@@ -73,7 +71,7 @@ export default function HandymanRecipientPicker({
               <li key={handyman.id}>
                 <button
                   type="button"
-                  className="flex min-h-11 w-full items-center gap-3 rounded-[14px] border border-line bg-surface p-3 text-left disabled:opacity-50"
+                  className="flex min-h-11 w-full items-center gap-3 rounded-2xl bg-background p-3 text-left disabled:opacity-50"
                   onClick={() =>
                     onPick(
                       { kind: "HANDYMAN", handymanId: handyman.id },
@@ -87,7 +85,7 @@ export default function HandymanRecipientPicker({
                     <span className="text-base leading-[22px] font-semibold">
                       {handyman.name}
                     </span>
-                    <span className="text-[13px] leading-[18px] text-muted">
+                    <span className="text-sm text-muted">
                       {[
                         ...handyman.trades.map(
                           (trade) => issueText.trades[trade],
@@ -107,9 +105,7 @@ export default function HandymanRecipientPicker({
         )}
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="text-[13px] font-semibold text-foreground-soft">
-          {text.someoneElseTitle}
-        </h3>
+        <h3 className="text-[15px] font-semibold">{text.someoneElseTitle}</h3>
         <Input
           label={text.phoneLabel}
           type="tel"
@@ -123,7 +119,7 @@ export default function HandymanRecipientPicker({
           onChange={(event) => setName(event.target.value)}
         />
         {isPhoneInvalid && (
-          <p className="text-sm text-emergency-text">{formErrors.phone}</p>
+          <p className="text-sm text-attention-text">{formErrors.phone}</p>
         )}
         <Button
           type="button"

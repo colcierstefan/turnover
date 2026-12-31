@@ -60,7 +60,7 @@ async function DocumentReview({
       href={fileUrl}
       target="_blank"
       rel="noreferrer"
-      className="flex h-14 w-21 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-muted text-accent-strong"
+      className="flex h-14 w-21 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-accent-tint"
     >
       {isImage ? (
         /* eslint-disable-next-line @next/next/no-img-element -- private file streamed by our own route */
@@ -94,9 +94,9 @@ async function DocumentReview({
         <AppTabBar language={user.language} />
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 pt-2 pb-28">
           {header}
-          <div className="flex items-center gap-3 rounded-[14px] border border-line bg-surface p-2.5">
+          <div className="flex items-center gap-3 rounded-2xl bg-surface p-2.5">
             {filePreview}
-            <p className="text-sm text-foreground-soft">
+            <p className="text-sm text-muted">
               {text.documentReview.alreadyReviewed}
             </p>
           </div>
@@ -113,7 +113,7 @@ async function DocumentReview({
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 pt-2 pb-32">
       {header}
       <div
-        className={`flex items-center gap-3 ${reachedLimit ? "" : "rounded-[14px] border border-line bg-surface p-2.5"}`}
+        className={`flex items-center gap-3 ${reachedLimit ? "" : "rounded-2xl bg-surface p-2.5"}`}
       >
         {filePreview}
         <div className="flex min-w-0 flex-col gap-0.5 text-sm">
@@ -129,9 +129,7 @@ async function DocumentReview({
             </p>
           )}
           {review.isExtracted ? (
-            <p className="text-foreground-soft">
-              {text.documentReview.checkFields}
-            </p>
+            <p className="text-muted">{text.documentReview.checkFields}</p>
           ) : reachedLimit ? (
             <AiLimitNote
               topic="documentReading"

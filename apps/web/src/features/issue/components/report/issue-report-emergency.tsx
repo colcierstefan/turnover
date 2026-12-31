@@ -39,9 +39,7 @@ export default function IssueReportEmergency({
           >
             <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" />
           </svg>
-          <h2 className="text-[32px] leading-[38px] font-bold tracking-tight">
-            {emergency.title}
-          </h2>
+          <h2 className="text-headline">{emergency.title}</h2>
           <p className="text-[17px] leading-[25px] text-emergency-tint">
             {text.emergencyIntro}
           </p>
@@ -54,7 +52,7 @@ export default function IssueReportEmergency({
             >
               <span
                 aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-emergency-text"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-emergency"
               >
                 {index + 1}
               </span>
@@ -66,7 +64,7 @@ export default function IssueReportEmergency({
           {contactPhone && (
             <a
               href={`tel:${contactPhone.replace(/\s/g, "")}`}
-              className="flex min-h-15 items-center justify-center gap-2.5 rounded-2xl bg-white px-5 text-center text-[17px] font-bold text-emergency-text"
+              className="flex min-h-15 items-center justify-center gap-2.5 rounded-2xl bg-white px-5 text-center text-lg font-semibold text-emergency"
             >
               <svg
                 width="22"

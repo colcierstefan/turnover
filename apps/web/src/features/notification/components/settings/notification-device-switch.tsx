@@ -35,10 +35,8 @@ export default function NotificationDeviceSwitch({
 
   if (state === "INSTALL_HINT") {
     return (
-      <div className="flex flex-col gap-2 rounded-2xl border border-accent-line bg-accent-tint p-4 text-sm text-foreground-soft">
-        <p className="font-semibold text-accent-strong">
-          {text.installHintTitle}
-        </p>
+      <div className="flex flex-col gap-2 rounded-[20px] bg-accent-tint p-4 text-[15px]">
+        <p className="font-semibold">{text.installHintTitle}</p>
         <ol className="list-decimal pl-5">
           {text.installHintSteps.map((step) => (
             <li key={step}>{step}</li>
@@ -58,12 +56,12 @@ export default function NotificationDeviceSwitch({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
+      <div className="flex items-center gap-3 rounded-[20px] bg-surface p-4">
         <span className="flex flex-1 flex-col">
           <span id="notification-device-label" className="font-semibold">
             {text.notificationsLabel}
           </span>
-          <span className="text-[13px] leading-[18px] text-muted">
+          <span className="text-sm text-muted">
             {text.notificationsDescription}
           </span>
         </span>
@@ -99,7 +97,7 @@ export default function NotificationDeviceSwitch({
         </p>
       )}
       {state === "FAILED" && (
-        <p className="text-sm text-emergency-text">
+        <p className="text-sm text-attention-text">
           {text.notificationsFailed}
         </p>
       )}

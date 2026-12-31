@@ -11,6 +11,7 @@ import type { StoredIssueDiagnosis } from "@turnover/core/issue/schemas/issue-di
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 import { toIsoDate, toZonedIsoDate } from "@turnover/core/utils/date.utils";
 
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import Card from "@/components/card";
 import IssueCloseForm from "@/features/issue/components/repair/issue-close-form";
 import IssueReopenButton from "@/features/issue/components/repair/issue-reopen-button";
@@ -123,7 +124,7 @@ export default function IssueRepairCard({
         {issue.resolution === "REPLACED" && (
           <Link
             href={`/units/${issue.unitId}/appliances/new`}
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-center text-[15px] font-semibold text-white"
+            className={BUTTON_CLASSES.primary}
           >
             {text.addNewAppliance}
           </Link>
@@ -145,7 +146,7 @@ export default function IssueRepairCard({
             )}
           </p>
         ) : (
-          <p className="text-base font-semibold text-accent-strong">
+          <p className="text-base font-semibold text-accent">
             {issuesText.visitOn(
               visitDateFormat.format(issue.scheduledFor),
               issue.scheduledTime,

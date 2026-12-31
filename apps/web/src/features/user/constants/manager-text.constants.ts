@@ -114,7 +114,9 @@ type ManagerText = {
     { usedUp: (date: string) => string; off: string }
   >;
   home: {
+    headline: string;
     tagline: string;
+    buildingLabel: string;
     logIn: string;
     signUp: string;
     signedInAs: (name: string) => string;
@@ -528,8 +530,10 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       },
     },
     home: {
+      headline: "Every apartment, looked after",
       tagline:
         "Appliances, guest reports and handyman messages for your short-term rentals, in one place.",
+      buildingLabel: "An apartment building in the evening, some windows lit",
       logIn: "Log in",
       signUp: "Sign up",
       signedInAs: (name) => `Signed in as ${name}`,
@@ -1036,8 +1040,11 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       },
     },
     home: {
+      headline: "Fiecare apartament, pe mâini bune",
       tagline:
         "Aparatele, sesizările oaspeților și mesajele către meșteri pentru apartamentele tale în regim hotelier, într-un singur loc.",
+      buildingLabel:
+        "Un bloc de apartamente seara, cu câteva ferestre luminate",
       logIn: "Conectează-te",
       signUp: "Creează cont",
       signedInAs: (name) => `Conectat ca ${name}`,

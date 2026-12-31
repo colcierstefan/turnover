@@ -44,7 +44,7 @@ export default function ApplianceFields({
     return isEmptyExtracted(field) ? (
       <StatusChip tone="attention">{text.documentReview.fillIn}</StatusChip>
     ) : (
-      <StatusChip tone="accent">{extractedLabel}</StatusChip>
+      <StatusChip tone="muted">{extractedLabel}</StatusChip>
     );
   };
 
@@ -68,7 +68,9 @@ export default function ApplianceFields({
           min={field.type === "number" ? "0" : undefined}
           placeholder={text.appliance.fieldPlaceholders[field.name]}
           defaultValue={values[field.name]}
-          className={isEmptyExtracted(field.name) ? "border-attention!" : ""}
+          className={
+            isEmptyExtracted(field.name) ? "ring-2 ring-attention" : ""
+          }
         />
       ))}
     </>

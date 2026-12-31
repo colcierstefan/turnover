@@ -19,7 +19,7 @@ export default function HandymanCreateForm({
   return (
     <Form action={formAction} className="flex flex-col gap-4">
       <HandymanFields language={language} />
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {text.addHandyman}
       </Button>
