@@ -36,14 +36,14 @@ export default function HandymanFields({
         required
       />
       <fieldset className="flex flex-col gap-1.5">
-        <legend className="mb-1.5 text-[13px] font-semibold text-foreground-soft">
+        <legend className="mb-1.5 text-[15px] font-semibold">
           {text.tradesLabel}
         </legend>
         <div className="flex flex-wrap gap-2">
           {Object.entries(issueText.trades).map(([trade, label]) => (
             <label
               key={trade}
-              className="flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-line-strong bg-surface px-3.5 text-sm font-semibold text-foreground-soft has-checked:border-accent has-checked:bg-accent-tint has-checked:text-accent-strong has-focus-visible:outline-2 has-focus-visible:outline-accent"
+              className="flex min-h-11 cursor-pointer items-center rounded-xl bg-field px-3.5 text-[15px] font-medium has-checked:bg-accent has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
             >
               <input
                 type="checkbox"
@@ -60,15 +60,13 @@ export default function HandymanFields({
         </div>
       </fieldset>
       <label className="flex flex-col gap-1.5">
-        <span className="text-[13px] font-semibold text-foreground-soft">
-          {text.notesLabel}
-        </span>
+        <span className="text-[15px] font-semibold">{text.notesLabel}</span>
         <textarea
           name="notes"
           maxLength={1000}
           rows={2}
           defaultValue={handyman?.notes ?? ""}
-          className="rounded-xl border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-base text-foreground focus:border-accent focus:outline-none"
+          className="rounded-2xl bg-field px-4 py-3 text-base"
         />
       </label>
     </>

@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
 import Button from "@/components/button";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import CopyButton from "@/components/copy-button";
 import Form from "@/components/form";
 import Input from "@/components/input";
@@ -33,7 +34,7 @@ export default function OrganizationInviteForm({
           required
         />
         {state && "error" in state && (
-          <p className="text-sm text-emergency-text">{state.error}</p>
+          <p className="text-sm text-attention-text">{state.error}</p>
         )}
         <Button type="submit" disabled={isPending}>
           {text.team.createInvite}
@@ -41,8 +42,8 @@ export default function OrganizationInviteForm({
       </Form>
       {state && "invitationUrl" in state && (
         <>
-          <div className="flex min-h-[52px] items-center gap-2 rounded-xl border-[1.5px] border-accent-line bg-surface py-1.5 pr-1.5 pl-3.5">
-            <p className="min-w-0 flex-1 truncate text-[13px] text-foreground-soft">
+          <div className="flex items-center gap-2 rounded-[20px] bg-background py-1.5 pr-1.5 pl-4">
+            <p className="min-w-0 flex-1 truncate text-sm text-muted">
               {state.invitationUrl}
             </p>
             <CopyButton
@@ -52,11 +53,11 @@ export default function OrganizationInviteForm({
               copyFailedLabel={text.copyFailed}
             />
           </div>
-          <p className="text-[13px] leading-[18px] text-foreground-soft">
+          <p className="text-sm text-muted">
             {text.team.sendLink(state.email)}
           </p>
           <a
-            className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-accent bg-surface px-5 text-[15px] font-semibold text-accent-strong"
+            className={BUTTON_CLASSES.primary}
             href={`https://wa.me/?text=${encodeURIComponent(
               text.team.whatsAppMessage(organizationName, state.invitationUrl),
             )}`}

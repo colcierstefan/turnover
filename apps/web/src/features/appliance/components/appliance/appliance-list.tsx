@@ -32,7 +32,7 @@ export default function ApplianceList({
         <li key={appliance.id}>
           <Link
             href={`/units/${unitId}/appliances/${appliance.id}`}
-            className="flex h-full flex-col gap-2.5 rounded-2xl border border-line bg-surface p-3.5"
+            className="flex h-full flex-col gap-2.5 rounded-[20px] bg-surface p-3.5"
           >
             <ApplianceCategoryIcon category={appliance.category} />
             <span className="flex min-w-0 flex-col">

@@ -6,11 +6,7 @@ export default function Input({
   className = "",
   ...props
 }: Readonly<ComponentProps<"input"> & { label: string; aside?: ReactNode }>) {
-  const labelText = (
-    <span className="text-[13px] font-semibold text-foreground-soft">
-      {label}
-    </span>
-  );
+  const labelText = <span className="text-[15px] font-semibold">{label}</span>;
 
   return (
     <label className="flex flex-col gap-1.5">
@@ -23,7 +19,7 @@ export default function Input({
         labelText
       )}
       <input
-        className={`h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-3.5 text-base text-foreground focus:border-accent focus:outline-none ${className}`}
+        className={`h-13 min-w-0 rounded-2xl bg-field px-4 text-base ${className}`}
         {...props}
       />
     </label>

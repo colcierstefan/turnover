@@ -33,7 +33,7 @@ export default function HandymanSaveRecipientForm({
 
   if (state && "isSaved" in state) {
     return (
-      <p role="status" className="text-sm font-semibold text-accent-strong">
+      <p role="status" className="text-sm font-semibold text-accent">
         {text.savedAsHandyman}
       </p>
     );
@@ -43,7 +43,7 @@ export default function HandymanSaveRecipientForm({
   return (
     <Form
       action={formAction}
-      className="flex flex-col gap-4 rounded-xl border border-line bg-background p-4"
+      className="flex flex-col gap-4 rounded-2xl bg-background p-4 [--color-field:var(--color-surface)]"
     >
       <h3 className="text-base font-semibold">{text.saveAsHandymanTitle}</h3>
       <input type="hidden" name="handymanMessageId" value={handymanMessageId} />
@@ -57,7 +57,7 @@ export default function HandymanSaveRecipientForm({
         language={language}
       />
       {state && "error" in state && (
-        <p className="text-sm text-emergency-text">{state.error}</p>
+        <p className="text-sm text-attention-text">{state.error}</p>
       )}
       <Button type="submit" disabled={isPending}>
         {text.saveAsHandyman}

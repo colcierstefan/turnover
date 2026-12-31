@@ -25,11 +25,9 @@ export default function OrganizationPendingInvitationList({
 
   return (
     <section className="flex flex-col gap-1 border-t border-line pt-3">
-      <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
-        {text.team.pendingTitle}
-      </h2>
+      <h2 className="text-[15px] font-semibold">{text.team.pendingTitle}</h2>
       {invitations.length === 0 ? (
-        <p className="py-2 text-[13px] text-muted">{text.team.noPending}</p>
+        <p className="py-2 text-sm text-muted">{text.team.noPending}</p>
       ) : (
         <ul className="flex flex-col divide-y divide-line">
           {invitations.map((invitation) => (
@@ -37,7 +35,7 @@ export default function OrganizationPendingInvitationList({
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-line-strong bg-surface text-sm font-bold text-muted"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-[15px] font-semibold text-muted"
                 >
                   ?
                 </span>

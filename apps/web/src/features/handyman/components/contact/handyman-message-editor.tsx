@@ -10,6 +10,7 @@ import type { UserLanguage } from "@turnover/core/user/constants/user.constants"
 
 import AiLimitNote from "@/components/ai-limit-note";
 import Button from "@/components/button";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import {
   recordHandymanMessage,
   translateHandymanMessage,
@@ -18,12 +19,9 @@ import HandymanAvatar from "@/features/handyman/components/handyman/handyman-ava
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 const TEXTAREA_CLASSES =
-  "rounded-[14px] border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-base leading-[22px] text-foreground read-only:bg-surface-muted focus:border-accent focus:outline-none";
+  "rounded-2xl bg-field px-4 py-3 text-base leading-[22px] read-only:text-muted";
 
-const LABEL_CLASSES = "text-[13px] font-semibold text-foreground-soft";
-
-const WHATSAPP_BUTTON_CLASSES =
-  "flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-whatsapp px-5 text-base font-semibold text-white";
+const LABEL_CLASSES = "text-[15px] font-semibold";
 
 export default function HandymanMessageEditor({
   issueId,
@@ -83,7 +81,7 @@ export default function HandymanMessageEditor({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
+      <div className="flex items-center gap-3 rounded-2xl bg-background p-3">
         <HandymanAvatar
           name={
             draft.recipient.kind === "PHONE"
@@ -96,7 +94,7 @@ export default function HandymanMessageEditor({
             {draft.recipientLabel ?? text.messageToChosenChat}
           </span>
           {draft.phone && draft.phone !== draft.recipientLabel && (
-            <span className="text-[13px] leading-[18px] text-muted tabular-nums">
+            <span className="text-sm text-muted tabular-nums">
               {formatPhoneNumber(draft.phone)}
             </span>
           )}
@@ -104,7 +102,7 @@ export default function HandymanMessageEditor({
         <button
           type="button"
           onClick={onChangeRecipient}
-          className="-mr-1 flex min-h-11 items-center px-1 text-[13px] font-semibold text-accent-strong"
+          className="-mr-1 flex min-h-11 items-center px-1 text-[15px] font-semibold text-accent"
         >
           {text.change}
         </button>
@@ -174,13 +172,11 @@ export default function HandymanMessageEditor({
                 <span className={LABEL_CLASSES}>
                   {text.romanianPreviewLabel}
                 </span>
-                <div className="rounded-2xl bg-whatsapp-chat p-3">
-                  <p
-                    className={`ml-6 rounded-[14px] rounded-br-[4px] bg-whatsapp-bubble px-3 py-2.5 text-sm leading-5 whitespace-pre-wrap text-foreground ${isRomanianOutdated ? "opacity-50" : ""}`}
-                  >
-                    {textRo}
-                  </p>
-                </div>
+                <p
+                  className={`rounded-2xl rounded-br-[4px] bg-accent px-4 py-3 text-base leading-[22px] whitespace-pre-wrap text-white ${isRomanianOutdated ? "opacity-50" : ""}`}
+                >
+                  {textRo}
+                </p>
               </div>
               {isRomanianOutdated && (
                 <p className="text-sm text-attention-text">
@@ -209,22 +205,18 @@ export default function HandymanMessageEditor({
             rel="noreferrer"
             onClick={recordOpened}
             aria-disabled={isRecording}
-            className={WHATSAPP_BUTTON_CLASSES}
+            className={BUTTON_CLASSES.primary}
           >
             <WhatsAppIcon />
             {text.openInWhatsApp}
           </a>
         ) : (
-          <button
-            type="button"
-            disabled
-            className={`${WHATSAPP_BUTTON_CLASSES} opacity-50`}
-          >
+          <Button type="button" disabled>
             <WhatsAppIcon />
             {text.openInWhatsApp}
-          </button>
+          </Button>
         )}
-        <p className="text-center text-xs text-muted">
+        <p className="text-center text-[13px] text-muted">
           {text.savedInHistoryHint}
         </p>
       </div>

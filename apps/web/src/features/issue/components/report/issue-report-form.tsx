@@ -12,6 +12,7 @@ import {
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 
 import Button from "@/components/button";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import Form from "@/components/form";
 import Input from "@/components/input";
 import { submitIssueReport } from "@/features/issue/actions/issue-report.actions";
@@ -74,21 +75,21 @@ export default function IssueReportForm({
       <input type="hidden" name="reportToken" value={reportToken} />
       <input type="hidden" name="reporterLanguage" value={language} />
       <label className="flex flex-col gap-2">
-        <span className="text-sm font-semibold">{text.descriptionLabel}</span>
+        <span className="text-base font-semibold">{text.descriptionLabel}</span>
         <textarea
           name="description"
           required
           maxLength={2000}
           rows={5}
           placeholder={text.descriptionPlaceholder}
-          className="min-h-32 resize-none rounded-[14px] border-[1.5px] border-line-strong bg-surface p-3.5 text-base leading-6 text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
+          className="min-h-32 resize-none rounded-2xl bg-field px-4 py-3.5 text-[17px] leading-6"
         />
       </label>
       <div className="flex flex-col gap-2">
-        <span id="report-photos-label" className="text-sm font-semibold">
+        <span id="report-photos-label" className="text-base font-semibold">
           {text.photosLabel}
         </span>
-        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-[1.5px] border-dashed border-line-strong bg-surface p-4 text-center has-focus-visible:border-accent">
+        <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl bg-field p-4 text-center has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
           <svg
             width="26"
             height="26"
@@ -103,7 +104,7 @@ export default function IssueReportForm({
           >
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
           </svg>
-          <span className="text-[15px] font-semibold text-accent-strong">
+          <span className="text-[15px] font-semibold text-accent">
             {text.addPhotos}
           </span>
           <input
@@ -167,7 +168,7 @@ export default function IssueReportForm({
           {(["GUEST", "CLEANER"] as const).map((role) => (
             <label
               key={role}
-              className="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[15px] font-semibold text-foreground-soft has-checked:border-accent has-checked:bg-accent-tint has-checked:text-accent-strong has-focus-visible:outline-2 has-focus-visible:outline-accent"
+              className="flex min-h-14 cursor-pointer items-center gap-2.5 rounded-2xl bg-field px-3.5 text-[15px] font-semibold has-checked:bg-accent has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus"
             >
               <input
                 type="radio"
@@ -197,11 +198,11 @@ export default function IssueReportForm({
       </fieldset>
       <Input label={text.nameLabel} name="reporterName" maxLength={100} />
       {photoError && (
-        <p className="text-sm text-emergency-text">{photoError}</p>
+        <p className="text-sm text-attention-text">{photoError}</p>
       )}
       {!photoError && error && (
         <div className="flex flex-col gap-2.5">
-          <p className="text-sm text-emergency-text">
+          <p className="text-sm text-attention-text">
             {error === "TOO_MANY_REPORTS"
               ? text.tooManyReports
               : text.sendFailed}
@@ -209,7 +210,7 @@ export default function IssueReportForm({
           {error === "TOO_MANY_REPORTS" && contactPhone && (
             <a
               href={`tel:${contactPhone.replace(/\s/g, "")}`}
-              className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-accent bg-surface px-5 text-[15px] font-semibold text-accent-strong"
+              className={BUTTON_CLASSES.secondary}
             >
               {text.callHost}: {contactPhone}
             </a>

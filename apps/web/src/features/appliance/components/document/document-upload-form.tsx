@@ -35,7 +35,7 @@ export default function DocumentUploadForm({
     <Form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="unitId" value={unitId} />
       <input type="hidden" name="kind" value={kind} />
-      <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-[1.5px] border-dashed border-line-strong bg-surface p-4 text-center has-[:focus-visible]:border-accent">
+      <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl bg-field p-4 text-center has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus">
         <svg
           width="28"
           height="28"
@@ -50,7 +50,7 @@ export default function DocumentUploadForm({
         >
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
         </svg>
-        <span className="text-[15px] font-semibold text-accent-strong">
+        <span className="text-[15px] font-semibold text-accent">
           {pickLabel}
         </span>
         {fileName && (
@@ -74,7 +74,7 @@ export default function DocumentUploadForm({
         />
       </label>
       {(sizeError ?? error) && (
-        <p className="text-sm text-emergency-text">{sizeError ?? error}</p>
+        <p className="text-sm text-attention-text">{sizeError ?? error}</p>
       )}
       <Button type="submit" disabled={isPending || sizeError !== null}>
         {isPending ? pendingLabel : submitLabel}

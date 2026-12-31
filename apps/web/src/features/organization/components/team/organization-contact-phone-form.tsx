@@ -38,14 +38,12 @@ export default function OrganizationContactPhoneForm({
           {text.save}
         </Button>
       </div>
-      <p className="text-[13px] leading-[18px] text-muted">
-        {text.team.emergencyContactIntro}
-      </p>
+      <p className="text-sm text-muted">{text.team.emergencyContactIntro}</p>
       {state && "error" in state && (
-        <p className="text-sm text-emergency-text">{state.error}</p>
+        <p className="text-sm text-attention-text">{state.error}</p>
       )}
       {state && "isSaved" in state && (
-        <p className="text-sm text-accent-strong">{text.team.saved}</p>
+        <p className="text-sm text-accent">{text.team.saved}</p>
       )}
     </Form>
   );

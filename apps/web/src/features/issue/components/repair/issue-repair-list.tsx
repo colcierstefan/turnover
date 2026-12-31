@@ -66,7 +66,7 @@ export default function IssueRepairList({
           <li key={repair.id}>
             <Link
               href={`/units/${repair.unitId}/issues/${repair.id}${isOpenedFromIssues ? "?from=issues" : ""}`}
-              className="flex flex-col gap-1 rounded-2xl border border-line bg-surface px-3.5 py-3"
+              className="flex flex-col gap-1 rounded-[20px] bg-surface px-3.5 py-3"
             >
               <span className="flex items-baseline justify-between gap-2">
                 <span className="line-clamp-2 min-w-0 text-base leading-[22px] font-semibold">
@@ -90,18 +90,16 @@ export default function IssueRepairList({
                 </span>
               </span>
               {showUnit && (
-                <span className="text-[13px] leading-[18px] text-muted">
-                  {repair.unit.name}
-                </span>
+                <span className="text-sm text-muted">{repair.unit.name}</span>
               )}
               {repair.costNote && (
-                <span className="line-clamp-2 text-[13px] leading-[18px] text-muted">
+                <span className="line-clamp-2 text-sm text-muted">
                   {repair.costNote}
                 </span>
               )}
               {(fixedBy || repair.costRon !== null) && (
                 <span className="mt-2 flex items-center justify-between gap-2">
-                  <span className="text-[13px] text-foreground-soft">
+                  <span className="text-sm text-muted">
                     {fixedBy && `${text.fixedByLabel}: ${fixedBy}`}
                   </span>
                   {repair.costRon !== null && (

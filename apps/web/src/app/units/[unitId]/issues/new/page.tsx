@@ -42,9 +42,7 @@ async function NewIssue({
           title={text.newIssue.title}
           back={{ href: `/units/${unit.id}`, label: unit.name }}
         >
-          <p className="text-[13px] leading-[18px] text-muted">
-            {text.newIssue.intro}
-          </p>
+          <p className="text-sm text-muted">{text.newIssue.intro}</p>
         </PageHeader>
         <IssueNewForm
           unitId={unit.id}

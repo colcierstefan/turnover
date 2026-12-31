@@ -6,7 +6,7 @@ export default function AppBrand() {
       <span className="flex size-10 items-center justify-center rounded-xl bg-accent">
         <AppBrandMark size={22} />
       </span>
-      <span className="text-[22px] font-bold tracking-tight">Turnover</span>
+      <span className="text-[22px] font-bold tracking-[-0.02em]">Turnover</span>
     </div>
   );
 }

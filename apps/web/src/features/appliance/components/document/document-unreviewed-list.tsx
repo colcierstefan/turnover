@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { DocumentKind } from "@turnover/core/appliance/constants/appliance.constants";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import DocumentDiscardButton from "@/features/appliance/components/document/document-discard-button";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
@@ -29,7 +30,7 @@ export default function DocumentUnreviewedList({
             <p className="text-[15px] font-semibold">
               {text.appliance.documentKinds[document.kind]}
             </p>
-            <p className="text-[13px] text-muted">
+            <p className="text-sm text-muted">
               {text.documentReview.uploadedOn(
                 dateFormat.format(document.createdAt),
               )}
@@ -38,7 +39,7 @@ export default function DocumentUnreviewedList({
           <div className="flex gap-2">
             <Link
               href={`/units/${unitId}/documents/${document.id}/review`}
-              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl bg-accent px-5 text-[15px] font-semibold text-white"
+              className={`${BUTTON_CLASSES.primary} flex-1`}
             >
               {text.documentReview.review}
             </Link>

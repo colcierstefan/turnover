@@ -39,15 +39,15 @@ export default function DocumentReviewForm({
       {rows.map((row, index) => (
         <section
           key={index}
-          className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4"
+          className="flex flex-col gap-3 rounded-[20px] bg-surface p-4 [--color-field:var(--color-background)]"
         >
           {(row.description || rows.length > 1) && (
             <div className="flex items-baseline justify-between gap-3">
               {row.description && (
-                <h2 className="text-[17px] font-bold">{row.description}</h2>
+                <h2 className="text-title">{row.description}</h2>
               )}
               {rows.length > 1 && (
-                <span className="ml-auto shrink-0 text-[13px] text-muted">
+                <span className="ml-auto shrink-0 text-sm text-muted">
                   {text.documentReview.rowPosition(index + 1, rows.length)}
                 </span>
               )}
@@ -96,8 +96,8 @@ export default function DocumentReviewForm({
           </fieldset>
         </section>
       ))}
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+      {error && <p className="text-sm text-attention-text">{error}</p>}
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-background pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-md gap-2.5 px-4 pt-3 pb-6">
           <DocumentDiscardButton documentId={documentId} language={language} />
           <Button type="submit" disabled={isPending} className="flex-1">

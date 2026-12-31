@@ -43,7 +43,7 @@ export default function ApplianceCategoryIcon({
 
   return (
     <span
-      className={`flex shrink-0 items-center justify-center bg-accent-tint text-accent-strong ${box}`}
+      className={`flex shrink-0 items-center justify-center bg-accent-tint ${box}`}
     >
       <svg
         width={iconSize}

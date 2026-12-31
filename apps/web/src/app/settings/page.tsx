@@ -39,7 +39,7 @@ async function Settings() {
         <section className="flex flex-col gap-3">
           <h2
             id="settings-language-title"
-            className="text-xs font-semibold tracking-wider text-muted uppercase"
+            className="text-[15px] font-semibold"
           >
             {text.settings.language}
           </h2>
@@ -49,7 +49,7 @@ async function Settings() {
           />
         </section>
         <section className="flex flex-col gap-3">
-          <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
+          <h2 className="text-[15px] font-semibold">
             {text.settings.notifications}
           </h2>
           <NotificationDeviceSwitch

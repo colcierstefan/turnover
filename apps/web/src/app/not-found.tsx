@@ -5,6 +5,7 @@ import userService from "@turnover/core/user/services/user.service";
 
 import AppBrand from "@/components/app-brand";
 import AppTabBar from "@/components/app-tab-bar";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function NotFound() {
@@ -27,17 +28,10 @@ async function NotFoundMessage() {
     <>
       {user?.language && <AppTabBar language={user.language} />}
       <div className="flex flex-col gap-2">
-        <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
-          {text.title}
-        </h1>
-        <p className="text-[15px] leading-[22px] text-foreground-soft">
-          {text.body}
-        </p>
+        <h1 className="text-headline text-balance">{text.title}</h1>
+        <p className="text-[17px] leading-relaxed text-muted">{text.body}</p>
       </div>
-      <Link
-        href="/issues"
-        className="flex min-h-14 items-center justify-center rounded-2xl bg-accent px-5 text-[17px] font-semibold text-white"
-      >
+      <Link href="/issues" className={BUTTON_CLASSES.primary}>
         {text.action}
       </Link>
     </>

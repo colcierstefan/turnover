@@ -11,7 +11,7 @@ import Form from "@/components/form";
 import { reportIssue } from "@/features/issue/actions/issue.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
-const LABEL_CLASS = "text-[13px] font-semibold text-foreground-soft";
+const LABEL_CLASS = "text-[15px] font-semibold";
 
 export default function IssueNewForm({
   unitId,
@@ -41,7 +41,7 @@ export default function IssueNewForm({
           maxLength={2000}
           rows={4}
           placeholder={text.newIssue.descriptionPlaceholder}
-          className="min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-3.5 py-3 text-base text-foreground focus:border-accent focus:outline-none"
+          className="min-w-0 rounded-2xl bg-field px-4 py-3 text-base"
         />
       </label>
       <label className="flex flex-col gap-1.5">
@@ -49,7 +49,7 @@ export default function IssueNewForm({
         <select
           name="applianceId"
           defaultValue=""
-          className="h-12 min-w-0 rounded-xl border-[1.5px] border-line-strong bg-surface px-2.5 text-base text-foreground focus:border-accent focus:outline-none"
+          className="h-13 min-w-0 rounded-2xl border-r-12 border-transparent bg-field pl-3 text-base"
         >
           <option value="">{text.newIssue.noAppliance}</option>
           {appliances.map((appliance) => (
@@ -72,10 +72,10 @@ export default function IssueNewForm({
           name="photos"
           multiple
           accept={REPORT_PHOTO_CONTENT_TYPES.join(",")}
-          className="text-sm text-foreground-soft file:mr-3 file:min-h-11 file:rounded-xl file:border-[1.5px] file:border-line-strong file:bg-surface file:px-4 file:text-sm file:font-semibold file:text-foreground"
+          className="text-sm text-muted file:mr-3 file:min-h-11 file:rounded-xl file:bg-accent-tint file:px-4 file:text-[15px] file:font-semibold file:text-foreground"
         />
       </label>
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <Button type="submit" disabled={isPending}>
         {isPending ? text.newIssue.submitting : text.newIssue.submit}
       </Button>

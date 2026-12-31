@@ -40,7 +40,7 @@ async function Issues({
   );
   const text = MANAGER_TEXT[user.language].issues;
   const tabClass = (isActive: boolean) =>
-    `flex h-11 flex-1 items-center justify-center rounded-[9px] text-sm ${isActive ? "border border-line bg-surface font-semibold text-foreground" : "font-medium text-muted"}`;
+    `flex h-11 flex-1 items-center justify-center rounded-xl text-[15px] ${isActive ? "bg-background font-semibold shadow-sm" : "font-medium text-muted"}`;
 
   return (
     <>
@@ -55,7 +55,7 @@ async function Issues({
             />
           }
         />
-        <nav className="flex gap-1 rounded-xl bg-surface-muted p-1">
+        <nav className="flex gap-1 rounded-2xl bg-surface p-1">
           <Link
             href="/issues"
             aria-current={isClosedTab ? undefined : "page"}
@@ -112,7 +112,7 @@ async function IssueUnitOpenList({
         </p>
         <Link
           href="/issues"
-          className="flex min-h-11 items-center text-sm font-semibold text-accent-strong"
+          className="flex min-h-11 items-center text-sm font-semibold text-accent"
         >
           {text.showAllUnits}
         </Link>

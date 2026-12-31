@@ -3,15 +3,13 @@ export default function AppBrandMark({ size }: Readonly<{ size: number }>) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
+      viewBox="0 0 20 20"
       fill="none"
-      stroke="white"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5" />
+      <path d="M3 1h6.35v15H3zM10.65 1H17v15h-6.35z" fill="#ffcf8c" />
+      <path d="M3 1h6.35v4.6H3zM10.65 1H17v4.6h-6.35z" fill="#ffe0b0" />
+      <path d="M1.2 16h17.6v2.4H1.2z" fill="#dfe8e3" />
     </svg>
   );
 }

@@ -1,5 +1,6 @@
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import Card from "@/components/card";
 import CopyButton from "@/components/copy-button";
 import UnitRegenerateLinkButton from "@/features/unit/components/unit/unit-regenerate-link-button";
@@ -27,9 +28,9 @@ export default function UnitReportLinkCard({
         <img
           src={qrDataUrl}
           alt={text.reportLink.qrAlt(unit.name)}
-          className="size-28 shrink-0 rounded-xl border border-line bg-white p-1.5"
+          className="size-28 shrink-0 rounded-2xl bg-white p-1.5"
         />
-        <p className="min-w-0 rounded-xl bg-surface-muted p-3 font-mono text-[13px] break-all text-foreground-soft">
+        <p className="min-w-0 font-mono text-[13px] break-all text-muted">
           {reportUrl}
         </p>
       </div>
@@ -43,7 +44,7 @@ export default function UnitReportLinkCard({
         <a
           href={qrDataUrl}
           download={text.reportLink.qrFileName(unit.name)}
-          className="inline-flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"
+          className={BUTTON_CLASSES.secondary}
         >
           {text.reportLink.downloadQr}
         </a>

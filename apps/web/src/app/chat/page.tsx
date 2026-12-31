@@ -34,7 +34,7 @@ async function Chat() {
           title={text.title}
           action={
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-surface-muted px-3 text-xs font-semibold text-foreground-soft">
+              <span className="inline-flex h-[30px] items-center gap-1.5 rounded-full bg-surface px-3 text-[13px] font-medium text-muted">
                 <svg
                   width="14"
                   height="14"

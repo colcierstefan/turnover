@@ -38,7 +38,7 @@ export default async function IssueSummaryCard({
                     href={`/units/${issue.unitId}/issues/${issue.id}?from=issues`}
                     className="inline-flex min-h-11 max-w-full items-center"
                   >
-                    <span className="inline-flex h-7 max-w-full items-center rounded-full border border-accent-line bg-surface px-2.5 text-xs font-semibold text-accent-strong">
+                    <span className="inline-flex h-7 max-w-full items-center rounded-full bg-background px-3 text-[13px] font-semibold">
                       <span className="truncate">
                         {issue.applianceCategory
                           ? applianceText.categories[issue.applianceCategory]

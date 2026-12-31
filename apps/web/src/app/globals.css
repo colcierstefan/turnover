@@ -1,46 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: #faf8f5;
-  --color-foreground: #1f2a2e;
-  --color-foreground-soft: #3b474b;
-  --color-muted: #5e6b70;
+  --text-headline: 36px;
+  --text-headline--line-height: 1.05;
+  --text-headline--letter-spacing: -0.035em;
+  --text-headline--font-weight: 600;
+  --text-title: 21px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
 
-  --color-surface: #ffffff;
-  --color-surface-muted: #efebe4;
-  --color-line: #e8e3db;
-  --color-line-strong: #958d7f;
-  --color-pending: #b9b2a6;
-  --color-skeleton: #e0dad0;
+  --spacing-tab-bar: calc(72px + env(safe-area-inset-bottom));
 
-  --color-accent: #1f8268;
-  --color-accent-strong: #14594a;
-  --color-accent-soft: #9cd3c0;
-  --color-accent-tint: #e3f2ec;
-  --color-accent-line: #cbe6db;
+  --color-background: #ffffff;
+  --color-foreground: #10231f;
+  --color-muted: #51625c;
 
-  --color-emergency: #c2362b;
-  --color-emergency-tint: #fbe6e3;
-  --color-emergency-text: #9e2a21;
+  --color-surface: #eef3f0;
+  --color-field: var(--color-surface);
+  --color-line: #d5dfda;
+  --color-line-strong: #71857d;
+  --color-focus: #2f7fb8;
 
-  --color-attention: #b26a00;
-  --color-attention-tint: #fdf1dc;
-  --color-attention-text: #8a5200;
+  --color-accent: #123f35;
+  --color-accent-muted: #c5d9d0;
+  --color-accent-tint: #dde8e1;
 
-  --color-neutral: #6b8a97;
-  --color-neutral-tint: #e8eef1;
-  --color-neutral-text: #34505c;
+  --color-lamp: #f0a35c;
+  --color-lamp-light: #ffd08a;
 
-  --color-whatsapp: #0f6b35;
-  --color-whatsapp-chat: #efeae2;
-  --color-whatsapp-bubble: #dcf3e1;
+  --color-emergency: #7a2c22;
+  --color-emergency-tint: #f6dcd4;
+
+  --color-attention: #d98640;
+  --color-attention-tint: #fbe9d3;
+  --color-attention-text: #8a4510;
+
+  --color-neutral: #77878f;
+  --color-neutral-tint: #d3e2e8;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  ::placeholder {
+    color: var(--color-muted);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* iOS keeps fixed elements above the on-screen keyboard, where the tab bar covers the field being typed in. */

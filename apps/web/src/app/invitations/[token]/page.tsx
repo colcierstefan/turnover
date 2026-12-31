@@ -56,13 +56,11 @@ async function Invitation({
           {text.invitedAfter}
         </p>
         {user.email.toLowerCase() !== invitation.email ? (
-          <p className="text-[15px] leading-[22px] text-foreground-soft">
+          <p className="text-base text-muted">
             {text.otherAccount(invitation.email, user.email)}
           </p>
         ) : !user.isEmailVerified ? (
-          <p className="text-[15px] leading-[22px] text-foreground-soft">
-            {text.verifyEmail(user.email)}
-          </p>
+          <p className="text-base text-muted">{text.verifyEmail(user.email)}</p>
         ) : (
           <OrganizationInvitationAcceptForm
             token={token}
@@ -72,7 +70,7 @@ async function Invitation({
       </Card>
       <a
         href="/auth/logout"
-        className="flex min-h-11 items-center justify-center text-sm font-semibold text-accent-strong"
+        className="flex min-h-11 items-center justify-center text-sm font-semibold text-accent"
       >
         {text.logOutForOtherAccount}
       </a>

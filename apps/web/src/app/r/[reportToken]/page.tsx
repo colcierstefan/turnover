@@ -39,10 +39,8 @@ async function Report({
           <IssueReportLanguageSwitch language={language} />
         </div>
         <div className="flex flex-col gap-2 pt-6">
-          <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
-            {text.invalidLink}
-          </h1>
-          <p className="text-base leading-6 text-foreground-soft">
+          <h1 className="text-headline text-balance">{text.invalidLink}</h1>
+          <p className="text-[17px] leading-relaxed text-muted">
             {text.invalidLinkHint}
           </p>
         </div>

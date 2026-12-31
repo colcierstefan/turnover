@@ -19,7 +19,7 @@ const BAR_CLASSES = {
   attention: "bg-attention",
   neutral: "bg-neutral",
   accent: "bg-accent",
-  muted: "bg-pending",
+  muted: "bg-line",
 };
 
 export default function IssueOpenList({
@@ -72,7 +72,7 @@ export default function IssueOpenList({
           <li key={issue.id}>
             <Link
               href={`/units/${issue.unitId}/issues/${issue.id}${isOpenedFromIssues ? "?from=issues" : ""}`}
-              className="flex overflow-hidden rounded-2xl border border-line bg-surface"
+              className="flex overflow-hidden rounded-[20px] bg-surface"
             >
               <span
                 aria-hidden="true"
@@ -82,7 +82,7 @@ export default function IssueOpenList({
                 <span className="line-clamp-3 text-base leading-[22px] font-semibold">
                   {issue.description}
                 </span>
-                <span className="text-[13px] leading-[18px] text-muted">
+                <span className="text-sm text-muted">
                   {issue.unit && `${issue.unit.name} · `}
                   {[text.reporterRoles[issue.reporterRole], issue.reporterName]
                     .filter(Boolean)
@@ -99,7 +99,7 @@ export default function IssueOpenList({
                       )}
                     </span>
                   ) : (
-                    <span className="text-sm font-semibold text-accent-strong">
+                    <span className="text-sm font-semibold text-accent">
                       {text.visitOn(
                         visitDateFormat.format(issue.scheduledFor),
                         issue.scheduledTime,

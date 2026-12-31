@@ -49,9 +49,7 @@ export default function IssueReportFlow({
           <div className="flex justify-end">
             <IssueReportLanguageSwitch language={language} />
           </div>
-          <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
-            {text.title(unitName)}
-          </h1>
+          <h1 className="text-headline text-balance">{text.title(unitName)}</h1>
         </div>
       ) : (
         <h1 className="text-sm font-semibold text-muted">

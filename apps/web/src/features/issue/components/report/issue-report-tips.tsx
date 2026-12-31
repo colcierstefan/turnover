@@ -33,10 +33,8 @@ export default function IssueReportTips({
   return (
     <div className="flex flex-1 flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <h2 className="text-[28px] leading-[34px] font-bold tracking-tight">
-          {text.tipsTitle}
-        </h2>
-        <p className="text-base leading-6 text-foreground-soft">
+        <h2 className="text-headline text-balance">{text.tipsTitle}</h2>
+        <p className="text-[17px] leading-relaxed text-muted">
           {text.tipsIntro}
         </p>
       </div>
@@ -44,11 +42,11 @@ export default function IssueReportTips({
         {tips.map((tip, index) => (
           <li
             key={tip}
-            className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 text-base leading-[22px]"
+            className="flex items-center gap-3 rounded-[20px] bg-surface px-3.5 py-3 text-base leading-[22px]"
           >
             <span
               aria-hidden="true"
-              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-tint text-sm font-bold text-accent-strong"
+              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent-tint text-sm font-semibold"
             >
               {index + 1}
             </span>
@@ -56,7 +54,7 @@ export default function IssueReportTips({
           </li>
         ))}
       </ol>
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <div className="mt-auto flex flex-col gap-2.5">
         <Button
           type="button"

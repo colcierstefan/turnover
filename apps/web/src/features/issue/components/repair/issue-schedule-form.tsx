@@ -48,7 +48,7 @@ export default function IssueScheduleForm({
           defaultValue={scheduledTime ?? ""}
         />
       </div>
-      {error && <p className="text-sm text-emergency-text">{error}</p>}
+      {error && <p className="text-sm text-attention-text">{error}</p>}
       <Button
         type="submit"
         variant="secondary"

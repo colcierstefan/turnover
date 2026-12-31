@@ -5,50 +5,25 @@ import organizationService from "@turnover/core/organization/services/organizati
 import userService from "@turnover/core/user/services/user.service";
 
 import AppBrand from "@/components/app-brand";
-import AppDocumentLanguage from "@/components/app-document-language";
+import { BUTTON_CLASSES } from "@/components/button.constants";
 import Card from "@/components/card";
 import OrganizationCreateForm from "@/features/organization/components/organization/organization-create-form";
+import UserSignInPage from "@/features/user/components/sign-in/user-sign-in-page";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 import { getBrowserLanguage } from "@/server/browser-language.server";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-7 px-5 pt-12 pb-7">
-      <AppBrand />
-      <Suspense fallback={<p className="text-muted">…</p>}>
-        <Account />
-      </Suspense>
-    </main>
+    <Suspense fallback={<div className="min-h-dvh bg-accent" />}>
+      <Account />
+    </Suspense>
   );
 }
 
 async function Account() {
   const user = await userService.getCurrentUser();
 
-  if (!user) {
-    const language = await getBrowserLanguage();
-    const text = MANAGER_TEXT[language].home;
-    return (
-      <div className="flex flex-col gap-5">
-        <AppDocumentLanguage language={language} />
-        <p className="text-[17px] leading-[26px] text-foreground-soft">
-          {text.tagline}
-        </p>
-        <a
-          href="/auth/login"
-          className="flex min-h-14 items-center justify-center rounded-2xl bg-accent px-5 text-[17px] font-semibold text-white"
-        >
-          {text.logIn}
-        </a>
-        <a
-          href="/auth/login?screen_hint=signup"
-          className="flex min-h-14 items-center justify-center rounded-2xl border-[1.5px] border-line-strong bg-surface px-5 text-[17px] font-semibold"
-        >
-          {text.signUp}
-        </a>
-      </div>
-    );
-  }
+  if (!user) return <UserSignInPage language={await getBrowserLanguage()} />;
 
   if (!user.language) redirect("/language");
   if (await organizationService.getMembershipForUser(user.id)) {
@@ -58,27 +33,23 @@ async function Account() {
   const text = MANAGER_TEXT[user.language].home;
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-[28px] leading-[34px] font-bold tracking-tight">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 pt-8 pb-7">
+      <AppBrand />
+      <div className="flex flex-col gap-2 pt-3">
+        <h1 className="text-headline text-balance">
           {text.createOrganizationTitle}
         </h1>
-        <p className="text-sm text-muted">
+        <p className="text-base break-words text-muted">
           {text.signedInAs(user.name ?? user.email)}
         </p>
       </div>
       <Card>
-        <p className="text-[15px] leading-[22px] text-foreground-soft">
-          {text.createOrganizationIntro}
-        </p>
+        <p className="text-base text-muted">{text.createOrganizationIntro}</p>
         <OrganizationCreateForm language={user.language} />
       </Card>
-      <a
-        href="/auth/logout"
-        className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-line-strong bg-surface px-5 text-[15px] font-semibold"
-      >
+      <a href="/auth/logout" className={BUTTON_CLASSES.secondary}>
         {text.logOut}
       </a>
-    </div>
+    </main>
   );
 }
