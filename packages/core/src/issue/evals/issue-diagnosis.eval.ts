@@ -81,6 +81,7 @@ try {
         problemTitle: actual.problemTitle,
         likelyCauseTitle: actual.likelyCauseTitle,
         likelyCause: actual.likelyCause,
+        nextSteps: actual.nextSteps,
       },
       Object.values(score).every(Boolean) ? "ok" : "miss",
     );

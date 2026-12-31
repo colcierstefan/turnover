@@ -2,11 +2,17 @@ import { generateText, Output } from "ai";
 import { z } from "zod";
 
 import env from "@turnover/core/config/env.config";
-import type { IssueReportEvalCase } from "@turnover/core/issue/evals/issue-report.dataset";
+import {
+  getReportText,
+  type IssueReportEvalCase,
+} from "@turnover/core/issue/evals/issue-report.dataset";
 import { READER_LANGUAGE_INSTRUCTIONS } from "@turnover/core/issue/prompts/issue-report.prompts";
 import type { ReportTriageOutput } from "@turnover/core/issue/schemas/report-triage.schema";
 import vertex from "@turnover/core/lib/vertex";
-import { matchesExpected } from "@turnover/core/utils/eval.utils";
+import {
+  assumesApartment,
+  matchesExpected,
+} from "@turnover/core/utils/eval.utils";
 
 export const REPORT_TRIAGE_JUDGE_NAME = "report-triage-judge";
 
@@ -39,6 +45,10 @@ export const scoreReportTriage = async (
     ...(evalCase.pickedApplianceCategory && {
       questionsAcceptPick: !judgement.asksWhichAppliance,
     }),
+    doesNotAssumeApartment: !assumesApartment(
+      getReportText(evalCase),
+      actual.questions,
+    ),
   };
 };
 
@@ -49,7 +59,7 @@ const judgeQuestions = async (
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: questionsJudgeSchema }),
-    prompt: `A guest reported a problem in a rental apartment and is asked these questions. Expected language: ${READER_LANGUAGE_INSTRUCTIONS[language]}.\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
+    prompt: `A guest reported a problem in a rental property and is asked these questions. Expected language: ${READER_LANGUAGE_INSTRUCTIONS[language]}.\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
     providerOptions: {
       vertex: { thinkingConfig: { thinkingLevel: "minimal" } },
     },

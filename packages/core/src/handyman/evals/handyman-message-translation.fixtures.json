@@ -63,6 +63,11 @@
       "id": "translation-two-problems-one-visit",
       "textEn": "Hello, two things at Bd. 21 Decembrie 1989 nr. 90, ap. 31, Cluj-Napoca: the bathroom tap drips and the kitchen sink drains slowly. Could you look at both in one visit, maybe Thursday after 5 pm?",
       "mustContain": ["21 Decembrie 1989", "90", "31", "Cluj-Napoca"]
+    },
+    {
+      "id": "translation-house-garden-tap",
+      "textEn": "Hello Radu, the garden tap at the house on Str. Livezilor 14, Breaza leaks and the wall behind it is wet. The gate is open, you can go in from the garden. Could you come on Friday?",
+      "mustContain": ["Radu", "Livezilor", "14", "Breaza"]
     }
   ]
 }

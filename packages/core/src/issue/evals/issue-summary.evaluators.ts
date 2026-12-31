@@ -36,6 +36,13 @@ export const scoreSummary = async (
   const emergencyIds = openIssues
     .filter((issue) => issue.emergencyType)
     .map((issue) => issue.id);
+  const text = [
+    summary.headline,
+    ...summary.points.map((point) => point.text),
+  ].join("\n");
+  const emergencyUnitNames = openIssues
+    .filter((issue) => issue.emergencyType)
+    .map((issue) => issue.unitName);
   const judgement = await judgeSummary(evalCase, summary);
   return {
     score: {
@@ -53,11 +60,12 @@ export const scoreSummary = async (
         ),
       }),
       ...(evalCase.language === "RO" && {
-        writesLeiInRomanian: ![
-          summary.headline,
-          ...summary.points.map((point) => point.text),
-        ].some((text) => /\bRON\b/.test(text)),
+        writesLeiInRomanian: !/\bRON\b/.test(text),
       }),
+      neverSaysUnit: !/(?<!\bAC )\bunits?\b|\bunit[aă]/i.test(text),
+      keepsNamesOfEmergencyUnits: emergencyUnitNames.every((name) =>
+        text.includes(name),
+      ),
       numbersMatchFacts: judgement.numbersMatchFacts,
       linksMatchPoints: judgement.linksMatchPoints,
     },
@@ -72,7 +80,7 @@ const judgeSummary = async (
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: summaryJudgeSchema }),
-    prompt: `You check a summary another model wrote for a rental apartment manager from the facts below. The facts are correct. Read every number in the summary and look it up in the facts. The summary may be in Romanian: translated wording around a number (for example "între 350 și 550 RON" or "350 la 550 RON" for "350 to 550 RON") is fine; only the numbers and what they belong to matter.
+    prompt: `You check a summary another model wrote for a rental property manager from the facts below. The facts are correct. Read every number in the summary and look it up in the facts. The summary may be in Romanian: translated wording around a number (for example "între 350 și 550 RON" or "350 la 550 RON" for "350 to 550 RON") is fine; only the numbers and what they belong to matter.
 
 Facts and instructions the summary was written from:
 """${buildIssueSummaryPrompt({ ...evalCase.facts, language: evalCase.language })}"""

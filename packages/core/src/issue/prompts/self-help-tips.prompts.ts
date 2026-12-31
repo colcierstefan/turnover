@@ -5,13 +5,13 @@ import {
 import type { SelfHelpTipsInput } from "@turnover/core/issue/schemas/self-help-tips.schema";
 
 export const buildSelfHelpTipsPrompt = (input: SelfHelpTipsInput) =>
-  `A guest or cleaner in a short-term rental apartment reported a problem. The manager has been told. Before a handyman comes, suggest safe things the reporter can try themselves, if any apply.
+  `A guest or cleaner in a short-term rental property (a studio, an apartment or a house) reported a problem. The manager has been told. Before a handyman comes, suggest safe things the reporter can try themselves, if any apply.
 
 ${formatReportContext(input)}
 ${formatFollowUps(input.followUps)}
 
 Allowed tips are things any guest can do without tools and without risk:
-- switching a tripped switch in the apartment's breaker panel back up, or resetting a tripped socket (RCD) button
+- switching a tripped switch in the breaker panel back up, or resetting a tripped socket (RCD) button
 - turning off the child lock or key lock on an appliance, using its buttons as the manual describes
 - closing a door or lid properly, choosing a program again, pressing the appliance's own reset or start button
 - unplugging an appliance, waiting a minute and plugging it back in
@@ -30,6 +30,7 @@ Rules:
 - Every tip must be one of the allowed kinds above. When a useful step is not on that list, leave it out.
 - Only give tips that fit this report and the answers. A broken part, damaged item or anything only a handyman can fix gets no tips.
 - At most 4 tips, each one short instruction, most likely first.
+- The place can be a house: never call it an apartment ("apartament" in Romanian), unless the report says it is one.
 - Return no tips when nothing safe applies. An empty list is a good answer.
 - Write the tips in ${READER_LANGUAGE_INSTRUCTIONS[input.reporterLanguage]}.`;
 

@@ -26,7 +26,9 @@ async function NewUnit() {
         <PageHeader
           title={text.addUnitTitle}
           back={{ href: "/units", label: text.title }}
-        />
+        >
+          <p className="text-muted">{text.addUnitHint}</p>
+        </PageHeader>
         <UnitCreateForm language={user.language} />
       </main>
     </>

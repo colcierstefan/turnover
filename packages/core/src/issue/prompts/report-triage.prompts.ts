@@ -7,7 +7,7 @@ import type { ReportTriageInput } from "@turnover/core/issue/schemas/report-tria
 export const buildReportTriagePrompt = (
   input: Omit<ReportTriageInput, "photos">,
 ) =>
-  `A guest or cleaner in a short-term rental apartment reported a problem. Photos they attached, if any, come before this text.
+  `A guest or cleaner in a short-term rental property (a studio, an apartment or a house) reported a problem. Photos they attached, if any, come before this text.
 
 ${formatReportContext(input)}
 
@@ -18,7 +18,7 @@ Step 1: emergency check. Decide this first, from the description and the photos.
 When the report could be one of these, choose the emergency. Missing a real emergency is far worse than a false alarm. Otherwise emergencyType is null.
 
 Step 2: only when it is not an emergency, ask up to two follow-up questions, shown together on one screen.
-- Questions only gather facts that are still missing: what the reporter sees, hears or smells (for example: is there power anywhere else in the apartment, does the display show an error code, does the appliance make any sound).
+- Questions only gather facts that are still missing: what the reporter sees, hears or smells (for example: is there power in other rooms, does the display show an error code, does the appliance make any sound).
 - Never suggest a fix or ask whether they tried one ("Have you tried...", "Did you check the breaker...", "Have you cleaned..."). Fixes are suggested in a later step.
 - Never ask something the description or photos already answer. When the report already names the symptom clearly (an error code, a symbol on the display, what works and what does not), ask nothing.
 - Each question is one short sentence a non-technical guest can answer in a few words.

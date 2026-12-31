@@ -119,7 +119,7 @@ export const buildIssueDiagnosisOutputSchema = (
       ? z.enum(applianceIds as [string, ...string[]]).nullable()
       : z.null()
     ).describe(
-      "The id of the appliance in this apartment the issue is about, or null when it is about none of them.",
+      "The id of the appliance in this property the issue is about, or null when it is about none of them.",
     ),
   });
 export type IssueDiagnosisOutput = z.infer<

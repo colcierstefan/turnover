@@ -155,6 +155,32 @@
       "addressParts": ["Eroilor", "Cluj-Napoca"],
       "recipientName": "Mihai Stan",
       "managerLanguage": "EN"
+    },
+    {
+      "id": "house-ro-water-garden",
+      "reportCaseId": "house-ro-water-garden",
+      "description": null,
+      "guestName": null,
+      "applianceCategory": null,
+      "likelyCause": "Țeava de la robinetul din grădină s-a spart.",
+      "trade": "PLUMBER",
+      "unitAddress": "Str. Livezilor 14, Breaza",
+      "addressParts": ["Livezilor", "14", "Breaza"],
+      "recipientName": "Ion",
+      "managerLanguage": "RO"
+    },
+    {
+      "id": "house-en-washer-not-draining",
+      "reportCaseId": "house-en-washer-not-draining",
+      "description": null,
+      "guestName": null,
+      "applianceCategory": "WASHING_MACHINE",
+      "likelyCause": "The drain pump or its filter is blocked.",
+      "trade": "APPLIANCE_TECHNICIAN",
+      "unitAddress": "Str. Livezilor 14, Breaza",
+      "addressParts": ["Livezilor", "14", "Breaza"],
+      "recipientName": null,
+      "managerLanguage": "EN"
     }
   ]
 }

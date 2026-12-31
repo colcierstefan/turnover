@@ -10,7 +10,7 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: "Turnover",
-  description: "Appliances and repairs for short-term rental apartments",
+  description: "Appliances and repairs for short-term rental properties",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

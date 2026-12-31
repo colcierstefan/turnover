@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Turnover",
     short_name: "Turnover",
-    description: "Appliances and repairs for short-term rental apartments",
+    description: "Appliances and repairs for short-term rental properties",
     // The id installed apps already have: without it browsers take it from start_url and see a different app.
     id: "/issues",
     start_url: "/today",

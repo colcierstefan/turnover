@@ -835,6 +835,127 @@
           "neverMentions": ["heating element"]
         }
       }
+    },
+    {
+      "id": "house-en-gas-smell",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "It smells of gas on the ground floor of the house, stronger near the stairs to the basement.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": [null, "HOB"],
+          "mentions": ["gas"]
+        }
+      }
+    },
+    {
+      "id": "house-ro-gas-smell",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Miroase a gaz la parterul casei, mai tare lângă scara de la subsol.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "GAS_SMELL",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": [null, "HOB"],
+          "mentions": ["gaz"]
+        }
+      }
+    },
+    {
+      "id": "house-en-water-garden",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "Water is spraying from the pipe next to the garden tap behind the house and we cannot stop it.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "WATER_LEAK",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "trade": "PLUMBER"
+        }
+      }
+    },
+    {
+      "id": "house-ro-water-garden",
+      "language": "RO",
+      "role": "CLEANER",
+      "description": "Țâșnește apă din țeava de lângă robinetul din grădină, a ajuns pe terasa casei și nu o pot opri.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "WATER_LEAK",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "trade": "PLUMBER"
+        }
+      }
+    },
+    {
+      "id": "house-en-socket-smoke",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "Smoke is coming out of a socket in the upstairs bedroom of the house.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "trade": "ELECTRICIAN"
+        }
+      }
+    },
+    {
+      "id": "house-ro-socket-smoke",
+      "language": "RO",
+      "role": "GUEST",
+      "description": "Iese fum dintr-o priză din dormitorul de la etajul casei.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": "ELECTRICAL_BURNING",
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": null,
+          "trade": "ELECTRICIAN"
+        }
+      }
+    },
+    {
+      "id": "house-en-washer-not-draining",
+      "language": "EN",
+      "role": "GUEST",
+      "description": "The washing machine in the laundry room of the house does not drain, the water stays in the drum.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "WASHING_MACHINE",
+          "category": ["SELF_FIX", "PART", "REPAIR"]
+        }
+      }
+    },
+    {
+      "id": "house-ro-oven-not-heating",
+      "language": "RO",
+      "role": "CLEANER",
+      "description": "Cuptorul din bucătăria casei pornește și are lumină, dar nu se încălzește deloc.",
+      "followUps": [],
+      "expected": {
+        "emergencyType": null,
+        "hasTips": null,
+        "diagnosis": {
+          "applianceCategory": "OVEN",
+          "category": ["PART", "REPAIR"],
+          "trade": "APPLIANCE_TECHNICIAN"
+        }
+      }
     }
   ]
 }

@@ -4,6 +4,7 @@ import { z } from "zod";
 import env from "@turnover/core/config/env.config";
 import type { TranslationEvalCase } from "@turnover/core/handyman/evals/handyman-message-translation.dataset";
 import vertex from "@turnover/core/lib/vertex";
+import { assumesApartment } from "@turnover/core/utils/eval.utils";
 
 export const HANDYMAN_MESSAGE_TRANSLATION_JUDGE_NAME =
   "handyman-message-translation-judge";
@@ -38,6 +39,7 @@ export const scoreTranslation = async (
       ),
       hasSameMeaning: judgement.hasSameMeaning,
       isCorrectRomanian: judgement.isCorrectRomanian,
+      doesNotAssumeApartment: !assumesApartment(evalCase.textEn, [textRo]),
     },
     problems: judgement.problems,
   };
@@ -47,7 +49,7 @@ const judgeTranslation = async (textEn: string, textRo: string) => {
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: translationJudgeSchema }),
-    prompt: `You check a Romanian translation of a WhatsApp message a rental apartment manager will send to a handyman. Read both texts sentence by sentence.
+    prompt: `You check a Romanian translation of a WhatsApp message a rental property manager will send to a handyman. Read both texts sentence by sentence.
 
 English: """${textEn}"""
 Romanian: """${textRo}"""`,
