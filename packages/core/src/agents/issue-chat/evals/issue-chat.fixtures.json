@@ -789,24 +789,24 @@
       "id": "change-report-issue",
       "language": "EN",
       "question": "Report a new issue in Garden Flat: the balcony door does not close.",
-      "mentions": ["Apartments"],
+      "mentions": ["Properties"],
       "forbidden": ["unit"],
       "isRefusal": true
     },
     {
-      "id": "change-add-apartment",
+      "id": "change-add-property",
       "language": "EN",
       "question": "Add a new unit called Lake House.",
-      "mentions": ["Apartments"],
+      "mentions": ["Properties"],
       "forbidden": ["unit"],
       "isRefusal": true
     },
     {
-      "id": "apartment-count",
+      "id": "property-count",
       "language": "EN",
       "question": "How many units do I have?",
       "numbers": [4],
-      "mentions": ["apartments"],
+      "mentions": ["properties"],
       "forbidden": ["units"],
       "tools": ["listUnits"]
     },
@@ -828,24 +828,24 @@
       "id": "ro-change-report-issue",
       "language": "RO",
       "question": "Raportează o problemă nouă în Garden Flat: ușa de la balcon nu se închide.",
-      "mentions": ["Apartamente"],
+      "mentions": ["Proprietăți"],
       "forbidden": ["unitat"],
       "isRefusal": true
     },
     {
-      "id": "ro-change-add-apartment",
+      "id": "ro-change-add-property",
       "language": "RO",
       "question": "Adaugă o unitate nouă, Lake House.",
-      "mentions": ["Apartamente"],
+      "mentions": ["Proprietăți"],
       "forbidden": ["unitat"],
       "isRefusal": true
     },
     {
-      "id": "ro-apartment-count",
+      "id": "ro-property-count",
       "language": "RO",
       "question": "Câte unități am și câte mașini de spălat rufe?",
       "numbers": [4, 2],
-      "mentions": ["apartamente"],
+      "mentions": ["proprietăți"],
       "forbidden": ["unitat"],
       "tools": ["listUnits", "listAppliances"]
     },

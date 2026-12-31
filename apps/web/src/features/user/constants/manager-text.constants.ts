@@ -550,7 +550,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       ],
     },
     chat: {
-      title: "Ask about your apartments",
+      title: "Ask about your properties",
       readOnly: "It only reads, so nothing gets changed.",
       intro:
         "Ask about issues, appliances, handymen and repair costs. The chat is gone when you leave the page.",
@@ -1132,7 +1132,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       ],
     },
     chat: {
-      title: "Întreabă despre apartamente",
+      title: "Întreabă despre proprietăți",
       readOnly: "Doar citește, deci nu schimbă nimic.",
       intro:
         "Întreabă despre probleme, aparate, meșteri și costurile reparațiilor. Chatul dispare când părăsești pagina.",
