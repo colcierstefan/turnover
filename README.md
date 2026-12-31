@@ -68,6 +68,16 @@ Push notifications need a VAPID key pair in `VAPID_PUBLIC_KEY` and `VAPID_PRIVAT
 pnpm --filter @turnover/core exec web-push generate-vapid-keys
 ```
 
+The `AI_*_MONTHLY_LIMIT` variables cap AI use per organization and calendar month (Europe/Bucharest). They count actions, and 0 turns a feature off:
+
+| Variable                     | Counts                                                                                      | Default in `.env.example` |
+| ---------------------------- | ------------------------------------------------------------------------------------------- | ------------------------- |
+| `AI_CHAT_MONTHLY_LIMIT`      | Chat answers                                                                                | 400                       |
+| `AI_DIAGNOSIS_MONTHLY_LIMIT` | Diagnoses, including "Diagnose again"                                                       | 50                        |
+| `AI_OTHER_MONTHLY_LIMIT`     | Handyman drafts and translations, label and invoice reading and issue summaries, all shared | 200                       |
+
+The emergency check on guest reports is never counted or stopped.
+
 `VAPID_SUBJECT` is a contact address for the push services, as `mailto:you@example.com`. Notifications need a secure context: `http://localhost:3000` on the Mac, or an HTTPS tunnel for a phone.
 
 ## Available Scripts
@@ -79,7 +89,7 @@ pnpm --filter @turnover/core exec web-push generate-vapid-keys
 | `pnpm lint`                               | ESLint                                                                                                   |
 | `pnpm type-check`                         | TypeScript without emitting                                                                              |
 | `pnpm format` / `format:fix`              | Prettier check / write                                                                                   |
-| `pnpm test`                               | Vitest unit tests (never calls a model)                                                                  |
+| `pnpm test`                               | Vitest tests (never calls a model; the AI limit tests need the local Postgres running)                   |
 | `pnpm db:migrate:create --name`           | Create a migration without applying it                                                                   |
 | `pnpm db:migrate`                         | Apply migrations                                                                                         |
 | `pnpm deploy:migrate`                     | Apply migrations to the hosted database                                                                  |
@@ -112,6 +122,18 @@ gcloud run deploy turnover --source . --region=europe-west1 --project=<project-i
   --allow-unauthenticated --no-cpu-throttling --max-instances=1 --cpu=1 --memory=1Gi \
   --set-env-vars=<every variable in .env.example that is not a secret> \
   --set-secrets=DATABASE_URL=database-url:latest,AUTH0_CLIENT_SECRET=auth0-client-secret:latest,AUTH0_SECRET=auth0-secret:latest,LANGFUSE_SECRET_KEY=langfuse-secret-key:latest,VAPID_PRIVATE_KEY=vapid-private-key:latest
+```
+
+A release that adds a variable to `.env.example` must set it in the same deploy, because the app does not start without it:
+
+```bash
+pnpm deploy:app --update-env-vars=AI_CHAT_MONTHLY_LIMIT=400,AI_DIAGNOSIS_MONTHLY_LIMIT=50,AI_OTHER_MONTHLY_LIMIT=200
+```
+
+To change a variable without a release:
+
+```bash
+gcloud run services update turnover --region=europe-west1 --project=<project-id> --update-env-vars=AI_CHAT_MONTHLY_LIMIT=600
 ```
 
 - `--no-cpu-throttling` keeps the CPU on after a response. The diagnosis of a guest report runs then, in `after()`.

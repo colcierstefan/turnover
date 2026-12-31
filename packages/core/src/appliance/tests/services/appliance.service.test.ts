@@ -45,6 +45,7 @@ const buildDocument = (id: string) => ({
   storagePath: `units/unit-1/documents/${id}`,
   contentType: "application/pdf",
   extractedData: null,
+  isReadingSkipped: false,
   reviewedAt: new Date("2026-11-21T00:00:00Z"),
   createdAt: new Date("2026-11-21T00:00:00Z"),
 });

@@ -51,6 +51,13 @@ type UnitContents = {
   issueCount: number;
 };
 
+export type AiLimitTopic =
+  | "chat"
+  | "diagnosis"
+  | "handymanDraft"
+  | "handymanTranslation"
+  | "documentReading";
+
 type ManagerText = {
   locale: string;
   formErrors: Record<FormErrorField, string>;
@@ -102,6 +109,10 @@ type ManagerText = {
     thinking: string;
     failed: string;
   };
+  aiLimits: Record<
+    AiLimitTopic,
+    { usedUp: (date: string) => string; off: string }
+  >;
   home: {
     tagline: string;
     logIn: string;
@@ -264,6 +275,7 @@ type ManagerText = {
     messageToChosenChat: string;
     messageRoLabel: string;
     messageEnLabel: string;
+    messageEnReadOnlyLabel: string;
     romanianPreviewLabel: string;
     updateRomanian: string;
     updatingRomanian: string;
@@ -488,6 +500,33 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       thinking: "Looking it up…",
       failed: "The chat could not answer. Try again.",
     },
+    aiLimits: {
+      chat: {
+        usedUp: (date) =>
+          `You've used this month's chat. It's back on ${date}.`,
+        off: "The chat is not available right now.",
+      },
+      diagnosis: {
+        usedUp: (date) =>
+          `You've used this month's diagnoses. They're back on ${date}.`,
+        off: "Diagnoses are not available right now.",
+      },
+      handymanDraft: {
+        usedUp: (date) =>
+          `You've used this month's automatic help. It's back on ${date}. Until then, write the message yourself, in Romanian.`,
+        off: "Automatic messages are not available right now. Write the message yourself, in Romanian.",
+      },
+      handymanTranslation: {
+        usedUp: (date) =>
+          `You've used this month's automatic help, so the translation is back on ${date}. Until then, change the Romanian text yourself.`,
+        off: "The translation is not available right now. Change the Romanian text yourself.",
+      },
+      documentReading: {
+        usedUp: (date) =>
+          `This file was not read because you've used this month's automatic help. It's back on ${date}. Fill in the fields yourself.`,
+        off: "This file was not read because automatic reading is not available right now. Fill in the fields yourself.",
+      },
+    },
     home: {
       tagline:
         "Appliances, guest reports and handyman messages for your short-term rentals, in one place.",
@@ -705,6 +744,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       messageToChosenChat: "Message for a chat you choose in WhatsApp",
       messageRoLabel: "Message (Romanian)",
       messageEnLabel: "Message (English, edit here)",
+      messageEnReadOnlyLabel: "Your message in English",
       romanianPreviewLabel: "Romanian text that will be sent",
       updateRomanian: "Update Romanian text",
       updatingRomanian: "Updating…",
@@ -968,6 +1008,33 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       thinking: "Caut…",
       failed: "Chatul nu a putut răspunde. Încearcă din nou.",
     },
+    aiLimits: {
+      chat: {
+        usedUp: (date) =>
+          `Ai folosit tot chatul din luna aceasta. Revine pe ${date}.`,
+        off: "Chatul nu este disponibil momentan.",
+      },
+      diagnosis: {
+        usedUp: (date) =>
+          `Ai folosit toate diagnosticele din luna aceasta. Revin pe ${date}.`,
+        off: "Diagnosticele nu sunt disponibile momentan.",
+      },
+      handymanDraft: {
+        usedUp: (date) =>
+          `Ai folosit tot ajutorul automat din luna aceasta. Revine pe ${date}. Până atunci, scrie tu mesajul.`,
+        off: "Mesajele automate nu sunt disponibile momentan. Scrie tu mesajul.",
+      },
+      handymanTranslation: {
+        usedUp: (date) =>
+          `Ai folosit tot ajutorul automat din luna aceasta, așa că traducerea revine pe ${date}. Până atunci, modifică tu textul în română.`,
+        off: "Traducerea nu este disponibilă momentan. Modifică tu textul în română.",
+      },
+      documentReading: {
+        usedUp: (date) =>
+          `Fișierul nu a fost citit pentru că ai folosit tot ajutorul automat din luna aceasta. Revine pe ${date}. Completează câmpurile tu.`,
+        off: "Fișierul nu a fost citit pentru că citirea automată nu este disponibilă momentan. Completează câmpurile tu.",
+      },
+    },
     home: {
       tagline:
         "Aparatele, sesizările oaspeților și mesajele către meșteri pentru apartamentele tale în regim hotelier, într-un singur loc.",
@@ -1191,6 +1258,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       messageToChosenChat: "Mesaj pentru o conversație aleasă în WhatsApp",
       messageRoLabel: "Mesaj",
       messageEnLabel: "Mesaj (engleză)",
+      messageEnReadOnlyLabel: "Mesajul tău în engleză",
       romanianPreviewLabel: "Textul în română care se trimite",
       updateRomanian: "Actualizează textul în română",
       updatingRomanian: "Se actualizează…",

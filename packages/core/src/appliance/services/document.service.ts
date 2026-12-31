@@ -2,6 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import applianceDocumentRepository from "@turnover/core/appliance/repositories/appliance-document.repository";
 import applianceRepository from "@turnover/core/appliance/repositories/appliance.repository";
 import documentRepository from "@turnover/core/appliance/repositories/document.repository";
@@ -24,7 +25,7 @@ import { getUnitStoragePrefix } from "@turnover/core/utils/storage.utils";
 
 class DocumentService {
   async uploadDocument(userId: string, input: UploadDocumentInput) {
-    await unitService.getUnit(userId, input.unitId);
+    const unit = await unitService.getUnit(userId, input.unitId);
 
     const id = randomUUID();
     const storagePath = `${getUnitStoragePrefix(input.unitId)}documents/${id}`;
@@ -43,6 +44,14 @@ class DocumentService {
       contentType,
     });
 
+    const reachedLimit = await aiUsageService.takeUse(
+      unit.organizationId,
+      "OTHER",
+    );
+    if (reachedLimit) {
+      await documentRepository.update(id, { isReadingSkipped: true });
+      return id;
+    }
     const extractedData = await extractDocument({
       id,
       kind: input.kind,

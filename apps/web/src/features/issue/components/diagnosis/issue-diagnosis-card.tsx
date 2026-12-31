@@ -1,3 +1,4 @@
+import type { ReachedAiLimit } from "@turnover/core/ai-usage/types/ai-usage.types";
 import type { ApplianceCategory } from "@turnover/core/appliance/constants/appliance.constants";
 import type {
   IssueCategory,
@@ -6,6 +7,7 @@ import type {
 import type { StoredIssueDiagnosis } from "@turnover/core/issue/schemas/issue-diagnosis.schema";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
 
+import AiLimitNote from "@/components/ai-limit-note";
 import Card from "@/components/card";
 import StatusChip from "@/components/status-chip";
 import IssueApplianceSelect from "@/features/issue/components/diagnosis/issue-appliance-select";
@@ -22,9 +24,11 @@ export default function IssueDiagnosisCard({
   issue,
   appliances,
   isResolved,
+  reachedDiagnosisLimit,
   language,
 }: Readonly<{
   isResolved: boolean;
+  reachedDiagnosisLimit: ReachedAiLimit | null;
   issue: Readonly<{
     id: string;
     category: IssueCategory | null;
@@ -125,13 +129,20 @@ export default function IssueDiagnosisCard({
         ) : (
           <p className="text-sm text-muted">{text.notDiagnosed}</p>
         )}
-        {!isResolved && (
-          <IssueDiagnoseButton
-            issueId={issue.id}
-            isDiagnosed={diagnosis !== null}
-            language={language}
-          />
-        )}
+        {!isResolved &&
+          (reachedDiagnosisLimit ? (
+            <AiLimitNote
+              topic="diagnosis"
+              reachedLimit={reachedDiagnosisLimit}
+              language={language}
+            />
+          ) : (
+            <IssueDiagnoseButton
+              issueId={issue.id}
+              isDiagnosed={diagnosis !== null}
+              language={language}
+            />
+          ))}
       </Card>
       {diagnosis && issue.category && (
         <IssueCostEstimate

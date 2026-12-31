@@ -1,13 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import handymanMessageRepository from "@turnover/core/handyman/repositories/handyman-message.repository";
 import handymanRepository from "@turnover/core/handyman/repositories/handyman.repository";
 import handymanMessageDraftService from "@turnover/core/handyman/services/handyman-message-draft.service";
+import handymanMessageTranslationService from "@turnover/core/handyman/services/handyman-message-translation.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueService from "@turnover/core/issue/services/issue.service";
 import { NotFoundError, ValidationError } from "@turnover/core/lib/errors";
 import organizationService from "@turnover/core/organization/services/organization.service";
 
+vi.mock("@turnover/core/ai-usage/services/ai-usage.service", () => ({
+  default: { takeUse: vi.fn(), getReachedLimit: vi.fn() },
+}));
 vi.mock("@turnover/core/lib/db", () => ({
   default: {
     $transaction: vi.fn((run: (transaction: unknown) => unknown) =>
@@ -110,6 +115,7 @@ const draftInput = { issueId, recipient: { kind: "WHATSAPP_CHAT" as const } };
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(aiUsageService.takeUse).mockResolvedValue(null);
   vi.mocked(organizationService.requireMembership).mockResolvedValue({
     organizationId,
   } as Awaited<ReturnType<typeof organizationService.requireMembership>>);
@@ -235,6 +241,36 @@ describe("HandymanService", () => {
       expect(handymanMessageDraftService.draft).toHaveBeenCalledWith(
         expect.objectContaining({ recipientName: null }),
       );
+    });
+  });
+
+  describe("when the monthly limit is reached", () => {
+    const reachedLimit = { availableAgainOn: "2027-01-01" };
+
+    beforeEach(() => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+    });
+
+    it("returns an empty Romanian message to write by hand", async () => {
+      expect(await handymanService.draftMessage(manager, draftInput)).toEqual({
+        textRo: "",
+        textEn: null,
+        reachedLimit,
+      });
+      expect(aiUsageService.takeUse).toHaveBeenCalledWith(
+        organizationId,
+        "OTHER",
+      );
+      expect(handymanMessageDraftService.draft).not.toHaveBeenCalled();
+    });
+
+    it("does not translate", async () => {
+      expect(
+        await handymanService.translateMessage(userId, { textEn: "Hello" }),
+      ).toEqual({ textRo: null, reachedLimit });
+      expect(
+        handymanMessageTranslationService.translate,
+      ).not.toHaveBeenCalled();
     });
   });
 
