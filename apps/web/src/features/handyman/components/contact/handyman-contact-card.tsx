@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import type { ReachedAiLimit } from "@turnover/core/ai-usage/types/ai-usage.types";
 import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.constants";
 import type { HandymanMessageRecipient } from "@turnover/core/handyman/schemas/handyman.schema";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
@@ -21,6 +22,7 @@ type Draft = Readonly<{
   recipientLabel: string | null;
   textRo: string;
   textEn: string | null;
+  reachedLimit: ReachedAiLimit | null;
 }>;
 
 type SentMessage = Readonly<{
@@ -63,11 +65,18 @@ export default function HandymanContactCard({
     startDrafting(async () => {
       setHasDraftFailed(false);
       try {
-        const { textRo, textEn } = await draftHandymanMessage({
+        const { textRo, textEn, reachedLimit } = await draftHandymanMessage({
           issueId,
           recipient,
         });
-        setDraft({ recipient, phone, recipientLabel, textRo, textEn });
+        setDraft({
+          recipient,
+          phone,
+          recipientLabel,
+          textRo,
+          textEn,
+          reachedLimit,
+        });
       } catch {
         setHasDraftFailed(true);
       }

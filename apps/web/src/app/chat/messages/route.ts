@@ -1,6 +1,9 @@
 import { issueChatMessagesSchema } from "@turnover/core/agents/issue-chat/schemas/issue-chat-messages.schema";
 import issueChatService from "@turnover/core/agents/issue-chat/services/issue-chat.service";
-import { ForbiddenError } from "@turnover/core/lib/errors";
+import {
+  ForbiddenError,
+  TooManyRequestsError,
+} from "@turnover/core/lib/errors";
 import userService from "@turnover/core/user/services/user.service";
 
 export async function POST(request: Request) {
@@ -23,6 +26,9 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof ForbiddenError) {
       return new Response(null, { status: 403 });
+    }
+    if (error instanceof TooManyRequestsError) {
+      return new Response(null, { status: 429 });
     }
     throw error;
   }

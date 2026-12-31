@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueService from "@turnover/core/issue/services/issue.service";
@@ -37,16 +38,18 @@ async function Issue({
 }>) {
   const { unitId, issueId } = await params;
   const isOpenedFromIssues = (await searchParams).from === "issues";
-  const { user } = await getSignedInMembership(
+  const { user, membership } = await getSignedInMembership(
     `/units/${unitId}/issues/${issueId}`,
   );
   const issue = await orNotFound(issueService.getIssue(user.id, issueId));
   const trade = issue.diagnosis?.trade ?? null;
-  const [appliances, handymen, messages] = await Promise.all([
-    applianceService.listAppliances(user.id, issue.unitId),
-    handymanService.listHandymen(user.id, trade),
-    handymanService.listMessages(user.id, issue.id),
-  ]);
+  const [appliances, handymen, messages, reachedDiagnosisLimit] =
+    await Promise.all([
+      applianceService.listAppliances(user.id, issue.unitId),
+      handymanService.listHandymen(user.id, trade),
+      handymanService.listMessages(user.id, issue.id),
+      aiUsageService.getReachedLimit(membership.organizationId, "DIAGNOSIS"),
+    ]);
   const text = MANAGER_TEXT[user.language];
   const isResolved = issue.status === "RESOLVED";
   const repairCard = (
@@ -87,6 +90,7 @@ async function Issue({
           issue={issue}
           appliances={appliances}
           isResolved={isResolved}
+          reachedDiagnosisLimit={reachedDiagnosisLimit}
           language={user.language}
         />
         {!isResolved && (

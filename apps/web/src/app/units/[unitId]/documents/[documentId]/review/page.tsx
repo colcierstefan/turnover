@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import documentService from "@turnover/core/appliance/services/document.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+import AiLimitNote from "@/components/ai-limit-note";
 import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
 import PageHeader from "@/components/page-header";
@@ -27,7 +29,7 @@ async function DocumentReview({
   params: PageProps<"/units/[unitId]/documents/[documentId]/review">["params"];
 }>) {
   const { unitId, documentId } = await params;
-  const { user } = await getSignedInMembership(
+  const { user, membership } = await getSignedInMembership(
     `/units/${unitId}/documents/${documentId}/review`,
   );
   const review = await orNotFound(
@@ -103,10 +105,16 @@ async function DocumentReview({
     );
   }
 
+  const reachedLimit =
+    document.isReadingSkipped &&
+    (await aiUsageService.getReachedLimit(membership.organizationId, "OTHER"));
+
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-4 pt-2 pb-32">
       {header}
-      <div className="flex items-center gap-3 rounded-[14px] border border-line bg-surface p-2.5">
+      <div
+        className={`flex items-center gap-3 ${reachedLimit ? "" : "rounded-[14px] border border-line bg-surface p-2.5"}`}
+      >
         {filePreview}
         <div className="flex min-w-0 flex-col gap-0.5 text-sm">
           {isInvoice && (review.shopName || review.purchaseDate) && (
@@ -124,6 +132,12 @@ async function DocumentReview({
             <p className="text-foreground-soft">
               {text.documentReview.checkFields}
             </p>
+          ) : reachedLimit ? (
+            <AiLimitNote
+              topic="documentReading"
+              reachedLimit={reachedLimit}
+              language={user.language}
+            />
           ) : (
             <p className="text-attention-text">
               {text.documentReview.couldNotRead}

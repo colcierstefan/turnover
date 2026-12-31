@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import issueFollowUpRepository from "@turnover/core/issue/repositories/issue-follow-up.repository";
@@ -28,6 +29,9 @@ import organizationService from "@turnover/core/organization/services/organizati
 import unitService from "@turnover/core/unit/services/unit.service";
 import { Prisma } from "@turnover/db/client";
 
+vi.mock("@turnover/core/ai-usage/services/ai-usage.service", () => ({
+  default: { takeUse: vi.fn(), getReachedLimit: vi.fn() },
+}));
 vi.mock("@turnover/core/lib/logger", () => ({ default: { error: vi.fn() } }));
 vi.mock("@turnover/core/lib/storage", () => ({
   bucket: { name: "test-bucket", file: vi.fn() },
@@ -213,9 +217,13 @@ const diagnosis = {
 
 const manager = { id: "user-1", name: "Ana", language: "RO" as const };
 
+const reachedLimit = { availableAgainOn: "2027-01-01" };
+
 describe("IssueService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(aiUsageService.takeUse).mockResolvedValue(null);
+    vi.mocked(aiUsageService.getReachedLimit).mockResolvedValue(null);
     vi.mocked(unitService.getUnitByReportToken).mockResolvedValue(unit);
     vi.mocked(applianceService.listAppliancesByReportToken).mockResolvedValue([
       appliance,
@@ -393,6 +401,41 @@ describe("IssueService", () => {
       });
     });
 
+    it("still checks for an emergency when every monthly limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+      vi.mocked(aiUsageService.getReachedLimit).mockResolvedValue(reachedLimit);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: "GAS_SMELL",
+        questions: [],
+      });
+
+      expect(await issueService.submitReport(submitInput)).toEqual({
+        step: "EMERGENCY",
+        issueId,
+        emergencyType: "GAS_SMELL",
+      });
+      expect(aiUsageService.takeUse).not.toHaveBeenCalled();
+    });
+
+    it("saves the report and skips the tips when the diagnosis limit is reached", async () => {
+      vi.mocked(aiUsageService.getReachedLimit).mockResolvedValue(reachedLimit);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: null,
+        questions: [],
+      });
+
+      expect(await issueService.submitReport(submitInput)).toEqual({
+        step: "SENT",
+        issueId,
+      });
+      expect(aiUsageService.getReachedLimit).toHaveBeenCalledWith(
+        "org-1",
+        "DIAGNOSIS",
+      );
+      expect(issueRepository.create).toHaveBeenCalled();
+      expect(selfHelpTipsService.suggest).not.toHaveBeenCalled();
+    });
+
     it("keeps the issue and returns the sent step when triage fails", async () => {
       vi.mocked(reportTriageService.triage).mockRejectedValue(
         new Error("Vertex unavailable"),
@@ -425,6 +468,25 @@ describe("IssueService", () => {
       expect(
         vi.mocked(selfHelpTipsService.suggest).mock.calls[0][0].followUps,
       ).toEqual([{ question: followUp.question, answer: "E18" }]);
+    });
+
+    it("saves the answers and skips the tips when the diagnosis limit is reached", async () => {
+      vi.mocked(aiUsageService.getReachedLimit).mockResolvedValue(reachedLimit);
+      vi.mocked(issueFollowUpRepository.listByIssueId).mockResolvedValue([
+        followUp,
+      ]);
+
+      expect(
+        await issueService.answerFollowUps({
+          reportToken,
+          issueId,
+          answers: [{ followUpId, answer: "E18" }],
+        }),
+      ).toEqual({ step: "SENT", issueId });
+      expect(issueFollowUpRepository.update).toHaveBeenCalledWith(followUpId, {
+        answer: "E18",
+      });
+      expect(selfHelpTipsService.suggest).not.toHaveBeenCalled();
     });
 
     it("throws a NotFoundError for a follow-up of another issue", async () => {
@@ -563,6 +625,23 @@ describe("IssueService", () => {
       );
     });
 
+    it("notifies the managers without a likely cause when the diagnosis limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+
+      await issueService.diagnoseReportedIssue(issueId);
+
+      expect(aiUsageService.takeUse).toHaveBeenCalledExactlyOnceWith(
+        "org-1",
+        "DIAGNOSIS",
+      );
+      expect(issueDiagnosisService.diagnose).not.toHaveBeenCalled();
+      expect(issueRepository.update).not.toHaveBeenCalled();
+      expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
+        expect.objectContaining({ id: issueId, likelyCause: null }),
+        null,
+      );
+    });
+
     it("notifies the managers of an emergency without a likely cause when the diagnosis fails", async () => {
       vi.mocked(issueRepository.findDetailsById).mockResolvedValue(
         buildIssueDetails({ isEmergency: true }),
@@ -605,6 +684,15 @@ describe("IssueService", () => {
         diagnosis,
         status: "CONTACTED",
       });
+    });
+
+    it("keeps the existing diagnosis when the diagnosis limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+
+      await issueService.diagnoseIssue(manager, issueId);
+
+      expect(issueDiagnosisService.diagnose).not.toHaveBeenCalled();
+      expect(issueRepository.update).not.toHaveBeenCalled();
     });
 
     it("throws a NotFoundError for an unknown issue", async () => {
@@ -674,6 +762,19 @@ describe("IssueService", () => {
           likelyCause: "The drain pump is blocked.",
         }),
         "user-1",
+      );
+    });
+
+    it("saves the issue and notifies the others when the diagnosis limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+
+      await issueService.reportIssueAsManager(manager, reportInput);
+
+      expect(issueRepository.create).toHaveBeenCalled();
+      expect(issueDiagnosisService.diagnose).not.toHaveBeenCalled();
+      expect(notificationService.notifyNewIssue).toHaveBeenCalledWith(
+        expect.objectContaining({ likelyCause: null }),
+        manager.id,
       );
     });
 
@@ -1126,6 +1227,29 @@ describe("IssueService", () => {
         factsFingerprint: savedSummary.factsFingerprint,
         content,
       });
+    });
+
+    it("shows the saved summary without counting it when the monthly limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+      vi.mocked(
+        issueSummaryRepository.findByOrganizationIdAndLanguage,
+      ).mockResolvedValueOnce(savedSummary);
+
+      expect(await issueService.getIssueSummary(manager)).toMatchObject({
+        headline: content.headline,
+      });
+      expect(aiUsageService.takeUse).not.toHaveBeenCalled();
+    });
+
+    it("returns nothing when the monthly limit is reached and the saved summary is outdated", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue(reachedLimit);
+      vi.mocked(
+        issueSummaryRepository.findByOrganizationIdAndLanguage,
+      ).mockResolvedValueOnce({ ...savedSummary, factsFingerprint: "old" });
+
+      expect(await issueService.getIssueSummary(manager)).toBeNull();
+      expect(issueSummaryService.summarize).not.toHaveBeenCalled();
+      expect(issueSummaryRepository.upsert).not.toHaveBeenCalled();
     });
 
     it("returns nothing and saves nothing when the summary call fails", async () => {

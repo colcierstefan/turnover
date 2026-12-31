@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import applianceDocumentRepository from "@turnover/core/appliance/repositories/appliance-document.repository";
 import applianceRepository from "@turnover/core/appliance/repositories/appliance.repository";
 import documentRepository from "@turnover/core/appliance/repositories/document.repository";
@@ -10,6 +11,9 @@ import { ForbiddenError, ValidationError } from "@turnover/core/lib/errors";
 import { bucket } from "@turnover/core/lib/storage";
 import unitService from "@turnover/core/unit/services/unit.service";
 
+vi.mock("@turnover/core/ai-usage/services/ai-usage.service", () => ({
+  default: { takeUse: vi.fn(), getReachedLimit: vi.fn() },
+}));
 vi.mock("@turnover/core/lib/db", () => ({
   default: {
     $transaction: vi.fn((run: (transaction: unknown) => unknown) =>
@@ -68,6 +72,7 @@ const buildDocument = (
   storagePath: `units/${unitId}/documents/${documentId}`,
   contentType: "image/jpeg",
   extractedData: labelOutput,
+  isReadingSkipped: false,
   reviewedAt: null,
   createdAt: new Date("2026-11-21T00:00:00Z"),
   ...overrides,
@@ -88,6 +93,10 @@ const fields = {
 describe("DocumentService", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(aiUsageService.takeUse).mockResolvedValue(null);
+    vi.mocked(unitService.getUnit).mockResolvedValue({
+      organizationId: "org-1",
+    } as Awaited<ReturnType<typeof unitService.getUnit>>);
     vi.mocked(bucket.file).mockReturnValue(
       storedFile as unknown as ReturnType<typeof bucket.file>,
     );
@@ -135,6 +144,21 @@ describe("DocumentService", () => {
 
       expect(documentRepository.create).toHaveBeenCalled();
       expect(documentRepository.update).not.toHaveBeenCalled();
+    });
+
+    it("keeps the document unread and marks why when the monthly limit is reached", async () => {
+      vi.mocked(aiUsageService.takeUse).mockResolvedValue({
+        availableAgainOn: "2027-01-01",
+      });
+
+      const id = await upload();
+
+      expect(aiUsageService.takeUse).toHaveBeenCalledWith("org-1", "OTHER");
+      expect(documentRepository.create).toHaveBeenCalled();
+      expect(labelExtractionService.extract).not.toHaveBeenCalled();
+      expect(documentRepository.update).toHaveBeenCalledWith(id, {
+        isReadingSkipped: true,
+      });
     });
 
     it("stores nothing for a unit of another organization", async () => {

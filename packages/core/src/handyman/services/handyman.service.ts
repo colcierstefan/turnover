@@ -1,5 +1,6 @@
 import "server-only";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import type { HandymanTrade } from "@turnover/core/handyman/constants/handyman.constants";
 import handymanMessageRepository from "@turnover/core/handyman/repositories/handyman-message.repository";
 import handymanRepository from "@turnover/core/handyman/repositories/handyman.repository";
@@ -81,7 +82,12 @@ class HandymanService {
       issue.unit.organizationId,
       input.recipient,
     );
-    return handymanMessageDraftService.draft(
+    const reachedLimit = await aiUsageService.takeUse(
+      issue.unit.organizationId,
+      "OTHER",
+    );
+    if (reachedLimit) return { textRo: "", textEn: null, reachedLimit };
+    const draft = await handymanMessageDraftService.draft(
       handymanMessageDraftInputSchema.parse({
         unitAddress: issue.unit.address,
         appliance: issue.appliance && {
@@ -96,11 +102,16 @@ class HandymanService {
         managerLanguage: manager.language,
       }),
     );
+    return { ...draft, reachedLimit: null };
   }
 
   async translateMessage(userId: string, input: TranslateHandymanMessageInput) {
-    await organizationService.requireMembership(userId);
-    return handymanMessageTranslationService.translate(input);
+    const { organizationId } =
+      await organizationService.requireMembership(userId);
+    const reachedLimit = await aiUsageService.takeUse(organizationId, "OTHER");
+    if (reachedLimit) return { textRo: null, reachedLimit };
+    const { textRo } = await handymanMessageTranslationService.translate(input);
+    return { textRo, reachedLimit: null };
   }
 
   async recordMessageOpened(userId: string, input: RecordHandymanMessageInput) {

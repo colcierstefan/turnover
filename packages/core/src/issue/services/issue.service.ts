@@ -2,6 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
 import applianceService from "@turnover/core/appliance/services/appliance.service";
 import handymanService from "@turnover/core/handyman/services/handyman.service";
 import {
@@ -145,13 +146,13 @@ class IssueService {
       };
     }
 
-    return suggestTips(issue, appliances);
+    return suggestTips(issue, unit.organizationId, appliances);
   }
 
   async answerFollowUps(
     input: AnswerIssueFollowUpsInput,
   ): Promise<IssueReportStep> {
-    const issue = await getOpenReportedIssue(input);
+    const { issue, unit } = await getOpenReportedIssue(input);
     const followUps = await issueFollowUpRepository.listByIssueId(issue.id);
     for (const { followUpId, answer } of input.answers) {
       if (!followUps.some((followUp) => followUp.id === followUpId)) {
@@ -167,11 +168,11 @@ class IssueService {
     const appliances = await applianceService.listAppliancesByReportToken(
       input.reportToken,
     );
-    return suggestTips(issue, appliances);
+    return suggestTips(issue, unit.organizationId, appliances);
   }
 
   async markFixedByReporter(input: ReportedIssueInput) {
-    const issue = await getOpenReportedIssue(input);
+    const { issue } = await getOpenReportedIssue(input);
     await issueRepository.update(issue.id, {
       status: "RESOLVED",
       resolution: "FIXED_BY_REPORTER",
@@ -190,10 +191,10 @@ class IssueService {
     );
     let likelyCause = null;
     try {
-      ({ likelyCause } = await diagnose(
+      likelyCause = await diagnose(
         issue,
         ownerLanguage ?? issue.reporterLanguage,
-      ));
+      );
     } catch (error) {
       logger.error({ err: error, issueId }, "Issue diagnosis failed");
     }
@@ -229,7 +230,7 @@ class IssueService {
     const details = await getIssueDetails(issue.id);
     let likelyCause = null;
     try {
-      ({ likelyCause } = await diagnose(details, manager.language));
+      likelyCause = await diagnose(details, manager.language);
     } catch (error) {
       logger.error({ err: error, issueId: issue.id }, "Issue diagnosis failed");
     }
@@ -528,7 +529,7 @@ const getOpenReportedIssue = async (input: ReportedIssueInput) => {
       `Issue ${issue.id} is no longer open to the reporter`,
     );
   }
-  return issue;
+  return { issue, unit };
 };
 
 const getManagedIssue = async (userId: string, issueId: string) => {
@@ -564,6 +565,8 @@ const getIssueSummaryContent = async (
   if (saved?.factsFingerprint === factsFingerprint) {
     return issueSummaryContentSchema.parse(saved.content);
   }
+  const reachedLimit = await aiUsageService.takeUse(organizationId, "OTHER");
+  if (reachedLimit) return null;
   let content;
   try {
     content = await issueSummaryService.summarize(
@@ -653,6 +656,11 @@ const requireUnitAppliance = async (unitId: string, applianceId: string) => {
 };
 
 const diagnose = async (issue: IssueDetails, language: UserLanguage) => {
+  const reachedLimit = await aiUsageService.takeUse(
+    issue.unit.organizationId,
+    "DIAGNOSIS",
+  );
+  if (reachedLimit) return null;
   const today = new Date();
   const appliances = await applianceService.listAppliancesByUnitId(
     issue.unitId,
@@ -694,7 +702,7 @@ const diagnose = async (issue: IssueDetails, language: UserLanguage) => {
     diagnosis,
     status: issue.status === "NEW" ? "DIAGNOSED" : issue.status,
   });
-  return diagnosis;
+  return diagnosis.likelyCause;
 };
 
 const toNewIssue = (issue: IssueDetails, likelyCause: string | null) => ({
@@ -721,8 +729,14 @@ const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
 
 const suggestTips = async (
   issue: Issue,
+  organizationId: string,
   appliances: ReadonlyArray<UnitAppliance>,
 ): Promise<IssueReportStep> => {
+  const reachedLimit = await aiUsageService.getReachedLimit(
+    organizationId,
+    "DIAGNOSIS",
+  );
+  if (reachedLimit) return { step: "SENT", issueId: issue.id };
   const followUps = await issueFollowUpRepository.listByIssueId(issue.id);
   let tips;
   try {

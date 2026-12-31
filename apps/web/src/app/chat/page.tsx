@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 
+import aiUsageService from "@turnover/core/ai-usage/services/ai-usage.service";
+
 import AppAccountMenu from "@/components/app-account-menu";
 import AppPageLoading from "@/components/app-page-loading";
 import AppTabBar from "@/components/app-tab-bar";
@@ -17,7 +19,11 @@ export default function ChatPage() {
 }
 
 async function Chat() {
-  const { user } = await getSignedInMembership("/chat");
+  const { user, membership } = await getSignedInMembership("/chat");
+  const reachedLimit = await aiUsageService.getReachedLimit(
+    membership.organizationId,
+    "CHAT",
+  );
   const text = MANAGER_TEXT[user.language].chat;
 
   return (
@@ -51,7 +57,7 @@ async function Chat() {
             </div>
           }
         />
-        <IssueChatPanel language={user.language} />
+        <IssueChatPanel reachedLimit={reachedLimit} language={user.language} />
       </main>
     </>
   );

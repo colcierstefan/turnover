@@ -34,6 +34,7 @@ model Organization {
   units        Unit[]
   handymen       Handyman[]
   issueSummaries IssueSummary[]
+  aiUsages       AiUsage[]
 }
 
 enum MembershipRole {
@@ -128,16 +129,18 @@ enum DocumentKind {
 }
 
 model Document {
-  id            String              @id @default(uuid())
-  unitId        String
-  unit          Unit                @relation(fields: [unitId], references: [id], onDelete: Cascade)
-  kind          DocumentKind
-  storagePath   String
-  contentType   String
-  extractedData Json?
-  reviewedAt    DateTime?
-  createdAt     DateTime            @default(now())
-  appliances    ApplianceDocument[]
+  id               String              @id @default(uuid())
+  unitId           String
+  unit             Unit                @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  kind             DocumentKind
+  storagePath      String
+  contentType      String
+  extractedData    Json?
+  // True when the monthly AI limit was reached, so the file was never sent to the model.
+  isReadingSkipped Boolean             @default(false)
+  reviewedAt       DateTime?
+  createdAt        DateTime            @default(now())
+  appliances       ApplianceDocument[]
 
   @@index([unitId])
 }
@@ -314,4 +317,21 @@ model PushSubscription {
   createdAt DateTime @default(now())
 
   @@index([userId])
+}
+
+enum AiUsageKind {
+  CHAT
+  DIAGNOSIS
+  OTHER
+}
+
+model AiUsage {
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  // Calendar month in Europe/Bucharest, "YYYY-MM".
+  month          String
+  kind           AiUsageKind
+  count          Int
+
+  @@id([organizationId, month, kind])
 }
