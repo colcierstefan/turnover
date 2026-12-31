@@ -11,11 +11,8 @@ import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
 export default function IssueRepairList({
   repairs,
-  showUnit,
-  isOpenedFromIssues = false,
   language,
 }: Readonly<{
-  isOpenedFromIssues?: boolean;
   repairs: ReadonlyArray<{
     id: string;
     unitId: string;
@@ -33,7 +30,6 @@ export default function IssueRepairList({
     costRon: number | null;
     costNote: string | null;
   }>;
-  showUnit: boolean;
   language: UserLanguage;
 }>) {
   const {
@@ -65,7 +61,7 @@ export default function IssueRepairList({
         return (
           <li key={repair.id}>
             <Link
-              href={`/units/${repair.unitId}/issues/${repair.id}${isOpenedFromIssues ? "?from=issues" : ""}`}
+              href={`/units/${repair.unitId}/issues/${repair.id}?from=issues`}
               className="flex flex-col gap-1 rounded-[20px] bg-surface px-3.5 py-3"
             >
               <span className="flex items-baseline justify-between gap-2">
@@ -89,9 +85,7 @@ export default function IssueRepairList({
                   {repair.resolvedAt && dateFormat.format(repair.resolvedAt)}
                 </span>
               </span>
-              {showUnit && (
-                <span className="text-sm text-muted">{repair.unit.name}</span>
-              )}
+              <span className="text-sm text-muted">{repair.unit.name}</span>
               {repair.costNote && (
                 <span className="line-clamp-2 text-sm text-muted">
                   {repair.costNote}

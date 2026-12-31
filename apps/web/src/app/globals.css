@@ -28,6 +28,7 @@
   --color-accent: #123f35;
   --color-accent-muted: #c5d9d0;
   --color-accent-tint: #dde8e1;
+  --color-accent-raised: #24584b;
 
   --color-lamp: #f0a35c;
   --color-lamp-light: #ffd08a;
@@ -41,6 +42,42 @@
 
   --color-neutral: #77878f;
   --color-neutral-tint: #d3e2e8;
+  --color-mist: #e3ecee;
+  --color-wood: #d9a878;
+
+  --animate-glow: glow 6s ease-in-out infinite;
+  --animate-warning: warning 2.4s ease-in-out infinite;
+  --animate-air: air 4s ease-in-out infinite;
+  --animate-steam: steam 3.6s ease-in-out infinite;
+
+  @keyframes glow {
+    50% {
+      opacity: 0.7;
+    }
+  }
+  @keyframes warning {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  @keyframes air {
+    50% {
+      transform: translateX(7px);
+    }
+  }
+  @keyframes steam {
+    0% {
+      transform: translateY(3px);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-4px);
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {

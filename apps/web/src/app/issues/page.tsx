@@ -74,8 +74,6 @@ async function Issues({
         {isClosedTab ? (
           <IssueRepairList
             repairs={await issueService.listClosedIssuesForUser(user.id)}
-            showUnit
-            isOpenedFromIssues
             language={user.language}
           />
         ) : typeof unitId === "string" ? (

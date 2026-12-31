@@ -10,6 +10,9 @@ import Input from "@/components/input";
 import { createUnit } from "@/features/unit/actions/unit.actions";
 import { MANAGER_TEXT } from "@/features/user/constants/manager-text.constants";
 
+// Next.js keeps the page mounted but hidden after a navigation, so the next visit would show the last apartment's name.
+const resetWhenHidden = (form: HTMLFormElement | null) => () => form?.reset();
+
 export default function UnitCreateForm({
   language,
 }: Readonly<{ language: UserLanguage }>) {
@@ -17,7 +20,11 @@ export default function UnitCreateForm({
   const [error, formAction, isPending] = useActionState(createUnit, null);
 
   return (
-    <Form action={formAction} className="flex flex-col gap-4">
+    <Form
+      ref={resetWhenHidden}
+      action={formAction}
+      className="flex flex-col gap-4"
+    >
       <Input
         label={text.nameLabel}
         name="name"

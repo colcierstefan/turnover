@@ -13,25 +13,33 @@ import { orNotFound } from "@/server/not-found.server";
 
 export default function NewIssuePage({
   params,
+  searchParams,
 }: PageProps<"/units/[unitId]/issues/new">) {
   return (
     <Suspense fallback={<AppPageLoading />}>
-      <NewIssue params={params} />
+      <NewIssue params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
 async function NewIssue({
   params,
-}: Readonly<{ params: PageProps<"/units/[unitId]/issues/new">["params"] }>) {
+  searchParams,
+}: Readonly<PageProps<"/units/[unitId]/issues/new">>) {
   const { unitId } = await params;
-  const { user } = await getSignedInMembership(`/units/${unitId}/issues/new`);
+  const { appliance: applianceId } = await searchParams;
+  const { user } = await getSignedInMembership(
+    `/units/${unitId}/issues/new${applianceId ? `?appliance=${applianceId}` : ""}`,
+  );
   const [unit, appliances] = await orNotFound(
     Promise.all([
       unitService.getUnit(user.id, unitId),
       applianceService.listAppliances(user.id, unitId),
     ]),
   );
+  const selectedApplianceId = appliances.find(
+    ({ id }) => id === applianceId,
+  )?.id;
   const text = MANAGER_TEXT[user.language];
 
   return (
@@ -45,8 +53,10 @@ async function NewIssue({
           <p className="text-sm text-muted">{text.newIssue.intro}</p>
         </PageHeader>
         <IssueNewForm
+          key={selectedApplianceId}
           unitId={unit.id}
           appliances={appliances}
+          selectedApplianceId={selectedApplianceId}
           language={user.language}
         />
       </main>
