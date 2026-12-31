@@ -140,21 +140,30 @@ type ManagerText = {
     logOutForOtherAccount: string;
   };
   units: {
+    title: string;
     addUnitTitle: string;
-    empty: string;
+    emptyTitle: string;
+    emptyIntro: string;
     nameLabel: string;
     namePlaceholder: string;
     addressLabel: string;
     addressPlaceholder: string;
     addUnit: string;
+    wasItFixed: (appliance: string | null) => string;
+    openIssue: (appliance: string | null) => string;
+    openIssues: (count: number) => string;
+    visitOn: (
+      appliance: string | null,
+      date: string,
+      time: string | null,
+    ) => string;
+    allQuiet: string;
   };
   unit: {
-    allUnits: string;
-    openIssuesTitle: string;
+    openIssuesCount: (count: number) => string;
     seeAllOpenIssues: (count: number) => string;
     reportIssue: string;
     appliancesTitle: string;
-    addAppliance: string;
     waitingForReviewTitle: string;
     detailsTitle: string;
     deleteUnit: string;
@@ -164,6 +173,7 @@ type ManagerText = {
   };
   reportLink: {
     title: string;
+    share: string;
     intro: string;
     qrAlt: (unitName: string) => string;
     qrFileName: (unitName: string) => string;
@@ -312,9 +322,11 @@ type ManagerText = {
     chooseCategory: string;
     fieldLabels: Record<ApplianceTextField, string>;
     fieldPlaceholders: Partial<Record<ApplianceTextField, string>>;
-    empty: string;
+    hasOpenIssue: string;
     noBrandOrModel: string;
     addAppliance: string;
+    addFromPhoto: string;
+    reportProblem: string;
     detailsTitle: string;
     documentsTitle: string;
     documentKinds: Record<DocumentKind, string>;
@@ -322,9 +334,9 @@ type ManagerText = {
     deleteAppliance: string;
     deleteConfirm: string;
     retiredOn: (date: string) => string;
-    purchasePriceLabel: string;
-    repairsTotalLabel: string;
-    unknownPrice: string;
+    repairsTotal: (amount: string) => string;
+    purchasePrice: (amount: string, month: string | null) => string;
+    purchasePriceUnknown: string;
   };
   newAppliance: {
     title: string;
@@ -435,7 +447,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "A handyman with this phone number is already saved.",
     },
     header: {
-      units: "Units",
+      units: "Apartments",
       issues: "Issues",
       chat: "Chat",
       team: "Team",
@@ -489,7 +501,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "Chat",
       readOnly: "Read only",
       intro:
-        "Ask about your issues, units, appliances, handymen and repair costs. The chat only reads; it changes nothing, and it is gone when you leave the page.",
+        "Ask about your issues, apartments, appliances, handymen and repair costs. The chat only reads; it changes nothing, and it is gone when you leave the page.",
       examples: [
         "How much did I spend on repairs this year?",
         "Which issues have been waiting more than a week?",
@@ -539,7 +551,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       signedInAs: (name) => `Signed in as ${name}`,
       createOrganizationTitle: "Create your organization",
       createOrganizationIntro:
-        "Your units and team live in one organization. To join an existing one, open the invite link you received.",
+        "Your apartments and team live in one organization. To join an existing one, open the invite link you received.",
       organizationNameLabel: "Organization name",
       organizationNamePlaceholder: "e.g. Cluj Stays",
       contactPhoneLabel: "Contact phone (shown to guests in an emergency)",
@@ -560,24 +572,34 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       logOutForOtherAccount: "Log out to use a different account",
     },
     units: {
-      addUnitTitle: "Add a unit",
-      empty: "No units yet. Add your first one below.",
+      title: "Apartments",
+      addUnitTitle: "Add an apartment",
+      emptyTitle: "Add your first apartment",
+      emptyIntro:
+        "Then add its appliances from a photo and share its link with guests and cleaners.",
       nameLabel: "Name",
       namePlaceholder: "e.g. Old Town studio",
       addressLabel: "Address",
       addressPlaceholder: "Street, number, apartment, city",
-      addUnit: "Add unit",
+      addUnit: "Add apartment",
+      wasItFixed: (appliance) =>
+        appliance ? `${appliance}: was it fixed?` : "Was it fixed?",
+      openIssue: (appliance) =>
+        appliance ? `${appliance}: open issue` : "1 open issue",
+      openIssues: (count) => countEnglish(count, "open issue"),
+      visitOn: (appliance, date, time) =>
+        `${appliance ? `${appliance}: visit` : "Visit"} on ${date}${time ? ` at ${time}` : ""}`,
+      allQuiet: "All quiet",
     },
     unit: {
-      allUnits: "Units",
-      openIssuesTitle: "Open issues",
+      openIssuesCount: (count) =>
+        count === 0 ? "No open issues" : countEnglish(count, "open issue"),
       seeAllOpenIssues: (count) => `See all open issues (${count})`,
       reportIssue: "Report an issue",
       appliancesTitle: "Appliances",
-      addAppliance: "Add appliance",
       waitingForReviewTitle: "Waiting for review",
       detailsTitle: "Details",
-      deleteUnit: "Delete unit",
+      deleteUnit: "Delete apartment",
       deleteConfirm: (unitName, contents) => {
         const { applianceCount, documentCount, issueCount } = contents;
         const deletedContents =
@@ -590,7 +612,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       repairsAllTime: "Repairs in total",
     },
     reportLink: {
-      title: "Report link",
+      title: "Guest link and QR code",
+      share: "Share",
       intro:
         "Guests and cleaners open this link (or scan the QR code) to report a problem. No login needed.",
       qrAlt: (unitName) => `QR code for ${unitName}`,
@@ -604,7 +627,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "Issues",
       empty: "No open issues.",
       unitFilter: (unitName) => `Open issues in ${unitName}`,
-      showAllUnits: "Show all units",
+      showAllUnits: "Show all apartments",
       emergency: (type) => `Emergency: ${type}`,
       reporterRoles: { GUEST: "Guest", CLEANER: "Cleaner", MANAGER: "Manager" },
       emergencyTypes: {
@@ -813,10 +836,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         model: "e.g. WAN28262BY",
         manufactureDate: "YYYY, YYYY-MM or YYYY-MM-DD",
       },
-      empty: "No appliances yet.",
+      hasOpenIssue: "open issue",
       noBrandOrModel: "No brand or model",
       addAppliance: "Add appliance",
-      detailsTitle: "Details",
+      addFromPhoto: "Add from a photo",
+      reportProblem: "Report a problem",
+      detailsTitle: "Details and documents",
       documentsTitle: "Documents",
       documentKinds: {
         LABEL_PHOTO: "Label photo",
@@ -828,10 +853,11 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       deleteConfirm:
         "Delete this appliance? Its label photo and invoice are deleted too unless another appliance uses them.",
       retiredOn: (date) =>
-        `Retired on ${date}. It no longer shows in the unit's appliances.`,
-      purchasePriceLabel: "Purchase price",
-      repairsTotalLabel: "Repairs in total",
-      unknownPrice: "Unknown",
+        `Retired on ${date}. It no longer shows in the apartment's appliances.`,
+      repairsTotal: (amount) => `${amount} in repairs`,
+      purchasePrice: (amount, month) =>
+        month ? `It cost ${amount} in ${month}.` : `It cost ${amount}.`,
+      purchasePriceUnknown: "Purchase price unknown.",
     },
     newAppliance: {
       title: "Add appliance",
@@ -944,7 +970,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         "Un meșter cu acest număr de telefon este deja salvat.",
     },
     header: {
-      units: "Unități",
+      units: "Apartamente",
       issues: "Probleme",
       chat: "Chat",
       team: "Echipă",
@@ -999,7 +1025,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "Chat",
       readOnly: "Doar citire",
       intro:
-        "Întreabă despre probleme, unități, aparate, meșteri și costurile reparațiilor. Chatul doar citește; nu schimbă nimic și dispare când părăsești pagina.",
+        "Întreabă despre probleme, apartamente, aparate, meșteri și costurile reparațiilor. Chatul doar citește; nu schimbă nimic și dispare când părăsești pagina.",
       examples: [
         "Cât am cheltuit pe reparații anul acesta?",
         "Ce probleme așteaptă de mai mult de o săptămână?",
@@ -1050,7 +1076,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       signedInAs: (name) => `Conectat ca ${name}`,
       createOrganizationTitle: "Creează organizația",
       createOrganizationIntro:
-        "Unitățile și echipa ta sunt într-o singură organizație. Ca să te alături uneia existente, deschide linkul de invitație primit.",
+        "Apartamentele și echipa ta sunt într-o singură organizație. Ca să te alături uneia existente, deschide linkul de invitație primit.",
       organizationNameLabel: "Numele organizației",
       organizationNamePlaceholder: "ex. Cazări Cluj",
       contactPhoneLabel:
@@ -1072,24 +1098,37 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       logOutForOtherAccount: "Deconectează-te ca să folosești alt cont",
     },
     units: {
-      addUnitTitle: "Adaugă o unitate",
-      empty: "Nicio unitate încă. Adaug-o pe prima mai jos.",
+      title: "Apartamente",
+      addUnitTitle: "Adaugă un apartament",
+      emptyTitle: "Adaugă primul apartament",
+      emptyIntro:
+        "Apoi adaugă aparatele dintr-o poză și trimite linkul oaspeților și personalului de curățenie.",
       nameLabel: "Nume",
       namePlaceholder: "ex. Garsonieră în centrul vechi",
       addressLabel: "Adresă",
       addressPlaceholder: "Stradă, număr, apartament, oraș",
-      addUnit: "Adaugă unitatea",
+      addUnit: "Adaugă apartamentul",
+      wasItFixed: (appliance) =>
+        appliance ? `${appliance}: s-a rezolvat?` : "S-a rezolvat problema?",
+      openIssue: (appliance) =>
+        appliance ? `${appliance}: problemă deschisă` : "O problemă deschisă",
+      openIssues: (count) =>
+        countRomanian(count, "o problemă deschisă", "probleme deschise"),
+      visitOn: (appliance, date, time) =>
+        `${appliance ? `${appliance}: vizită` : "Vizită"} pe ${date}${time ? `, la ora ${time}` : ""}`,
+      allQuiet: "Totul e în regulă",
     },
     unit: {
-      allUnits: "Unități",
-      openIssuesTitle: "Probleme deschise",
+      openIssuesCount: (count) =>
+        count === 0
+          ? "Nicio problemă deschisă"
+          : countRomanian(count, "O problemă deschisă", "probleme deschise"),
       seeAllOpenIssues: (count) => `Vezi toate problemele deschise (${count})`,
       reportIssue: "Raportează o problemă",
       appliancesTitle: "Aparate",
-      addAppliance: "Adaugă un aparat",
       waitingForReviewTitle: "De verificat",
       detailsTitle: "Detalii",
-      deleteUnit: "Șterge unitatea",
+      deleteUnit: "Șterge apartamentul",
       deleteConfirm: (unitName, contents) => {
         const { applianceCount, documentCount, issueCount } = contents;
         const deletedContents =
@@ -1102,7 +1141,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       repairsAllTime: "Reparații în total",
     },
     reportLink: {
-      title: "Link de raportare",
+      title: "Link și cod QR pentru oaspeți",
+      share: "Trimite",
       intro:
         "Oaspeții și personalul de curățenie deschid acest link (sau scanează codul QR) ca să raporteze o problemă. Nu e nevoie de cont.",
       qrAlt: (unitName) => `Cod QR pentru ${unitName}`,
@@ -1116,7 +1156,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "Probleme",
       empty: "Nicio problemă deschisă.",
       unitFilter: (unitName) => `Probleme deschise în ${unitName}`,
-      showAllUnits: "Arată toate unitățile",
+      showAllUnits: "Arată toate apartamentele",
       emergency: (type) => `Urgență: ${type}`,
       reporterRoles: {
         GUEST: "Oaspete",
@@ -1330,10 +1370,12 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         model: "ex. WAN28262BY",
         manufactureDate: "AAAA, AAAA-LL sau AAAA-LL-ZZ",
       },
-      empty: "Niciun aparat încă.",
+      hasOpenIssue: "problemă deschisă",
       noBrandOrModel: "Fără marcă sau model",
       addAppliance: "Adaugă aparatul",
-      detailsTitle: "Detalii",
+      addFromPhoto: "Adaugă din poză",
+      reportProblem: "Raportează o problemă",
+      detailsTitle: "Detalii și documente",
       documentsTitle: "Documente",
       documentKinds: {
         LABEL_PHOTO: "Poza etichetei",
@@ -1345,10 +1387,11 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       deleteConfirm:
         "Ștergi acest aparat? Poza etichetei și factura se șterg și ele, dacă nu le folosește alt aparat.",
       retiredOn: (date) =>
-        `Scos din uz pe ${date}. Nu mai apare printre aparatele unității.`,
-      purchasePriceLabel: "Preț de cumpărare",
-      repairsTotalLabel: "Reparații în total",
-      unknownPrice: "Necunoscut",
+        `Scos din uz pe ${date}. Nu mai apare printre aparatele apartamentului.`,
+      repairsTotal: (amount) => `Reparații de ${amount}`,
+      purchasePrice: (amount, month) =>
+        month ? `A costat ${amount} în ${month}.` : `A costat ${amount}.`,
+      purchasePriceUnknown: "Prețul de cumpărare nu este cunoscut.",
     },
     newAppliance: {
       title: "Adaugă un aparat",

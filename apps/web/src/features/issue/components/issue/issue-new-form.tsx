@@ -16,6 +16,7 @@ const LABEL_CLASS = "text-[15px] font-semibold";
 export default function IssueNewForm({
   unitId,
   appliances,
+  selectedApplianceId = "",
   language,
 }: Readonly<{
   unitId: string;
@@ -25,6 +26,7 @@ export default function IssueNewForm({
     brand: string | null;
     model: string | null;
   }>;
+  selectedApplianceId?: string;
   language: UserLanguage;
 }>) {
   const text = MANAGER_TEXT[language];
@@ -48,7 +50,7 @@ export default function IssueNewForm({
         <span className={LABEL_CLASS}>{text.newIssue.applianceLabel}</span>
         <select
           name="applianceId"
-          defaultValue=""
+          defaultValue={selectedApplianceId}
           className="h-13 min-w-0 rounded-2xl border-r-12 border-transparent bg-field pl-3 text-base"
         >
           <option value="">{text.newIssue.noAppliance}</option>

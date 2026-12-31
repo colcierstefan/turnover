@@ -1,15 +1,8 @@
 import type { ReactNode } from "react";
 
-const PLANT = (
-  <svg x="5" y="52" width="46" height="46" viewBox="0 0 96 97">
-    <path d="M36 96l-6-34h40l-6 34z" fill="#d8683c" />
-    <path d="M56 62h14l-6 34h-8z" fill="#b9542c" />
-    <path
-      d="M50 62C46 38 28 30 14 31c2 21 16 33 36 31zM50 62c-1-30 14-46 32-50 5 26-8 46-32 50zM50 64c-7-20-7-44 0-62 8 18 7 42 0 62z"
-      fill="#6fb58f"
-    />
-  </svg>
-);
+import PlantDrawing from "@/components/plant-drawing";
+import TapDrawing from "@/components/tap-drawing";
+
 const PENDANT_LAMP = (
   <>
     <path d="M43 6v22" stroke="#0a2a23" strokeWidth="2.5" />
@@ -18,41 +11,6 @@ const PENDANT_LAMP = (
       <path d="M34 1a28 28 0 0 1 22 27H40A40 40 0 0 0 34 1z" fill="#d98640" />
     </svg>
   </>
-);
-const TAP = (
-  <svg x="10" y="48" width="50" height="50" viewBox="0 0 200 196">
-    <path
-      d="M52 192V84a44 44 0 0 1 88 0v22"
-      stroke="#8d9ca4"
-      strokeWidth="22"
-    />
-    <path
-      d="M50 192V84a45 45 0 0 1 88-6v28"
-      stroke="#c9d3d8"
-      strokeWidth="15"
-    />
-    <path
-      d="M46 190V84a49 49 0 0 1 40-47"
-      stroke="#f6f9fa"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-    <rect x="126" y="102" width="28" height="17" rx="3" fill="#77878f" />
-    <rect x="126" y="102" width="17" height="17" rx="3" fill="#a6b3ba" />
-    <path
-      d="M64 132h34"
-      stroke="#77878f"
-      strokeWidth="11"
-      strokeLinecap="round"
-    />
-    <path
-      d="M64 129h32"
-      stroke="#dbe3e7"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-    <rect x="30" y="186" width="44" height="10" rx="3" fill="#77878f" />
-  </svg>
 );
 const TABLE_LAMP = (
   <svg x="20" y="52" width="46" height="46" viewBox="0 0 160 160">
@@ -85,7 +43,7 @@ export default function UserSignInBuilding({
       <path d="M0 62h390v6H0z" fill="#0f3c32" />
       <path d="M0 214h390v5H0zM0 370h390v5H0z" fill="#174a3e" />
       <Window x={28} y={90} isLit>
-        {PLANT}
+        <PlantDrawing x="5" y="52" width="46" height="46" />
       </Window>
       <Window x={152} y={90} />
       <Window x={276} y={90} isLit>
@@ -93,7 +51,7 @@ export default function UserSignInBuilding({
       </Window>
       <Window x={28} y={244} />
       <Window x={152} y={244} isLit>
-        {TAP}
+        <TapDrawing x="10" y="48" width="50" height="50" />
       </Window>
       <Window x={276} y={244} isLit>
         {TABLE_LAMP}

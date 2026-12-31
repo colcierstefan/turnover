@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Turnover",
     short_name: "Turnover",
-    description: "Appliances and repairs for short-term rental units",
+    description: "Appliances and repairs for short-term rental apartments",
     start_url: "/issues",
     display: "standalone",
     background_color: APP_BACKGROUND_COLOR,
