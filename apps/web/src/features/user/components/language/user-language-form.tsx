@@ -32,7 +32,7 @@ export default function UserLanguageForm({
             lang={option.toLowerCase()}
             aria-pressed={isSelected}
             disabled={isPending}
-            className={`flex min-h-[76px] items-center gap-3.5 rounded-[20px] px-[18px] text-left disabled:opacity-50 ${isSelected ? "bg-accent text-white" : "bg-surface"}`}
+            className={`flex min-h-[76px] items-center gap-3.5 rounded-[20px] px-[18px] py-3.5 text-left disabled:opacity-50 ${isSelected ? "bg-accent text-white" : "bg-surface"}`}
             onClick={() =>
               startTransition(() =>
                 chooseUserLanguage({ language: option, returnTo }),

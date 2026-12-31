@@ -20,7 +20,7 @@ export default function AppAccountMenu({
       >
         {userName.charAt(0).toUpperCase()}
       </summary>
-      <div className="absolute right-0 z-20 mt-2 flex w-52 flex-col overflow-hidden rounded-2xl bg-background py-1 shadow-lg">
+      <div className="absolute right-0 z-20 mt-2 flex w-52 flex-col overflow-hidden rounded-2xl border border-line bg-background py-1 shadow-lg">
         <Link href="/team" className={MENU_ITEM_CLASS}>
           {text.team}
         </Link>
