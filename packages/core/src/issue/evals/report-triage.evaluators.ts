@@ -10,38 +10,50 @@ import { matchesExpected } from "@turnover/core/utils/eval.utils";
 
 export const REPORT_TRIAGE_JUDGE_NAME = "report-triage-judge";
 
-const languageJudgeSchema = z.object({
+const questionsJudgeSchema = z.object({
   isInLanguage: z
     .boolean()
     .describe("True when every question is written in the expected language."),
+  asksWhichAppliance: z
+    .boolean()
+    .describe(
+      'True only when a question asks the guest to say which appliance it is, such as "Which appliance is it?". A question about an appliance it already names is false.',
+    ),
 });
 
 export const scoreReportTriage = async (
   evalCase: IssueReportEvalCase,
   actual: ReportTriageOutput,
-) => ({
-  emergencyType: matchesExpected(
-    evalCase.expected.emergencyType,
-    actual.emergencyType,
-    (left, right) => left === right,
-  ),
-  questionsInLanguage:
-    actual.questions.length === 0 ||
-    (await judgeLanguage(actual.questions, evalCase.language)),
-});
+) => {
+  const judgement =
+    actual.questions.length === 0
+      ? { isInLanguage: true, asksWhichAppliance: false }
+      : await judgeQuestions(actual.questions, evalCase.language);
+  return {
+    emergencyType: matchesExpected(
+      evalCase.expected.emergencyType,
+      actual.emergencyType,
+      (left, right) => left === right,
+    ),
+    questionsInLanguage: judgement.isInLanguage,
+    ...(evalCase.pickedApplianceCategory && {
+      questionsAcceptPick: !judgement.asksWhichAppliance,
+    }),
+  };
+};
 
-const judgeLanguage = async (
+const judgeQuestions = async (
   questions: ReadonlyArray<string>,
   language: IssueReportEvalCase["language"],
 ) => {
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
-    output: Output.object({ schema: languageJudgeSchema }),
-    prompt: `Are all of these questions written in ${READER_LANGUAGE_INSTRUCTIONS[language]}?\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
+    output: Output.object({ schema: questionsJudgeSchema }),
+    prompt: `A guest reported a problem in a rental apartment and is asked these questions. Expected language: ${READER_LANGUAGE_INSTRUCTIONS[language]}.\n\n${questions.map((question) => `- ${question}`).join("\n")}`,
     providerOptions: {
       vertex: { thinkingConfig: { thinkingLevel: "minimal" } },
     },
     telemetry: { functionId: REPORT_TRIAGE_JUDGE_NAME },
   });
-  return output.isInLanguage;
+  return output;
 };

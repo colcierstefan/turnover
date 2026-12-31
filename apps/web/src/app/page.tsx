@@ -27,7 +27,7 @@ async function Account() {
 
   if (!user.language) redirect("/language");
   if (await organizationService.getMembershipForUser(user.id)) {
-    redirect("/units");
+    redirect("/today");
   }
 
   const text = MANAGER_TEXT[user.language].home;

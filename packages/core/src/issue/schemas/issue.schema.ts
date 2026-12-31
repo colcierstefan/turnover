@@ -10,7 +10,11 @@ import {
   VISIT_TIME_ZONE,
 } from "@turnover/core/issue/constants/issue.constants";
 import { toZonedIsoDate } from "@turnover/core/utils/date.utils";
-import { IssueStatus, ReporterLanguage } from "@turnover/db/enums";
+import {
+  ApplianceCategory,
+  IssueStatus,
+  ReporterLanguage,
+} from "@turnover/db/enums";
 
 const reportPhotoSchema = z
   .instanceof(File)
@@ -32,6 +36,10 @@ export const submitIssueReportInputSchema = z.object({
     .max(100)
     .transform((name) => name || null),
   reporterLanguage: reporterLanguageSchema,
+  applianceCategory: z
+    .union([z.enum(ApplianceCategory), z.literal("")])
+    .default("")
+    .transform((category) => category || null),
   description: z.string().trim().min(1).max(2000),
   photos: z.array(reportPhotoSchema).max(MAX_REPORT_PHOTOS),
 });

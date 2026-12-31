@@ -38,16 +38,17 @@ async function Issues({
         ? `/issues?unit=${unitId}`
         : "/issues",
   );
-  const text = MANAGER_TEXT[user.language].issues;
+  const { issues: text, header: headerText } = MANAGER_TEXT[user.language];
   const tabClass = (isActive: boolean) =>
     `flex h-11 flex-1 items-center justify-center rounded-xl text-[15px] ${isActive ? "bg-background font-semibold shadow-sm" : "font-medium text-muted"}`;
 
   return (
     <>
-      <AppTabBar language={user.language} />
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-4 pb-28">
+      <AppTabBar language={user.language} activeHref="/today" />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3.5 px-4 pt-2 pb-28">
         <PageHeader
           title={text.title}
+          back={{ href: "/today", label: headerText.today }}
           action={
             <AppAccountMenu
               userName={user.name ?? user.email}

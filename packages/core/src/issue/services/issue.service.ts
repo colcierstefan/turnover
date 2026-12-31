@@ -10,6 +10,7 @@ import {
   ISSUE_SUMMARY_REPEAT_WINDOW_DAYS,
   MAX_REPORTS_PER_UNIT_PER_HOUR,
   REPAIR_HISTORY_TIME_ZONE,
+  VISIT_TIME_ZONE,
 } from "@turnover/core/issue/constants/issue.constants";
 import issueFollowUpRepository from "@turnover/core/issue/repositories/issue-follow-up.repository";
 import issuePhotoRepository from "@turnover/core/issue/repositories/issue-photo.repository";
@@ -49,6 +50,7 @@ import reportTriageService from "@turnover/core/issue/services/report-triage.ser
 import selfHelpTipsService from "@turnover/core/issue/services/self-help-tips.service";
 import type { IssueReportStep } from "@turnover/core/issue/types/issue-report.types";
 import { getWarrantyStatus } from "@turnover/core/issue/utils/appliance-warranty.utils";
+import { groupIssuesForToday } from "@turnover/core/issue/utils/issue-next-step.utils";
 import {
   filterIssues,
   sumRepairCosts,
@@ -57,6 +59,10 @@ import {
   buildIssueSummaryFacts,
   getIssueSummaryFactsFingerprint,
 } from "@turnover/core/issue/utils/issue-summary.utils";
+import {
+  findReportedAppliance,
+  listReportableCategories,
+} from "@turnover/core/issue/utils/reported-appliance.utils";
 import {
   NotFoundError,
   TooManyRequestsError,
@@ -68,7 +74,7 @@ import notificationService from "@turnover/core/notification/services/notificati
 import organizationService from "@turnover/core/organization/services/organization.service";
 import unitService from "@turnover/core/unit/services/unit.service";
 import type { UserLanguage } from "@turnover/core/user/constants/user.constants";
-import { toIsoDate } from "@turnover/core/utils/date.utils";
+import { toIsoDate, toZonedIsoDate } from "@turnover/core/utils/date.utils";
 import { getUnitStoragePrefix } from "@turnover/core/utils/storage.utils";
 
 type Issue = NonNullable<Awaited<ReturnType<typeof issueRepository.findById>>>;
@@ -78,6 +84,7 @@ type IssueDetails = NonNullable<
 type ResolvedIssue = Awaited<
   ReturnType<typeof issueRepository.listResolvedByUnitId>
 >[number];
+type ReportedUnitAppliance = Readonly<UnitAppliance & { id: string }>;
 type Manager = Readonly<{
   id: string;
   name: string | null;
@@ -88,21 +95,32 @@ const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
 class IssueService {
+  async listReportableCategories(reportToken: string) {
+    return listReportableCategories(
+      await applianceService.listAppliancesByReportToken(reportToken),
+    );
+  }
+
   async submitReport(input: SubmitIssueReportInput): Promise<IssueReportStep> {
     const unit = await getReportedUnit(input.reportToken);
     const appliances = await applianceService.listAppliancesByReportToken(
       input.reportToken,
+    );
+    const appliance = findReportedAppliance(
+      appliances,
+      input.applianceCategory,
     );
     const recentCount = await issueRepository.countPublicReportsByUnitIdSince(
       unit.id,
       new Date(Date.now() - HOUR_MS),
     );
     if (recentCount >= MAX_REPORTS_PER_UNIT_PER_HOUR) {
-      return submitEmergencyOverLimit(unit.id, input, appliances);
+      return submitEmergencyOverLimit(unit.id, input, appliances, appliance);
     }
 
     const issue = await issueRepository.create({
       unitId: unit.id,
+      applianceId: appliance?.id ?? null,
       reporterRole: input.reporterRole,
       reporterName: input.reporterName,
       reporterLanguage: input.reporterLanguage,
@@ -250,7 +268,7 @@ class IssueService {
       selfHelpTips: selfHelpTipsOutputSchema.shape.tips
         .nullable()
         .parse(issue.selfHelpTips),
-      diagnosis: storedIssueDiagnosisSchema.nullable().parse(issue.diagnosis),
+      diagnosis: parseStoredDiagnosis(issue.diagnosis),
       appliance: issue.appliance && {
         id: issue.appliance.id,
         category: issue.appliance.category,
@@ -268,7 +286,39 @@ class IssueService {
 
   async listOpenIssuesForUser(userId: string) {
     const membership = await organizationService.requireMembership(userId);
-    return issueRepository.listOpenByOrganizationId(membership.organizationId);
+    const issues = await issueRepository.listOpenByOrganizationId(
+      membership.organizationId,
+    );
+    return issues.map((issue) => ({
+      ...issue,
+      diagnosis: parseStoredDiagnosis(issue.diagnosis),
+    }));
+  }
+
+  async listIssuesForToday(userId: string) {
+    const { organizationId } =
+      await organizationService.requireMembership(userId);
+    const issues =
+      await issueRepository.listOpenForTodayByOrganizationId(organizationId);
+    const now = new Date();
+    return groupIssuesForToday(
+      issues.map(({ handymanMessages, ...issue }) => ({
+        ...issue,
+        diagnosis: parseStoredDiagnosis(issue.diagnosis),
+        appliance: issue.appliance && {
+          ...issue.appliance,
+          warrantyStatus: getWarrantyStatus(issue.appliance.warrantyUntil, now),
+        },
+        handymanName: handymanMessages.at(0)?.handyman?.name ?? null,
+      })),
+      toZonedIsoDate(now, VISIT_TIME_ZONE),
+    );
+  }
+
+  async getLastFixedIssue(userId: string) {
+    const { organizationId } =
+      await organizationService.requireMembership(userId);
+    return issueRepository.findLastFixedByOrganizationId(organizationId);
   }
 
   async getIssueSummary(manager: Manager) {
@@ -463,10 +513,14 @@ class IssueService {
   }
 }
 
+const parseStoredDiagnosis = (diagnosis: Issue["diagnosis"]) =>
+  storedIssueDiagnosisSchema.nullable().parse(diagnosis);
+
 const submitEmergencyOverLimit = async (
   unitId: string,
   input: SubmitIssueReportInput,
-  appliances: ReadonlyArray<UnitAppliance>,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
+  appliance: ReportedUnitAppliance | null,
 ): Promise<IssueReportStep> => {
   const triage = await reportTriageService
     .triage(
@@ -479,6 +533,7 @@ const submitEmergencyOverLimit = async (
           brand,
           model,
         })),
+        pickedApplianceCategory: appliance?.category ?? null,
         photos: [],
       }),
     )
@@ -497,6 +552,7 @@ const submitEmergencyOverLimit = async (
 
   const issue = await issueRepository.create({
     unitId,
+    applianceId: appliance?.id ?? null,
     reporterRole: input.reporterRole,
     reporterName: input.reporterName,
     reporterLanguage: input.reporterLanguage,
@@ -716,7 +772,10 @@ const toNewIssue = (issue: IssueDetails, likelyCause: string | null) => ({
   likelyCause,
 });
 
-const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
+const toReport = (
+  issue: Issue,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
+) => ({
   description: issue.description,
   reporterRole: issue.reporterRole,
   reporterLanguage: issue.reporterLanguage,
@@ -725,12 +784,15 @@ const toReport = (issue: Issue, appliances: ReadonlyArray<UnitAppliance>) => ({
     brand,
     model,
   })),
+  pickedApplianceCategory:
+    appliances.find((appliance) => appliance.id === issue.applianceId)
+      ?.category ?? null,
 });
 
 const suggestTips = async (
   issue: Issue,
   organizationId: string,
-  appliances: ReadonlyArray<UnitAppliance>,
+  appliances: ReadonlyArray<ReportedUnitAppliance>,
 ): Promise<IssueReportStep> => {
   const reachedLimit = await aiUsageService.getReachedLimit(
     organizationId,

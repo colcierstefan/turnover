@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { scheduleIssueVisitInputSchema } from "@turnover/core/issue/schemas/issue.schema";
+import {
+  scheduleIssueVisitInputSchema,
+  submitIssueReportInputSchema,
+} from "@turnover/core/issue/schemas/issue.schema";
 
 const issueId = "0c7a3d7e-2f4b-4f43-8c3a-5b1e1f6e2d22";
 
@@ -32,5 +35,35 @@ describe("scheduleIssueVisitInputSchema", () => {
         scheduledTime: "",
       }).success,
     ).toBe(true);
+  });
+});
+
+describe("submitIssueReportInputSchema", () => {
+  const report = {
+    reportToken: "report-token",
+    reporterRole: "GUEST",
+    reporterName: "",
+    reporterLanguage: "EN",
+    description: "It does not start",
+    photos: [],
+  };
+
+  it("keeps the picked category", () => {
+    expect(
+      submitIssueReportInputSchema.parse({
+        ...report,
+        applianceCategory: "OVEN",
+      }).applianceCategory,
+    ).toBe("OVEN");
+  });
+
+  it("reads something else and no pick as no category", () => {
+    expect(
+      submitIssueReportInputSchema.parse({ ...report, applianceCategory: "" })
+        .applianceCategory,
+    ).toBeNull();
+    expect(
+      submitIssueReportInputSchema.parse(report).applianceCategory,
+    ).toBeNull();
   });
 });

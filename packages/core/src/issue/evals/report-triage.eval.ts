@@ -44,6 +44,7 @@ try {
           reporterRole: evalCase.role,
           reporterLanguage: evalCase.language,
           appliances: evalCase.appliances ?? EVAL_UNIT_APPLIANCES,
+          pickedApplianceCategory: evalCase.pickedApplianceCategory,
           photos: [],
         }),
       )

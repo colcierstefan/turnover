@@ -29,12 +29,14 @@
   --color-accent-muted: #c5d9d0;
   --color-accent-tint: #dde8e1;
   --color-accent-raised: #24584b;
+  --color-accent-panel: #1b5446;
 
   --color-lamp: #f0a35c;
   --color-lamp-light: #ffd08a;
 
   --color-emergency: #7a2c22;
   --color-emergency-tint: #f6dcd4;
+  --color-emergency-raised: #96493d;
 
   --color-attention: #d98640;
   --color-attention-tint: #fbe9d3;
@@ -48,6 +50,8 @@
   --animate-glow: glow 6s ease-in-out infinite;
   --animate-warning: warning 2.4s ease-in-out infinite;
   --animate-air: air 4s ease-in-out infinite;
+  --animate-drop: drop 2.6s ease-in infinite;
+  --animate-ring: ring 2.6s ease-out infinite;
   --animate-steam: steam 3.6s ease-in-out infinite;
 
   @keyframes glow {
@@ -63,6 +67,37 @@
   @keyframes air {
     50% {
       transform: translateX(7px);
+    }
+  }
+  @keyframes drop {
+    0%,
+    35% {
+      transform: none;
+      opacity: 1;
+    }
+    85% {
+      transform: translateY(46px);
+      opacity: 1;
+    }
+    90%,
+    100% {
+      transform: translateY(46px);
+      opacity: 0;
+    }
+  }
+  @keyframes ring {
+    0%,
+    80% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    86% {
+      transform: scale(0.4);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1.1);
+      opacity: 0;
     }
   }
   @keyframes steam {

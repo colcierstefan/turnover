@@ -112,7 +112,10 @@ const getStatusText = (
     case "VISIT_PASSED":
       return units.wasItFixed(getApplianceName(status.applianceId));
     case "OPEN_ISSUE":
-      return units.openIssue(getApplianceName(status.applianceId));
+      return (
+        status.problemTitle ??
+        units.openIssue(getApplianceName(status.applianceId))
+      );
     case "OPEN_ISSUES":
       return units.openIssues(status.count);
     case "VISIT_COMING":

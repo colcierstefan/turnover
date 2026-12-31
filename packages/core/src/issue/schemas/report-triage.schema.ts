@@ -23,6 +23,7 @@ export const reportTriageInputSchema = z.object({
   reporterRole: z.enum(ReporterRole),
   reporterLanguage: z.enum(ReporterLanguage),
   appliances: z.array(unitApplianceSchema),
+  pickedApplianceCategory: z.enum(ApplianceCategory).nullable(),
   photos: z.array(
     z.object({
       fileUri: z.string().startsWith("gs://"),

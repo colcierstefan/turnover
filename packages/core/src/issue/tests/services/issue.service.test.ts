@@ -86,6 +86,9 @@ vi.mock("@turnover/core/issue/repositories/issue.repository", () => ({
     listResolvedByUnitId: vi.fn(),
     listResolvedByApplianceId: vi.fn(),
     listResolvedByOrganizationId: vi.fn(),
+    listOpenByOrganizationId: vi.fn(),
+    listOpenForTodayByOrganizationId: vi.fn(),
+    findLastFixedByOrganizationId: vi.fn(),
     listOpenForSummaryByOrganizationId: vi.fn(),
     listResolvedApplianceIssuesSinceByOrganizationId: vi.fn(),
     listForQueryByOrganizationId: vi.fn(),
@@ -182,6 +185,7 @@ const submitInput = {
   reporterRole: "GUEST" as const,
   reporterName: null,
   reporterLanguage: "EN" as const,
+  applianceCategory: null,
   description: "The washing machine does not start",
   photos: [new File(["photo"], "photo.jpg", { type: "image/jpeg" })],
 };
@@ -208,6 +212,8 @@ const buildIssueDetails = (
 
 const diagnosis = {
   likelyCause: "The drain pump is blocked.",
+  problemTitle: "The washing machine won't drain",
+  likelyCauseTitle: "Blocked drain pump",
   nextSteps: ["Call an appliance technician."],
   trade: "APPLIANCE_TECHNICIAN" as const,
   partCostRon: { minRon: 150, maxRon: 250 },
@@ -323,6 +329,7 @@ describe("IssueService", () => {
         appliances: [
           { category: "WASHING_MACHINE", brand: "Bosch", model: "WAN28262BY" },
         ],
+        pickedApplianceCategory: null,
         photos: [
           {
             fileUri: `gs://test-bucket/${storagePath}`,
@@ -330,6 +337,79 @@ describe("IssueService", () => {
           },
         ],
       });
+    });
+
+    it("saves the picked appliance on the issue and passes its category to triage and tips", async () => {
+      vi.mocked(issueRepository.create).mockResolvedValue(
+        buildIssue({ applianceId: appliance.id }),
+      );
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: null,
+        questions: [],
+      });
+      vi.mocked(selfHelpTipsService.suggest).mockResolvedValue({ tips: [] });
+
+      await issueService.submitReport({
+        ...submitInput,
+        applianceCategory: "WASHING_MACHINE",
+      });
+
+      expect(issueRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({ applianceId: appliance.id }),
+      );
+      const pick = expect.objectContaining({
+        pickedApplianceCategory: "WASHING_MACHINE",
+      });
+      expect(reportTriageService.triage).toHaveBeenCalledWith(pick);
+      expect(selfHelpTipsService.suggest).toHaveBeenCalledWith(pick);
+    });
+
+    it.each([
+      ["two active appliances share the picked category", "WASHING_MACHINE"],
+      ["the apartment has no active appliance of the category", "OVEN"],
+      ["nothing was picked", null],
+    ] as const)(
+      "leaves the appliance empty when %s",
+      async (_situation, applianceCategory) => {
+        vi.mocked(
+          applianceService.listAppliancesByReportToken,
+        ).mockResolvedValue([appliance, { ...appliance, id: "appliance-2" }]);
+        vi.mocked(reportTriageService.triage).mockResolvedValue({
+          emergencyType: "WATER_LEAK",
+          questions: [],
+        });
+
+        await issueService.submitReport({ ...submitInput, applianceCategory });
+
+        expect(issueRepository.create).toHaveBeenCalledWith(
+          expect.objectContaining({ applianceId: null }),
+        );
+        expect(reportTriageService.triage).toHaveBeenCalledWith(
+          expect.objectContaining({ pickedApplianceCategory: null }),
+        );
+      },
+    );
+
+    it("saves the picked appliance on an emergency over the hourly limit", async () => {
+      vi.mocked(
+        issueRepository.countPublicReportsByUnitIdSince,
+      ).mockResolvedValue(10);
+      vi.mocked(reportTriageService.triage).mockResolvedValue({
+        emergencyType: "ELECTRICAL_BURNING",
+        questions: [],
+      });
+
+      await issueService.submitReport({
+        ...submitInput,
+        applianceCategory: "WASHING_MACHINE",
+      });
+
+      expect(issueRepository.create).toHaveBeenCalledWith(
+        expect.objectContaining({
+          applianceId: appliance.id,
+          emergencyType: "ELECTRICAL_BURNING",
+        }),
+      );
     });
 
     it("marks an emergency and returns the emergency step", async () => {
@@ -1084,6 +1164,158 @@ describe("IssueService", () => {
       expect(
         issueRepository.listResolvedByOrganizationId,
       ).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("the pages that list issues", () => {
+    const { problemTitle, likelyCauseTitle, ...diagnosisWithoutTitles } =
+      diagnosis;
+
+    const buildTodayIssue = (
+      overrides: Partial<{
+        status: "NEW" | "DIAGNOSED" | "CONTACTED";
+        category: "REPAIR" | null;
+        diagnosis: Prisma.JsonValue;
+        appliance: {
+          category: "WASHING_MACHINE";
+          warrantyUntil: Date | null;
+        } | null;
+        handymanMessages: { handyman: { name: string } | null }[];
+      }> = {},
+    ) => ({
+      id: issueId,
+      unitId,
+      description: "The washing machine does not start",
+      status: "NEW" as const,
+      category: null,
+      diagnosis: null,
+      emergencyType: null,
+      scheduledFor: null,
+      scheduledTime: null,
+      unit: { name: unit.name },
+      appliance: null,
+      handymanMessages: [],
+      ...overrides,
+    });
+
+    beforeEach(() => {
+      vi.mocked(organizationService.requireMembership).mockResolvedValue({
+        organizationId: "org-1",
+        userId: "user-1",
+        role: "OWNER",
+        createdAt: new Date("2026-11-01T00:00:00Z"),
+        organization: unit.organization,
+      });
+    });
+
+    it("groups the open issues of the manager's own organization", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([buildTodayIssue()]);
+
+      const { needsManager } = await issueService.listIssuesForToday("user-1");
+
+      expect(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).toHaveBeenCalledExactlyOnceWith("org-1");
+      expect(needsManager).toMatchObject([
+        { id: issueId, nextStep: "DIAGNOSE" },
+      ]);
+    });
+
+    it("names the last saved handyman who was messaged", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([
+        buildTodayIssue({
+          status: "CONTACTED",
+          handymanMessages: [{ handyman: { name: "Ion" } }],
+        }),
+      ]);
+
+      const { needsManager } = await issueService.listIssuesForToday("user-1");
+
+      expect(needsManager).toMatchObject([
+        { nextStep: "SET_VISIT", handymanName: "Ion" },
+      ]);
+    });
+
+    it("names nobody when no saved handyman was messaged", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([buildTodayIssue({ status: "CONTACTED" })]);
+
+      const { needsManager } = await issueService.listIssuesForToday("user-1");
+
+      expect(needsManager).toMatchObject([{ handymanName: null }]);
+    });
+
+    it("recommends the warranty steps while the appliance is under warranty", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([
+        buildTodayIssue({
+          status: "DIAGNOSED",
+          category: "REPAIR",
+          diagnosis,
+          appliance: {
+            category: "WASHING_MACHINE",
+            warrantyUntil: new Date("2099-01-31"),
+          },
+        }),
+      ]);
+
+      const { needsManager } = await issueService.listIssuesForToday("user-1");
+
+      expect(needsManager).toMatchObject([
+        {
+          nextStep: "SEE_WARRANTY_STEPS",
+          diagnosis: { problemTitle, likelyCauseTitle },
+        },
+      ]);
+    });
+
+    it("opens issues diagnosed before titles existed", async () => {
+      vi.mocked(
+        issueRepository.listOpenForTodayByOrganizationId,
+      ).mockResolvedValue([
+        buildTodayIssue({
+          status: "DIAGNOSED",
+          category: "REPAIR",
+          diagnosis: diagnosisWithoutTitles,
+        }),
+      ]);
+
+      const { needsManager } = await issueService.listIssuesForToday("user-1");
+
+      expect(needsManager).toMatchObject([
+        { diagnosis: { problemTitle: null, likelyCauseTitle: null } },
+      ]);
+    });
+
+    it("returns the last fixed issue of the manager's own organization", async () => {
+      vi.mocked(
+        issueRepository.findLastFixedByOrganizationId,
+      ).mockResolvedValue({
+        appliance: { category: "WASHING_MACHINE" },
+        unit: { name: unit.name },
+      });
+
+      expect(await issueService.getLastFixedIssue("user-1")).toEqual({
+        appliance: { category: "WASHING_MACHINE" },
+        unit: { name: unit.name },
+      });
+      expect(
+        issueRepository.findLastFixedByOrganizationId,
+      ).toHaveBeenCalledExactlyOnceWith("org-1");
+    });
+
+    it("returns nothing when no issue was fixed yet", async () => {
+      vi.mocked(
+        issueRepository.findLastFixedByOrganizationId,
+      ).mockResolvedValue(null);
+
+      expect(await issueService.getLastFixedIssue("user-1")).toBeNull();
     });
   });
 

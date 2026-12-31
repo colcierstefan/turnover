@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 import { ISSUE_REPORT_TEXT } from "@turnover/core/issue/constants/issue-report-text.constants";
 import {
   EMERGENCY_PHONE_NUMBER,
@@ -5,54 +7,75 @@ import {
   type ReporterLanguage,
 } from "@turnover/core/issue/constants/issue.constants";
 
+import IssueEmergencyDrawing from "@/features/issue/components/report/issue-emergency-drawing";
+
+const PHONE_ICON = (
+  <svg
+    width="21"
+    height="21"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="shrink-0"
+  >
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+  </svg>
+);
+
 export default function IssueReportEmergency({
-  reportTitle,
+  unitName,
   language,
   emergencyType,
   contactPhone,
+  titleRef,
 }: Readonly<{
-  reportTitle: string;
+  unitName: string;
   language: ReporterLanguage;
   emergencyType: EmergencyType;
   contactPhone: string | null;
+  titleRef: Ref<HTMLHeadingElement>;
 }>) {
   const text = ISSUE_REPORT_TEXT[language];
   const emergency = text.emergencies[emergencyType];
 
   return (
-    <div className="fixed inset-0 z-10 overflow-y-auto bg-emergency text-white">
-      <div className="mx-auto flex min-h-full w-full max-w-md flex-col gap-5 px-5 pt-5 pb-7">
-        <h1 className="text-sm font-semibold text-emergency-tint">
-          {reportTitle}
-        </h1>
-        <div className="flex flex-col gap-2.5">
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" />
-          </svg>
-          <h2 className="text-headline">{emergency.title}</h2>
-          <p className="text-[17px] leading-[25px] text-emergency-tint">
-            {text.emergencyIntro}
+    <main className="fixed inset-0 z-10 overflow-y-auto bg-emergency text-white">
+      {/* iOS Safari colours its status bar from a fixed element at the top edge. */}
+      <div className="fixed inset-x-0 top-0 h-2 bg-emergency" />
+      {/* Sizes follow the screen height, so that steps and call buttons fit a small phone without scrolling. */}
+      <div className="mx-auto flex min-h-full w-full max-w-md flex-col px-5 pt-[clamp(12px,2.4dvh,20px)] [--drawing-size:clamp(80px,17dvh,144px)]">
+        <div className="relative min-h-(--drawing-size) pr-[calc(var(--drawing-size)+8px)]">
+          <IssueEmergencyDrawing
+            emergencyType={emergencyType}
+            className="absolute top-0 -right-1 size-(--drawing-size)"
+          />
+          <p className="line-clamp-2 text-base leading-5 font-semibold wrap-anywhere">
+            {unitName}
           </p>
+          <h1
+            ref={titleRef}
+            tabIndex={-1}
+            className="mt-[clamp(6px,2dvh,20px)] text-[clamp(26px,4.75dvh,40px)] leading-none font-semibold tracking-[-0.035em] outline-none"
+          >
+            {emergency.title}
+          </h1>
         </div>
-        <ol className="flex flex-col gap-2">
+        <p className="mt-[clamp(8px,1.8dvh,16px)] text-[clamp(15px,2.4dvh,17px)] leading-[1.4] text-emergency-tint">
+          {text.emergencyIntro}
+        </p>
+        <ol role="list" className="mb-2 divide-y divide-emergency-raised">
           {emergency.steps.map((step, index) => (
             <li
               key={step}
-              className="flex items-center gap-3 rounded-2xl bg-white/12 px-3.5 py-3 text-base leading-[22px] font-medium"
+              className="flex items-center gap-3.5 py-[clamp(6px,1.4dvh,12px)] text-[clamp(16px,2.5dvh,18px)] leading-[1.3] font-medium"
             >
               <span
                 aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-emergency"
+                className="w-5 shrink-0 text-[clamp(22px,3.4dvh,27px)] leading-none font-semibold text-lamp-light"
               >
                 {index + 1}
               </span>
@@ -60,40 +83,28 @@ export default function IssueReportEmergency({
             </li>
           ))}
         </ol>
-        <div className="mt-auto flex flex-col gap-2.5">
+        <div className="sticky bottom-0 mt-auto flex flex-col gap-2 bg-emergency pt-2 pb-[clamp(12px,2.4dvh,20px)]">
           {contactPhone && (
             <a
               href={`tel:${contactPhone.replace(/\s/g, "")}`}
-              className="flex min-h-15 items-center justify-center gap-2.5 rounded-2xl bg-white px-5 text-center text-lg font-semibold text-emergency"
+              className="flex min-h-14.5 items-center justify-center gap-3 rounded-[14px] bg-white px-5 py-1.5 text-lg leading-6 font-semibold text-emergency"
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
-              </svg>
-              <span>
-                {text.callHost}:{" "}
-                <span className="whitespace-nowrap">{contactPhone}</span>
+              {PHONE_ICON}
+              <span className="flex flex-col">
+                {text.callHost}
+                <span className="text-base leading-5">{contactPhone}</span>
               </span>
             </a>
           )}
           <a
             href={`tel:${EMERGENCY_PHONE_NUMBER}`}
-            className="flex min-h-13 items-center justify-center rounded-2xl border-2 border-white px-5 text-center text-base font-semibold"
+            className="flex min-h-14.5 items-center justify-center gap-3 rounded-[14px] bg-emergency-raised px-5 text-lg font-semibold"
           >
+            {PHONE_ICON}
             {text.callEmergency}
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
