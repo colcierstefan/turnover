@@ -1222,14 +1222,13 @@ describe("IssueService", () => {
       vi.mocked(
         issueRepository.findLastFixedByOrganizationId,
       ).mockResolvedValue({
-        description: "The washing machine does not start",
-        diagnosis,
+        appliance: { category: "WASHING_MACHINE" },
         unit: { name: unit.name },
       });
 
-      expect(await issueService.getLastFixedIssue("user-1")).toMatchObject({
+      expect(await issueService.getLastFixedIssue("user-1")).toEqual({
+        appliance: { category: "WASHING_MACHINE" },
         unit: { name: unit.name },
-        diagnosis: { problemTitle },
       });
       expect(
         issueRepository.findLastFixedByOrganizationId,

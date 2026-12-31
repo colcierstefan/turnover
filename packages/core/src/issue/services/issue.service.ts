@@ -302,14 +302,7 @@ class IssueService {
   async getLastFixedIssue(userId: string) {
     const { organizationId } =
       await organizationService.requireMembership(userId);
-    const issue =
-      await issueRepository.findLastFixedByOrganizationId(organizationId);
-    return (
-      issue && {
-        ...issue,
-        diagnosis: parseStoredDiagnosis(issue.diagnosis),
-      }
-    );
+    return issueRepository.findLastFixedByOrganizationId(organizationId);
   }
 
   async getIssueSummary(manager: Manager) {

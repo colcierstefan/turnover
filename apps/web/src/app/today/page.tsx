@@ -151,12 +151,17 @@ async function LastFixedIssue({
   const issue = await issueService.getLastFixedIssue(userId);
   if (!issue) return null;
 
+  const { appliance: applianceText, today: text } = MANAGER_TEXT[language];
+  const category = issue.appliance?.category;
+
   return (
     <p className="mt-3 line-clamp-3 text-[17px] leading-snug break-words text-accent-muted">
-      {MANAGER_TEXT[language].today.lastFixed(
-        issue.diagnosis?.problemTitle ?? issue.description,
-        issue.unit.name,
-      )}
+      {category && category !== "OTHER"
+        ? text.lastFixedAppliance(
+            applianceText.categories[category],
+            issue.unit.name,
+          )
+        : text.lastFixed(issue.unit.name)}
     </p>
   );
 }

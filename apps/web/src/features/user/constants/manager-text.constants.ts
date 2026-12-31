@@ -143,7 +143,8 @@ type ManagerText = {
     needsManager: (count: number) => string;
     nothingNeedsManager: string;
     allQuiet: (unitCount: number) => string;
-    lastFixed: (problem: string, unitName: string) => string;
+    lastFixed: (unitName: string) => string;
+    lastFixedAppliance: (categoryLabel: string, unitName: string) => string;
     arrangedTitle: string;
     mostLikely: (cause: string) => string;
     handymanMessaged: (handymanName: string | null) => string;
@@ -629,7 +630,9 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         unitCount === 1
           ? "All quiet in your apartment"
           : `All quiet in your ${ENGLISH_NUMBERS[unitCount]?.toLowerCase() ?? unitCount} apartments`,
-      lastFixed: (problem, unitName) => `Last fixed in ${unitName}: ${problem}`,
+      lastFixed: (unitName) => `Last fixed in ${unitName}`,
+      lastFixedAppliance: (categoryLabel, unitName) =>
+        `Last fixed: ${toMidSentence(categoryLabel)}, ${unitName}`,
       arrangedTitle: "Already arranged",
       mostLikely: (cause) => `Most likely: ${cause}`,
       handymanMessaged: (handymanName) =>
@@ -1208,8 +1211,9 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         unitCount === 1
           ? "Totul e în regulă în apartamentul tău"
           : `Totul e în regulă în cele ${spellRomanianCount(unitCount, "apartamente").toLowerCase()}`,
-      lastFixed: (problem, unitName) =>
-        `Ultima problemă rezolvată în ${unitName}: ${problem}`,
+      lastFixed: (unitName) => `Ultima problemă rezolvată în ${unitName}`,
+      lastFixedAppliance: (categoryLabel, unitName) =>
+        `Ultima problemă rezolvată: ${toMidSentence(categoryLabel)}, ${unitName}`,
       arrangedTitle: "Deja stabilite",
       mostLikely: (cause) => `Cel mai probabil: ${cause}`,
       handymanMessaged: (handymanName) =>
@@ -1662,3 +1666,8 @@ const spellRomanianCount = (count: number, plural: string) =>
   ROMANIAN_NUMBERS[count]
     ? `${ROMANIAN_NUMBERS[count]} ${plural}`
     : countRomanian(count, "", plural);
+
+const toMidSentence = (label: string) =>
+  label === label.toUpperCase()
+    ? label
+    : label.charAt(0).toLowerCase() + label.slice(1);

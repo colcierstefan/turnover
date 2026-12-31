@@ -109,8 +109,7 @@ class IssueRepository {
         resolution: { not: "NOT_NEEDED" },
       },
       select: {
-        description: true,
-        diagnosis: true,
+        appliance: { select: { category: true } },
         unit: { select: { name: true } },
       },
       orderBy: { resolvedAt: "desc" },
