@@ -15,6 +15,7 @@ export default function IssueReportTips({
   reportToken,
   language,
   issueId,
+  applianceCategory,
   tips,
   onFixed,
   onStillBroken,
@@ -22,6 +23,7 @@ export default function IssueReportTips({
   reportToken: string;
   language: ReporterLanguage;
   issueId: string;
+  applianceCategory: string;
   tips: ReadonlyArray<string>;
   onFixed: () => void;
   onStillBroken: () => void;
@@ -77,7 +79,11 @@ export default function IssueReportTips({
           onClick={() =>
             startTransition(async () => {
               try {
-                await markIssueStillBroken({ reportToken, issueId });
+                await markIssueStillBroken({
+                  reportToken,
+                  issueId,
+                  applianceCategory,
+                });
                 onStillBroken();
               } catch {
                 setError(text.stepFailed);

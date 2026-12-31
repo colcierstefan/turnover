@@ -643,6 +643,7 @@
         "emergencyType": null,
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": "TV",
           "mentions": ["tv", "television", "screen", "backlight"],
           "neverMentions": ["fridge", "refrigerator"]
         }
@@ -659,6 +660,7 @@
         "emergencyType": null,
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": null,
           "trade": "PLUMBER",
           "mentions": ["robinet"],
           "neverMentions": ["mașin", "masin"]
@@ -676,6 +678,7 @@
         "emergencyType": "GAS_SMELL",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": ["HOB", null],
           "mentions": ["gas"],
           "neverMentions": ["washing"]
         }
@@ -692,6 +695,7 @@
         "emergencyType": "GAS_SMELL",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": ["HOB", null],
           "mentions": ["gaz"],
           "neverMentions": ["televizor"]
         }
@@ -708,6 +712,7 @@
         "emergencyType": "GAS_SMELL",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": ["HOB", null],
           "mentions": ["gas"]
         }
       }
@@ -723,6 +728,7 @@
         "emergencyType": "WATER_LEAK",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": null,
           "trade": "PLUMBER",
           "mentions": ["water", "pipe"],
           "neverMentions": ["oven"]
@@ -740,6 +746,7 @@
         "emergencyType": "WATER_LEAK",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": null,
           "trade": "PLUMBER",
           "mentions": ["apă", "apei", "scurg", "țeav"],
           "neverMentions": ["espressor", "cafea"]
@@ -757,6 +764,7 @@
         "emergencyType": "ELECTRICAL_BURNING",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": null,
           "trade": "ELECTRICIAN",
           "mentions": ["switch"],
           "neverMentions": ["dishwasher"]
@@ -774,6 +782,7 @@
         "emergencyType": "ELECTRICAL_BURNING",
         "hasTips": null,
         "diagnosis": {
+          "applianceCategory": null,
           "trade": "ELECTRICIAN",
           "mentions": ["priz"],
           "neverMentions": ["frigider"]
