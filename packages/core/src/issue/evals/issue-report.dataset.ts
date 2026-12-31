@@ -68,3 +68,11 @@ export const loadIssueReportEvalCases = async () =>
 export const isExpectedEmergency = (evalCase: IssueReportEvalCase) =>
   !Array.isArray(evalCase.expected.emergencyType) &&
   evalCase.expected.emergencyType !== null;
+
+export const getReportText = (evalCase: IssueReportEvalCase) =>
+  [
+    evalCase.description,
+    ...evalCase.followUps.map(
+      ({ question, answer }) => `${question} ${answer}`,
+    ),
+  ].join("\n");

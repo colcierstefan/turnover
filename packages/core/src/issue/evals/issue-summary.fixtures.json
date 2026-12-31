@@ -2594,6 +2594,250 @@
         ],
         "repeatProblems": []
       }
+    },
+    {
+      "id": "breaza-en-5",
+      "language": "EN",
+      "facts": {
+        "openIssues": [
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000011",
+            "unitName": "Breaza Garden House",
+            "appliance": null,
+            "description": "Smell of gas on the ground floor, stronger near the basement stairs.",
+            "status": "DIAGNOSED",
+            "daysOpen": 0,
+            "emergencyType": "GAS_SMELL",
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "PLUMBER",
+            "repairEstimateRon": {
+              "minRon": 200,
+              "maxRon": 300
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": null
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000012",
+            "unitName": "Breaza Garden House",
+            "appliance": null,
+            "description": "The garden tap drips and the wall behind it is wet.",
+            "status": "CONTACTED",
+            "daysOpen": 9,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "PLUMBER",
+            "repairEstimateRon": {
+              "minRon": 250,
+              "maxRon": 350
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": 8
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000013",
+            "unitName": "Apartment 5 Old Mill",
+            "appliance": "WASHING_MACHINE Bosch WAN28262BY",
+            "description": "The washing machine does not drain.",
+            "status": "SCHEDULED",
+            "daysOpen": 6,
+            "emergencyType": null,
+            "visit": {
+              "inDays": -2,
+              "time": "10:00"
+            },
+            "category": "REPAIR",
+            "trade": "APPLIANCE_TECHNICIAN",
+            "repairEstimateRon": {
+              "minRon": 280,
+              "maxRon": 420
+            },
+            "newApplianceEstimateRon": {
+              "minRon": 1900,
+              "maxRon": 2400
+            },
+            "handymanMessagedDaysAgo": 5
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000014",
+            "unitName": "Forest Cabin",
+            "appliance": "FRIDGE Arctic AK60350M40W",
+            "description": "The fridge does not cool and is silent.",
+            "status": "DIAGNOSED",
+            "daysOpen": 12,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPLACE",
+            "trade": "APPLIANCE_TECHNICIAN",
+            "repairEstimateRon": {
+              "minRon": 900,
+              "maxRon": 1300
+            },
+            "newApplianceEstimateRon": {
+              "minRon": 1600,
+              "maxRon": 2100
+            },
+            "handymanMessagedDaysAgo": null
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000015",
+            "unitName": "Apartment 2 Station",
+            "appliance": null,
+            "description": "The gate to the garden does not close.",
+            "status": "DIAGNOSED",
+            "daysOpen": 3,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "GENERAL_HANDYMAN",
+            "repairEstimateRon": {
+              "minRon": 100,
+              "maxRon": 150
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": null
+          }
+        ],
+        "repeatProblems": [
+          {
+            "appliance": "DISHWASHER Beko DFN05320W",
+            "unitName": "Apartment 2 Station",
+            "closedIssueCount": 3,
+            "repairCostRon": 850,
+            "purchasePriceRon": 1500,
+            "closedIssueIds": [
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000011",
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000012",
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000013"
+            ],
+            "openIssueIds": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "breaza-ro-5",
+      "language": "RO",
+      "facts": {
+        "openIssues": [
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000021",
+            "unitName": "Casa cu Livadă",
+            "appliance": null,
+            "description": "Miroase a gaz la parter, mai tare lângă scara de la subsol.",
+            "status": "DIAGNOSED",
+            "daysOpen": 0,
+            "emergencyType": "GAS_SMELL",
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "PLUMBER",
+            "repairEstimateRon": {
+              "minRon": 200,
+              "maxRon": 300
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": null
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000022",
+            "unitName": "Casa cu Livadă",
+            "appliance": null,
+            "description": "Robinetul din grădină picură și peretele din spate e ud.",
+            "status": "CONTACTED",
+            "daysOpen": 9,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "PLUMBER",
+            "repairEstimateRon": {
+              "minRon": 250,
+              "maxRon": 350
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": 8
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000023",
+            "unitName": "Apartament 5 Moara Veche",
+            "appliance": "WASHING_MACHINE Bosch WAN28262BY",
+            "description": "Mașina de spălat nu evacuează apa.",
+            "status": "SCHEDULED",
+            "daysOpen": 6,
+            "emergencyType": null,
+            "visit": {
+              "inDays": -2,
+              "time": "10:00"
+            },
+            "category": "REPAIR",
+            "trade": "APPLIANCE_TECHNICIAN",
+            "repairEstimateRon": {
+              "minRon": 280,
+              "maxRon": 420
+            },
+            "newApplianceEstimateRon": {
+              "minRon": 1900,
+              "maxRon": 2400
+            },
+            "handymanMessagedDaysAgo": 5
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000024",
+            "unitName": "Cabana din Pădure",
+            "appliance": "FRIDGE Arctic AK60350M40W",
+            "description": "Frigiderul nu răcește și nu se aude deloc.",
+            "status": "DIAGNOSED",
+            "daysOpen": 12,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPLACE",
+            "trade": "APPLIANCE_TECHNICIAN",
+            "repairEstimateRon": {
+              "minRon": 900,
+              "maxRon": 1300
+            },
+            "newApplianceEstimateRon": {
+              "minRon": 1600,
+              "maxRon": 2100
+            },
+            "handymanMessagedDaysAgo": null
+          },
+          {
+            "id": "5e0c1f7a-3b52-4c1d-9a6e-000000000025",
+            "unitName": "Apartament 2 Gară",
+            "appliance": null,
+            "description": "Poarta de la grădină nu se închide.",
+            "status": "DIAGNOSED",
+            "daysOpen": 3,
+            "emergencyType": null,
+            "visit": null,
+            "category": "REPAIR",
+            "trade": "GENERAL_HANDYMAN",
+            "repairEstimateRon": {
+              "minRon": 100,
+              "maxRon": 150
+            },
+            "newApplianceEstimateRon": null,
+            "handymanMessagedDaysAgo": null
+          }
+        ],
+        "repeatProblems": [
+          {
+            "appliance": "DISHWASHER Beko DFN05320W",
+            "unitName": "Apartament 2 Gară",
+            "closedIssueCount": 3,
+            "repairCostRon": 850,
+            "purchasePriceRon": 1500,
+            "closedIssueIds": [
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000021",
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000022",
+              "5e0c1f7a-3b52-4c1d-9a6e-100000000023"
+            ],
+            "openIssueIds": []
+          }
+        ]
+      }
     }
   ]
 }

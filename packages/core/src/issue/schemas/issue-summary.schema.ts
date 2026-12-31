@@ -80,7 +80,7 @@ export const buildIssueSummaryOutputSchema = (
           text: z
             .string()
             .describe(
-              "One or two short sentences in the requested language. Names units and appliances, never issue ids.",
+              "One or two short sentences in the requested language. Names properties and appliances, never issue ids.",
             ),
           issueIds: z
             .array(z.enum(issueIds as [string, ...string[]]))

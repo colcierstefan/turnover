@@ -14,6 +14,9 @@ export type FieldAccuracy = Record<
   { correct: number; total: number; accuracy: string }
 >;
 
+// "The apartment above" is a neighbour's, not the property itself.
+const OWN_APARTMENT_PATTERN =
+  /(?<!upstairs )aparta?ment(?!\w*\s+(?:above|upstairs|de deasupra|de sus))/i;
 const LANGFUSE_POLL_ATTEMPTS = 20;
 const LANGFUSE_POLL_INTERVAL_MS = 3000;
 
@@ -75,6 +78,13 @@ export const matchesExpected = <Value>(
 
 export const isSameText = (expected: string, actual: string) =>
   normalizeText(expected) === normalizeText(actual);
+
+export const assumesApartment = (
+  source: string,
+  texts: ReadonlyArray<string>,
+) =>
+  !/aparta?ment|\bap\b/i.test(source) &&
+  texts.some((text) => OWN_APARTMENT_PATTERN.test(text));
 
 export const summarizeFieldScores = (
   scores: ReadonlyArray<Record<string, boolean>>,

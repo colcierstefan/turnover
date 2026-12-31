@@ -8,7 +8,10 @@ import {
   type PriceLine,
   type TitleEvalCase,
 } from "@turnover/core/issue/evals/issue-diagnosis.dataset";
-import type { IssueReportEvalCase } from "@turnover/core/issue/evals/issue-report.dataset";
+import {
+  getReportText,
+  type IssueReportEvalCase,
+} from "@turnover/core/issue/evals/issue-report.dataset";
 import { READER_LANGUAGE_INSTRUCTIONS } from "@turnover/core/issue/prompts/issue-report.prompts";
 import type {
   CostRange,
@@ -16,7 +19,10 @@ import type {
   IssueDiagnosisOutput,
 } from "@turnover/core/issue/schemas/issue-diagnosis.schema";
 import vertex from "@turnover/core/lib/vertex";
-import { matchesExpected } from "@turnover/core/utils/eval.utils";
+import {
+  assumesApartment,
+  matchesExpected,
+} from "@turnover/core/utils/eval.utils";
 
 export const DIAGNOSIS_TITLES_JUDGE_NAME = "issue-diagnosis-titles-judge";
 
@@ -88,6 +94,12 @@ export const scoreDiagnosisFields = (
         text.includes(word),
       ),
     }),
+    doesNotAssumeApartment: !assumesApartment(getReportText(evalCase), [
+      actual.problemTitle,
+      actual.likelyCause,
+      actual.likelyCauseTitle,
+      ...actual.nextSteps,
+    ]),
   };
 };
 
@@ -210,7 +222,7 @@ const judgeTitles = async (
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: titlesJudgeSchema }),
-    prompt: `You check two short titles written for the manager of a rental apartment.
+    prompt: `You check two short titles written for the manager of a rental property.
 
 Titles are short on purpose. Leaving something out is always fine: never list what a title omits. Other words with the same meaning are fine too. Calling an unnamed thing "something" is fine. Look only for what a title says that its source does not.
 

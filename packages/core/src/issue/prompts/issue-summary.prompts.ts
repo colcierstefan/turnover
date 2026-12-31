@@ -7,7 +7,7 @@ import type {
 } from "@turnover/core/issue/schemas/issue-summary.schema";
 
 export const buildIssueSummaryPrompt = (input: IssueSummaryInput) =>
-  `You write a short status summary for the manager of several short-term rental apartments in Romania. The app computed the facts below from its data.
+  `You write a short status summary for the manager of several short-term rental properties in Romania. The app computed the facts below from its data.
 
 Appliances with several issues closed in the last 90 days:
 ${
@@ -28,6 +28,7 @@ Write a headline and at most ${ISSUE_SUMMARY_MAX_POINTS} points, most urgent fir
 A point may cover several issues of the same kind. Leave out routine issues that need nothing from the manager; they never take the place of an emergency or an appliance with several closed issues. Fewer points are better than padding.
 
 Rules:
+- Call a unit a property ("proprietate" in Romanian), never a unit.
 - Use only these facts. Never calculate anything: no sums, differences, averages, ages or dates. Every number you write must appear in the facts exactly as given.
 - A number in a point about several issues must be true for every one of them; otherwise give each issue its own number or none. Never combine numbers of different issues into a range (not "open for 7 to 17 days"), and no "over" or "up to" numbers.
 - Give an estimate as its full range with both ends, worded naturally in the summary's language.

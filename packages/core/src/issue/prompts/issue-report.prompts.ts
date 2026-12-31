@@ -13,7 +13,7 @@ export const formatReportContext = (
   >,
 ) => `Reporter: ${input.reporterRole.toLowerCase()}
 Description: """${input.description}"""
-Appliances in this apartment: ${
+Appliances in this property: ${
   input.appliances.length === 0
     ? "not listed"
     : input.appliances

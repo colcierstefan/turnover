@@ -179,6 +179,7 @@ type ManagerText = {
   units: {
     title: string;
     addUnitTitle: string;
+    addUnitHint: string;
     emptyTitle: string;
     emptyIntro: string;
     nameLabel: string;
@@ -500,7 +501,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     header: {
       today: "Today",
-      units: "Apartments",
+      units: "Properties",
       chat: "Chat",
       team: "Team",
       handymen: "Handymen",
@@ -594,7 +595,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       },
     },
     home: {
-      headline: "Every apartment, looked after",
+      headline: "Every property, looked after",
       tagline:
         "Appliances, guest reports and handyman messages for your short-term rentals, in one place.",
       buildingLabel: "An apartment building in the evening, some windows lit",
@@ -603,7 +604,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       signedInAs: (name) => `Signed in as ${name}`,
       createOrganizationTitle: "Create your organization",
       createOrganizationIntro:
-        "Your apartments and team live in one organization. To join an existing one, open the invite link you received.",
+        "Your properties and team live in one organization. To join an existing one, open the invite link you received.",
       organizationNameLabel: "Organization name",
       organizationNamePlaceholder: "e.g. Cluj Stays",
       contactPhoneLabel: "Contact phone (shown to guests in an emergency)",
@@ -631,8 +632,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       nothingNeedsManager: "Nothing needs you now",
       allQuiet: (unitCount) =>
         unitCount === 1
-          ? "All quiet in your apartment"
-          : `All quiet in your ${ENGLISH_NUMBERS[unitCount]?.toLowerCase() ?? unitCount} apartments`,
+          ? "All quiet in your property"
+          : `All quiet in your ${ENGLISH_NUMBERS[unitCount]?.toLowerCase() ?? unitCount} properties`,
       lastFixed: (unitName) => `Last fixed in ${unitName}`,
       lastFixedAppliance: (categoryLabel, unitName) =>
         `Last fixed: ${toMidSentence(categoryLabel)}, ${unitName}`,
@@ -663,16 +664,17 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         `${handymanName ? `${handymanName} was due` : "The visit was due"} ${day}${time ? ` at ${time}` : ""}`,
     },
     units: {
-      title: "Apartments",
-      addUnitTitle: "Add an apartment",
-      emptyTitle: "Add your first apartment",
+      title: "Properties",
+      addUnitTitle: "Add a property",
+      addUnitHint: "Add each apartment or house you rent out separately.",
+      emptyTitle: "Add your first property",
       emptyIntro:
         "Then add its appliances from a photo and share its link with guests and cleaners.",
       nameLabel: "Name",
       namePlaceholder: "e.g. Old Town studio",
       addressLabel: "Address",
       addressPlaceholder: "Street, number, apartment, city",
-      addUnit: "Add apartment",
+      addUnit: "Add property",
       wasItFixed: (appliance) =>
         appliance ? `${appliance}: was it fixed?` : "Was it fixed?",
       openIssue: (appliance) =>
@@ -690,7 +692,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       appliancesTitle: "Appliances",
       waitingForReviewTitle: "Waiting for review",
       detailsTitle: "Details",
-      deleteUnit: "Delete apartment",
+      deleteUnit: "Delete property",
       deleteConfirm: (unitName, contents) => {
         const { applianceCount, documentCount, issueCount } = contents;
         const deletedContents =
@@ -718,7 +720,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "All issues",
       empty: "No open issues.",
       unitFilter: (unitName) => `Open issues in ${unitName}`,
-      showAllUnits: "Show all apartments",
+      showAllUnits: "Show all properties",
       emergency: (type) => `Emergency: ${type}`,
       reporterRoles: { GUEST: "Guest", CLEANER: "Cleaner", MANAGER: "Manager" },
       emergencyTypes: {
@@ -963,7 +965,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       deleteConfirm:
         "Delete this appliance? Its label photo and invoice are deleted too unless another appliance uses them.",
       retiredOn: (date) =>
-        `Retired on ${date}. It no longer shows in the apartment's appliances.`,
+        `Retired on ${date}. It no longer shows in the property's appliances.`,
       repairsTotal: (amount) => `${amount} in repairs`,
       purchasePrice: (amount, month) =>
         month ? `It cost ${amount} in ${month}.` : `It cost ${amount}.`,
@@ -1081,7 +1083,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
     },
     header: {
       today: "Azi",
-      units: "Apartamente",
+      units: "Proprietăți",
       chat: "Chat",
       team: "Echipă",
       handymen: "Meșteri",
@@ -1176,9 +1178,9 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       },
     },
     home: {
-      headline: "Fiecare apartament, pe mâini bune",
+      headline: "Fiecare proprietate, pe mâini bune",
       tagline:
-        "Aparatele, sesizările oaspeților și mesajele către meșteri pentru apartamentele tale în regim hotelier, într-un singur loc.",
+        "Aparatele, sesizările oaspeților și mesajele către meșteri pentru proprietățile tale în regim hotelier, într-un singur loc.",
       buildingLabel:
         "Un bloc de apartamente seara, cu câteva ferestre luminate",
       logIn: "Conectează-te",
@@ -1186,7 +1188,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       signedInAs: (name) => `Conectat ca ${name}`,
       createOrganizationTitle: "Creează organizația",
       createOrganizationIntro:
-        "Apartamentele și echipa ta sunt într-o singură organizație. Ca să te alături uneia existente, deschide linkul de invitație primit.",
+        "Proprietățile și echipa ta sunt într-o singură organizație. Ca să te alături uneia existente, deschide linkul de invitație primit.",
       organizationNameLabel: "Numele organizației",
       organizationNamePlaceholder: "ex. Cazări Cluj",
       contactPhoneLabel:
@@ -1215,8 +1217,8 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       nothingNeedsManager: "Nimic nu te așteaptă acum",
       allQuiet: (unitCount) =>
         unitCount === 1
-          ? "Totul e în regulă în apartamentul tău"
-          : `Totul e în regulă în cele ${spellRomanianCount(unitCount, "apartamente").toLowerCase()}`,
+          ? "Totul e în regulă în proprietatea ta"
+          : `Totul e în regulă în cele ${spellRomanianCount(unitCount, "proprietăți").toLowerCase()}`,
       lastFixed: (unitName) => `Ultima problemă rezolvată în ${unitName}`,
       lastFixedAppliance: (categoryLabel, unitName) =>
         `Ultima problemă rezolvată: ${toMidSentence(categoryLabel)}, ${unitName}`,
@@ -1249,16 +1251,18 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
         `${handymanName ? `${handymanName} trebuia să vină` : "Vizita era programată"} ${day}${time ? `, la ora ${time}` : ""}`,
     },
     units: {
-      title: "Apartamente",
-      addUnitTitle: "Adaugă un apartament",
-      emptyTitle: "Adaugă primul apartament",
+      title: "Proprietăți",
+      addUnitTitle: "Adaugă o proprietate",
+      addUnitHint:
+        "Adaugă separat fiecare apartament sau casă pe care o închiriezi.",
+      emptyTitle: "Adaugă prima proprietate",
       emptyIntro:
         "Apoi adaugă aparatele dintr-o poză și trimite linkul oaspeților și personalului de curățenie.",
       nameLabel: "Nume",
       namePlaceholder: "ex. Garsonieră în centrul vechi",
       addressLabel: "Adresă",
       addressPlaceholder: "Stradă, număr, apartament, oraș",
-      addUnit: "Adaugă apartamentul",
+      addUnit: "Adaugă proprietatea",
       wasItFixed: (appliance) =>
         appliance ? `${appliance}: s-a rezolvat?` : "S-a rezolvat problema?",
       openIssue: (appliance) =>
@@ -1279,7 +1283,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       appliancesTitle: "Aparate",
       waitingForReviewTitle: "De verificat",
       detailsTitle: "Detalii",
-      deleteUnit: "Șterge apartamentul",
+      deleteUnit: "Șterge proprietatea",
       deleteConfirm: (unitName, contents) => {
         const { applianceCount, documentCount, issueCount } = contents;
         const deletedContents =
@@ -1307,7 +1311,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       title: "Toate problemele",
       empty: "Nicio problemă deschisă.",
       unitFilter: (unitName) => `Probleme deschise în ${unitName}`,
-      showAllUnits: "Arată toate apartamentele",
+      showAllUnits: "Arată toate proprietățile",
       emergency: (type) => `Urgență: ${type}`,
       reporterRoles: {
         GUEST: "Oaspete",
@@ -1557,7 +1561,7 @@ export const MANAGER_TEXT: Record<UserLanguage, ManagerText> = {
       deleteConfirm:
         "Ștergi acest aparat? Poza etichetei și factura se șterg și ele, dacă nu le folosește alt aparat.",
       retiredOn: (date) =>
-        `Scos din uz pe ${date}. Nu mai apare printre aparatele apartamentului.`,
+        `Scos din uz pe ${date}. Nu mai apare printre aparatele proprietății.`,
       repairsTotal: (amount) => `Reparații de ${amount}`,
       purchasePrice: (amount, month) =>
         month ? `A costat ${amount} în ${month}.` : `A costat ${amount}.`,

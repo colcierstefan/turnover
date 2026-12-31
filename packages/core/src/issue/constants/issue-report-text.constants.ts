@@ -72,7 +72,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
     submit: "Send to my host",
     sending: "Sending…",
     tooManyReports:
-      "Too many reports were sent for this apartment in the last hour. Please contact your host directly.",
+      "Too many reports were sent for this place in the last hour. Please contact your host directly.",
     sendFailed: "The report could not be sent. Please try again.",
     followUpsTitle: "A few quick questions",
     followUpsIntro:
@@ -100,7 +100,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
           "Do not light a flame or smoke.",
           "Open the windows.",
           "Close the gas valve if you can reach it safely.",
-          "Leave the apartment and call 112 from outside.",
+          "Go outside and call 112.",
         ],
       },
       WATER_LEAK: {
@@ -117,7 +117,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
           "Stop using the appliance or socket. Unplug it only if it is safe to touch.",
           "Never use water on anything electrical.",
           "If it is safe, switch off the power at the breaker panel.",
-          "If you see smoke or fire, leave the apartment and call 112.",
+          "If you see smoke or fire, go outside and call 112.",
         ],
       },
     },
@@ -145,7 +145,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
     submit: "Trimite gazdei",
     sending: "Se trimite…",
     tooManyReports:
-      "Au fost trimise prea multe rapoarte pentru acest apartament în ultima oră. Te rugăm să contactezi direct gazda.",
+      "Au fost trimise prea multe rapoarte pentru această locuință în ultima oră. Te rugăm să contactezi direct gazda.",
     sendFailed: "Raportul nu a putut fi trimis. Te rugăm să încerci din nou.",
     followUpsTitle: "Câteva întrebări rapide",
     followUpsIntro:
@@ -173,7 +173,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
           "Nu aprinde nicio flacără și nu fuma.",
           "Deschide ferestrele.",
           "Închide robinetul de gaz dacă poți ajunge la el în siguranță.",
-          "Ieși din apartament și sună la 112 de afară.",
+          "Ieși afară și sună la 112.",
         ],
       },
       WATER_LEAK: {
@@ -190,7 +190,7 @@ export const ISSUE_REPORT_TEXT: Record<ReporterLanguage, IssueReportText> = {
           "Nu mai folosi aparatul sau priza. Scoate aparatul din priză doar dacă îl poți atinge în siguranță.",
           "Nu turna niciodată apă pe ceva electric.",
           "Dacă este sigur, oprește curentul de la tabloul electric.",
-          "Dacă vezi fum sau foc, ieși din apartament și sună la 112.",
+          "Dacă vezi fum sau foc, ieși afară și sună la 112.",
         ],
       },
     },

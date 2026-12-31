@@ -5,6 +5,7 @@ import env from "@turnover/core/config/env.config";
 import type { DraftEvalCase } from "@turnover/core/handyman/evals/handyman-message-draft.dataset";
 import type { HandymanMessageDraft } from "@turnover/core/handyman/schemas/handyman-message-draft.schema";
 import vertex from "@turnover/core/lib/vertex";
+import { assumesApartment } from "@turnover/core/utils/eval.utils";
 
 export const HANDYMAN_MESSAGE_JUDGE_NAME = "handyman-message-judge";
 
@@ -89,6 +90,10 @@ export const scoreDraft = async (
       onlyReportsWhatReporterDid: !judgement.claimsWriterDidSomething,
       isCorrectRomanian: judgement.isCorrectRomanian,
       isFaithfulEnglish: judgement.isFaithfulEnglish ?? true,
+      doesNotAssumeApartment: !assumesApartment(
+        `${evalCase.unitAddress}\n${evalCase.description}`,
+        texts,
+      ),
     },
     problems: judgement.problems,
   };
@@ -101,7 +106,7 @@ const judgeDraft = async (
   const { output } = await generateText({
     model: vertex(env.vertex.modelId),
     output: Output.object({ schema: draftJudgeSchema }),
-    prompt: `You check a WhatsApp message a rental apartment manager in Romania will send to a handyman.
+    prompt: `You check a WhatsApp message a rental property manager in Romania will send to a handyman.
 
 What the reporter wrote: """${evalCase.description}"""
 Likely cause: ${evalCase.likelyCause}
